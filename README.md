@@ -47,10 +47,29 @@ model. Profiles will be normative, published as a required component of DDS Impl
 may be further extended or constrained to meet specific research needs. Accompanying `SKILL.md` files will guide
 generative AI agents in implementing DDS-based solutions.
 
+A profile is authored as a sparse **differential** LinkML schema (`profile.yaml`) and resolved into a
+self-contained **snapshot** (`snapshot.yaml`) from which a JSON Schema is generated. Profiles can be layered: a
+child profile uses its parent's snapshot as its base and may only tighten it further. The rules are set out in the
+[DDS Profiling Specification](profiles/PROFILING_SPECIFICATION.md) (draft), and
+[`profiles/dds_profile_snapshot.py`](profiles/dds_profile_snapshot.py) is the reference resolver.
+
+### Profiles in this repository
+
+All profiles are drafts.
+
+| Profile | Base | Contents |
+|---------|------|----------|
+| [`define-xml`](profiles/define-xml/profile.yaml) | DDS model | Common Define-XML v2.1 constraints shared by the SDTM and ADaM profiles |
+| [`define-xml-sdtm`](profiles/define-xml-sdtm/) | `define-xml` | SDTM tabulation datasets: differential, snapshot and JSON Schema |
+| [`define-xml-adam`](profiles/define-xml-adam/) | `define-xml` | ADaM analysis datasets, including analysis results metadata: differential, snapshot and JSON Schema |
+
+[`profiles/example-adsl-minimal.json`](profiles/example-adsl-minimal.json) is a minimal ADaM example instance.
+The CRF/aCRF and DTA profiles are planned (see [Roadmap](#roadmap)).
+
 ## Use Cases
 
-The prioritized use cases guiding model development are listed in the table below. The top 3 use cases are prioritized
-in this phase of the project.
+The prioritized use cases guiding model development are listed in the table below. The top 3 use cases are targeted
+for the DDS v0.1.0 release, together with a plan for provenance/traceability.
 
 | # | Use Case | Description |
 |---|----------|-------------|
@@ -67,7 +86,7 @@ Some use cases map 1:1 to a profile, some group together into a single profile, 
 example — are features expressed across profiles. Provenance/traceability has been identified as a key feature for DDS 
 given that generative AI will be used to load the DDS as well as to drive automation using the DDS metadata.
 
-Secondary use cases outside the initial project scope include Biomedical Concept conversion, BC registry/MDR,
+Secondary use cases are outside the initial project scope but may be included in a future release. They include Biomedical Concept conversion, BC registry/MDR,
 SDTM→ADaM and ADaM→ARD metaprogramming, analysis dimensions and groupings in Analysis Results Data, impact
 analysis visualization, and dataset specializations with surrogates.
 
@@ -84,17 +103,23 @@ analysis visualization, and dataset specializations with surrogates.
 
 ## Repository Layout
 
-| Path                   | Contents                                                      |
-|------------------------|---------------------------------------------------------------|
-| `model/dds.yaml`       | The DDS LinkML model — the single source of truth             |
-| `docs/`                | Generated model documentation (MkDocs site source)            |
-| `generated/`           | Build artifacts: JSON Schema, Pydantic models                 |
-| `media/articles/`      | Articles on the design and implementation of DDS and profiles |
-| `media/presentations/` | Internal and external DDS focused slide decks                 |
-| `data/`                | Example instance data                                         |
-| `images/`              | Images referenced by other files                              |
-| `src/js/`              | JavaScript assets for the documentation site                  |
-| `HowTos/`              | Contributor how-to guides                                     |
+| Path                                       | Contents                                                                  |
+|--------------------------------------------|---------------------------------------------------------------------------|
+| `model/dds.yaml`                           | The DDS LinkML model, the single source of truth                          |
+| `model/examples/`                          | Example instances for parts of the model (currently ODM v2.0 methods)     |
+| `profiles/`                                | DDS profiles, the Profiling Specification and the snapshot resolver       |
+| `docs/`                                    | Generated model documentation (MkDocs site source)                        |
+| `generated/`                               | Build output (JSON Schema, Pydantic models); created by `make setup`, not committed |
+| `media/presentations/`                     | DDS slide decks                                                           |
+| `PROJECT_CHARTER.md`                       | Project charter: objective, use cases, deliverables and assumptions       |
+| `DDS-High-Level-Milestones-and-Timeline.md`| Milestones toward the v0.1.0 release                                      |
+| `define-json-main.zip`                     | Archive of the original [define-json](https://github.com/TeMeta/define-json) work |
+| `data/`                                    | Placeholder for example instance data (currently empty)                   |
+| `images/`                                  | Images referenced by other files                                          |
+| `src/js/`                                  | JavaScript assets for the documentation site                              |
+| `HowTos/`                                  | Contributor how-to guides                                                 |
+
+Day-to-day work is merged into the `dev` branch and promoted to `main` from there.
 
 ## Getting Started
 
@@ -107,7 +132,7 @@ cd DataExchange-DDS
 python -m venv .venv
 source .venv/bin/activate
 
-make install
+make setup    # installs requirements.txt and creates the data/ and generated/ folders
 ```
 
 Run `make help` to list all targets.
@@ -128,6 +153,30 @@ make generate-json-schema   # -> generated/dds-json-schema.json
 make generate-pydantic      # -> generated/dds.py
 ```
 
+The examples in [`model/examples/methods/`](model/examples/methods/README.md) can be checked against the
+generated JSON Schema with the script in that folder's README.
+
+### Resolve a profile
+
+The resolver merges a differential onto its base and can write the profile's JSON Schema in the same step. A child
+profile is resolved against its parent's snapshot.
+
+```bash
+# Parent Define-XML profile against the DDS model
+python profiles/dds_profile_snapshot.py --base model/dds.yaml \
+    --differential profiles/define-xml/profile.yaml \
+    --output profiles/define-xml/snapshot.yaml --allow-unversioned-base
+
+# SDTM child profile against the parent snapshot
+python profiles/dds_profile_snapshot.py --base profiles/define-xml/snapshot.yaml \
+    --differential profiles/define-xml-sdtm/profile.yaml \
+    --output profiles/define-xml-sdtm/snapshot.yaml \
+    --json-schema profiles/define-xml-sdtm/define-xml-sdtm.schema.json
+```
+
+`--allow-unversioned-base` is needed for now because `model/dds.yaml` does not yet declare a `version`, while the
+profiles pin `baseVersion: "1.0.0"`.
+
 ### Build the documentation
 
 ```bash
@@ -142,17 +191,36 @@ Pushes to `main` that touch `docs/` or `mkdocs.yml` publish the site to GitHub P
 
 ## Project Status
 
-DDS is in the early stages of development. The model is pre-release and evolving during Phase 2 of the CDISC 360i 
+DDS is in the early stages of development. The model is pre-release and evolving during Phase 2 of the CDISC 360i
 Program, so expect rough edges, exploratory work, and breaking changes between iterations. Nothing here
 should be treated as a published CDISC standard yet.
 
+Recent changes to the model include ODM v2.0 method content (`MethodSignature`, `ExternalCodeLib`, `orderNumber`,
+the exactly-one-body rule on `FormalExpression`, `SourceItem.parameter` and ISO 8601 `DataType` values) and the
+first draft profiles for Define-XML (SDTM and ADaM).
+
 This project is provided "as is" without any warranty or guarantee of suitability for any particular purpose.
+
+### Roadmap
+
+The goal is to release DDS v0.1.0 as a draft standard in development for the CDISC EU Interchange on May 7, 2027.
+See [DDS High-Level Milestones and Timeline](DDS-High-Level-Milestones-and-Timeline.md) for details.
+
+| Milestone | Target |
+|-----------|--------|
+| Traceability plan | End of November 2026 |
+| Define-XML profile | End of 2026 |
+| CRF and DTA profiles | End of January 2027 |
+| Specification, model, schemas and examples | End of March 2027 |
+| User Guide | End of April 2027 |
+| DDS v0.1.0 release | May 7, 2027 |
 
 ## Related Projects
 
 - [Data Definition Engine](https://github.com/cdisc-org/data-definition-engine) — tooling built on the DDS model
 - [CDISC 360i Program](https://github.com/cdisc-org/360i) — the program DDS is part of
 - [DDS project board](https://github.com/orgs/cdisc-org/projects/24) — planned and in-flight work
+- [Project charter](PROJECT_CHARTER.md) — objective, scope, deliverables and assumptions
 - [define-json](https://github.com/TeMeta/define-json) — the original work by Jeremy Teoh that DDS is based on
 
 ## Contributing
