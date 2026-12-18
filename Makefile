@@ -61,17 +61,12 @@ generate-pydantic:
 # Documentation generation (suppress gen-doc warnings)
 docs:
 	@echo "Generating LinkML documentation..."
-	mkdir -p docs/images docs/js docs/classes docs/enums docs/slots docs/types docs/schemas;
-	cp documents/versioning_architecture.md docs/Versioning.md;
+	mkdir -p docs/js docs/classes docs/enums docs/slots docs/types docs/schemas;
+	# docs/Versioning.md and docs/js/enable_zoom.js are maintained by hand in docs/
 	cp README.md docs/About.md;
-	cp images/placeholder.png docs/images/placeholder.png;
 	cp CONTRIBUTING.md docs/CONTRIBUTING.md;
 	cp CODE_OF_CONDUCT.md docs/CODE_OF_CONDUCT.md;
 	cp LICENSE.md docs/LICENSE.md;
-	cp README.md docs/About.md;
-	cp src/js/* docs/js/;
-	# cp CONVERSION_README.md docs/CONVERSION_README.md;
-	# cp QUICK_REFERENCE.md docs/QUICK_REFERENCE.md;
 	gen-doc model/dds.yaml --directory docs/ --subfolder-type-separation --hierarchical-class-view --diagram-type er_diagram \
 	--sort-by rank --include-top-level-diagram --truncate-descriptions false
 
@@ -85,9 +80,11 @@ docs-build:
 
 clean:
 	@echo "Cleaning up generated files..."
-	rm -rf docs/*
+	# Only remove generated docs; docs/Versioning.md and docs/js/ are hand-maintained
+	rm -rf docs/classes docs/enums docs/slots docs/types docs/schemas docs/index.md
+	rm -f docs/About.md docs/CONTRIBUTING.md docs/CODE_OF_CONDUCT.md docs/LICENSE.md
 	rm -rf generated/*
-	rm -rf __pycache__/ src/**/__pycache__/
+	rm -rf __pycache__/
 	rm -rf .pytest_cache/
 	find . -name "*.pyc" -delete
 	find . -name ".DS_Store" -delete
@@ -95,5 +92,5 @@ clean:
 
 setup: install
 	@echo "Setting up development environment..."
-	@mkdir -p data generated
+	@mkdir -p generated
 	@echo "Development environment ready"
