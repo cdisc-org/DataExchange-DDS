@@ -343,7 +343,7 @@ The snapshot is produced by a deterministic merge of the differential onto the p
 
 The snapshot is a generated artifact. It is committed alongside the differential for reviewability (a snapshot diff makes the effect of a differential change obvious), but hand edits to a snapshot are never permitted.
 
-A reference implementation of this resolution algorithm, `dds_profile_snapshot.py`, accompanies this specification. It implements R1–R7 (including the tightening checks of R5, with warnings where a rule is not mechanically checkable, such as regex-subset relations), produces deterministic byte-identical output for identical inputs, and is exercised in CI as: `python dds_profile_snapshot.py --base define.yaml --differential profiles/<name>/profile.yaml --output profiles/<name>/snapshot.yaml`.
+A reference implementation of this resolution algorithm, `tools/dds_profile_snapshot.py`, accompanies this specification. It implements R1–R7 (including the tightening checks of R5, with warnings where a rule is not mechanically checkable, such as regex-subset relations), produces deterministic byte-identical output for identical inputs, and is exercised in CI as: `python tools/dds_profile_snapshot.py --base define.yaml --differential profiles/<name>/profile.yaml --output profiles/<name>/snapshot.yaml`.
 
 ---
 
@@ -364,7 +364,7 @@ A profile is subject to three layers of checking, all automatable in CI:
 JSON Schema is generated from the **snapshot**, rooted at the profile's root class. Generation **must** go through the resolver's `--json-schema` step rather than a bare `gen-json-schema` call:
 
 ```bash
-python dds_profile_snapshot.py --base define.yaml \
+python tools/dds_profile_snapshot.py --base define.yaml \
     --differential profiles/define-xml/profile.yaml \
     --output profiles/define-xml/snapshot.yaml \
     --json-schema profiles/define-xml/define-xml.schema.json

@@ -31,7 +31,7 @@ base slot values for the R4/R5 merge-and-check step); the optional
 --json-schema step additionally needs the linkml generator package.
 
 Usage:
-  python dds_profile_snapshot.py --base define.yaml \
+  python tools/dds_profile_snapshot.py --base define.yaml \
       --differential profiles/define-xml/profile.yaml \
       --output profiles/define-xml/snapshot.yaml
 """
