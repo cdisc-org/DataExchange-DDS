@@ -18,10 +18,12 @@ CRF/aCRF and DTA profiles are planned and will follow the same layout.
 | `profile.yaml` | The differential: only what the profile constrains or extends |
 | `snapshot.yaml` | The resolved, self-contained schema. Generated, do not edit by hand |
 | `<profile>.schema.json` | JSON Schema generated from the snapshot |
-| `examples/` | Valid and invalid example instances |
+| `examples/` | Valid and invalid example instances. Files named `invalid-*` are expected to fail |
+| `rules/` | Conformance rules that the JSON Schema cannot express |
+| `SKILL.md` | Guidance for AI agents that create or check documents for the profile |
 
-Keep a profile's examples next to its differential, so a change to the profile and the examples it affects are
-updated together.
+Keep these next to the differential: when `profile.yaml` changes, update the examples, rules and `SKILL.md` in the
+same pull request. `make test` checks every example against its profile's JSON Schema and resolves every profile.
 
 ## Resolve a profile
 
