@@ -1,6 +1,6 @@
 # DDS Validation and Documentation Makefile
 
-.PHONY: help install setup validate lint linkml-lint check-syntax generate-json-schema generate-pydantic clean docs docs-serve docs-build docs-deploy
+.PHONY: help install setup test validate lint linkml-lint check-syntax generate-json-schema generate-pydantic clean docs docs-serve docs-build docs-deploy
 
 help:
 	@echo "DDS Testing, Validation and Conversion"
@@ -13,6 +13,7 @@ help:
 	@echo "  lint                       - Lint YAML file for style issues"
 	@echo "  linkml-lint                - Run LinkML schema linter"
 	@echo "  check-syntax               - Check YAML syntax"
+	@echo "  test                       - Validate examples and resolve profiles (pytest)"
 	@echo ""
 	@echo "Generators:"
 	@echo "  generate-json-schema       - Generate JSON Schema from LinkML"
@@ -38,6 +39,10 @@ validate:
 	@echo "Validating LinkML schema structure..."
 	python -c "from linkml_runtime import SchemaView; sv = SchemaView('model/dds.yaml'); print('Schema loaded successfully')"
 	@echo "LinkML schema validation passed"
+
+test:
+	@echo "Running tests..."
+	python -m pytest tests -q
 
 lint:
 	@echo "Linting YAML file..."
