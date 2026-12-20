@@ -20,11 +20,11 @@
    "OID": "sdtm",
    "fileOID": "ODM.SDTM",
    "version": "1.0.0",
-   "href": "lzzt-sdtm.json",
+   "href": "../../define-xml-sdtm/examples/example-dm-minimal.json",
    "profile": [
     "https://cdisc.org/dds/profiles/define-xml/sdtm/1.0"
    ],
-   "description": "The LZZT tabulation DDS this ADaM instance derives from (not included in this example)."
+   "description": "The LZZT tabulation DDS this ADaM instance derives from: the define-xml-sdtm example."
   }
  ],
  "inputs": [
@@ -40,7 +40,7 @@
    "name": "LZZT tabulation DDS",
    "type": "DDS Instance",
    "version": "1.0.0",
-   "href": "lzzt-sdtm.json"
+   "href": "../../define-xml-sdtm/examples/example-dm-minimal.json"
   }
  ],
  "generation": [

@@ -1,0 +1,75 @@
+{
+  "OID": "MDV.T",
+  "name": "T",
+  "fileOID": "ODM.T",
+  "version": "1.0.0",
+  "itemGroups": [
+    {
+      "OID": "IG.T",
+      "name": "T",
+      "type": "Dataset",
+      "items": [
+        {
+          "OID": "IT.T.A",
+          "name": "A",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Collected",
+              "source": "Investigator"
+            }
+          ]
+        },
+        {
+          "OID": "IT.T.B",
+          "name": "B",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Collected",
+              "source": "Investigator"
+            }
+          ]
+        },
+        {
+          "OID": "IT.T.C",
+          "name": "C",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Derived",
+              "source": "Sponsor",
+              "sourceItems": [
+                {
+                  "item": "IT.T.A"
+                }
+              ]
+            }
+          ],
+          "method": "MT.C"
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "OID": "MT.C",
+      "name": "MT.C",
+      "type": "Computation",
+      "description": "computes it",
+      "signature": {
+        "OID": "MT.C.SIG",
+        "parameters": [
+          {
+            "OID": "MT.C.P1",
+            "name": "P1",
+            "items": [
+              "IT.T.A",
+              "IT.T.B"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

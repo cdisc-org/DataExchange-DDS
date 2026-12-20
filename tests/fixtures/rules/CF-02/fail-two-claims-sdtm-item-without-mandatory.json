@@ -1,0 +1,296 @@
+{
+  "OID": "MDV.EXAMPLE.CRF",
+  "name": "CRF profile example",
+  "description": "One vital signs form with one concept, adapted from the CDISC 360i DDE CRF fixture (study PrE0102).",
+  "fileOID": "ODM.DDS.EXAMPLE.CRF",
+  "version": "0.1.0",
+  "creationDateTime": "2026-12-20T00:00:00Z",
+  "odmVersion": "1.3.2",
+  "fileType": "Snapshot",
+  "studyOID": "ODM.EXAMPLE",
+  "studyName": "EXAMPLE",
+  "protocolName": "EXAMPLE",
+  "profile": [
+    "https://cdisc.org/dds/profiles/crf/1.0",
+    "https://cdisc.org/dds/profiles/define-xml/1.0"
+  ],
+  "inputs": [
+    {
+      "OID": "IN.USDM",
+      "name": "EXAMPLE USDM study design",
+      "type": "USDM",
+      "version": "4.0",
+      "href": "file:usdm/EXAMPLE.json"
+    },
+    {
+      "OID": "IN.LIB.CRF",
+      "name": "CDISC Library CRF specializations",
+      "type": "CRF Specialization",
+      "version": "2025-12-31",
+      "href": "https://library.cdisc.org/api/cosmos/v2"
+    },
+    {
+      "OID": "IN.LIB.CDASHIG",
+      "name": "CDASHIG",
+      "type": "CDISC Library",
+      "version": "2.3",
+      "standard": "STD.CDASHIG"
+    }
+  ],
+  "generation": [
+    {
+      "OID": "GEN.CRF.1",
+      "tool": "hand-authored example",
+      "toolVersion": "1.0",
+      "used": [
+        "IN.USDM",
+        "IN.LIB.CRF",
+        "IN.LIB.CDASHIG"
+      ]
+    }
+  ],
+  "standards": [
+    {
+      "OID": "STD.CDASHIG",
+      "name": "CDASHIG",
+      "type": "IG",
+      "version": "2.3",
+      "status": "FINAL"
+    },
+    {
+      "OID": "STD.CDASHCT",
+      "name": "CDISC/NCI",
+      "type": "CT",
+      "version": "2026-03-27",
+      "status": "FINAL",
+      "publishingSet": "CDASH"
+    },
+    {
+      "OID": "STD.SDTMIG",
+      "name": "SDTMIG",
+      "type": "IG",
+      "version": "3.4",
+      "status": "FINAL"
+    }
+  ],
+  "itemGroups": [
+    {
+      "OID": "IG.FORM.VITAL-SIGNS",
+      "name": "VITAL SIGNS",
+      "type": "Form",
+      "repeating": "No",
+      "mandatory": true,
+      "standard": "STD.CDASHIG",
+      "implements": [
+        {
+          "uri": "file:usdm/EXAMPLE.json#Activity_6",
+          "input": "IN.USDM",
+          "label": "USDM Activity_6 (Vital Signs)"
+        }
+      ],
+      "aliases": [
+        {
+          "context": "SDTM",
+          "name": "VS"
+        }
+      ],
+      "slices": [
+        {
+          "OID": "IG.SEC.VITAL-SIGNS.1",
+          "name": "Vital Signs",
+          "type": "Section",
+          "repeating": "No",
+          "mandatory": true,
+          "slices": [
+            {
+              "OID": "IG.CON.SYSBP_DENORMALIZED",
+              "name": "Systolic Blood Pressure (Denormalized)",
+              "type": "Concept",
+              "repeating": "No",
+              "mandatory": true,
+              "standard": "STD.CDASHIG",
+              "implementsConcept": "CONC.BiomedicalConcept_7",
+              "crfImplementationOption": "Denormalized",
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/cosmos/v2/mdr/specializations/crf/specializations/SYSBP_DENORMALIZED",
+                  "input": "IN.LIB.CRF",
+                  "label": "CRF specialization SYSBP_DENORMALIZED"
+                }
+              ],
+              "items": [
+                {
+                  "OID": "IT.CRF.SYSBP_VSORRES",
+                  "name": "SYSBP_VSORRES",
+                  "mandatory": true,
+                  "dataType": "integer",
+                  "length": 3,
+                  "question": "What was the result of the Systolic Blood Pressure measurement?",
+                  "prompt": "(Result)",
+                  "unitsItem": "IT.CRF.SYSBP_VSORRESU",
+                  "origin": [
+                    {
+                      "type": "Collected",
+                      "source": "Investigator"
+                    }
+                  ],
+                  "aliases": [
+                    {
+                      "context": "CDASH",
+                      "name": "VSORRES"
+                    }
+                  ],
+                  "implements": [
+                    {
+                      "uri": "https://library.cdisc.org/api/mdr/cdashig/2-3/domains/VS/fields/VSORRES",
+                      "standard": "STD.CDASHIG",
+                      "label": "CDASHIG 2.3 VS.VSORRES"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSORRES when VSTESTCD = SYSBP",
+                    "variables": [
+                      "VSORRES",
+                      "VSTESTCD",
+                      "VSTEST"
+                    ],
+                    "mapping": "direct"
+                  }
+                },
+                {
+                  "OID": "IT.CRF.SYSBP_VSORRESU",
+                  "name": "SYSBP_VSORRESU",
+                  "mandatory": true,
+                  "dataType": "text",
+                  "length": 10,
+                  "question": "What was the unit of the Systolic Blood Pressure measurement?",
+                  "prompt": "Unit",
+                  "codeList": "CL.CDASH.C66770",
+                  "preSpecifiedValue": "mmHg",
+                  "crfPrepopulatedCoding": {
+                    "code": "C49670",
+                    "codeSystem": "http://www.cdisc.org",
+                    "decode": "mmHg"
+                  },
+                  "origin": [
+                    {
+                      "type": "Protocol",
+                      "source": "Sponsor"
+                    }
+                  ],
+                  "implements": [
+                    {
+                      "uri": "file:usdm/EXAMPLE.json#BiomedicalConceptProperty_253",
+                      "input": "IN.USDM",
+                      "label": "USDM BiomedicalConceptProperty_253 (unit)"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSORRESU = mmHg when VSTESTCD = SYSBP",
+                    "variables": [
+                      "VSORRESU",
+                      "VSTESTCD",
+                      "VSTEST"
+                    ],
+                    "mapping": "direct"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "OID": "IG.VS",
+      "name": "VS",
+      "description": "Vital Signs",
+      "domain": "VS",
+      "purpose": "Tabulation",
+      "structure": "One record per vital sign measurement per visit per subject",
+      "observationClass": {
+        "name": "FINDINGS"
+      },
+      "standard": "STD.SDTMIG",
+      "keySequence": [
+        "IT.VS.VSTESTCD"
+      ],
+      "items": [
+        {
+          "OID": "IT.VS.VSTESTCD",
+          "name": "VSTESTCD",
+          "mandatory": true,
+          "dataType": "text",
+          "length": 8,
+          "origin": [
+            {
+              "type": "Assigned",
+              "source": "Sponsor"
+            }
+          ]
+        },
+        {
+          "OID": "IT.VS.VSORRES",
+          "name": "VSORRES",
+          "dataType": "text",
+          "length": 20,
+          "origin": [
+            {
+              "type": "Collected",
+              "source": "Investigator",
+              "sourceItems": [
+                {
+                  "item": "IT.CRF.SYSBP_VSORRES"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "codeLists": [
+    {
+      "OID": "CL.CDASH.C66770",
+      "name": "Units for Vital Signs Results",
+      "dataType": "text",
+      "coding": [
+        {
+          "code": "C66770",
+          "codeSystem": "http://www.cdisc.org",
+          "codeSystemVersion": "2026-03-27"
+        }
+      ],
+      "codeListItems": [
+        {
+          "codedValue": "mmHg",
+          "decode": "Millimeter of Mercury",
+          "coding": {
+            "code": "C49670",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        }
+      ]
+    }
+  ],
+  "studyEvents": [
+    {
+      "OID": "SE.SCREENING",
+      "name": "SCREENING",
+      "type": "Scheduled",
+      "repeating": false,
+      "itemGroups": [
+        "IG.FORM.VITAL-SIGNS"
+      ],
+      "implements": [
+        {
+          "uri": "file:usdm/EXAMPLE.json#Encounter_1",
+          "input": "IN.USDM"
+        }
+      ]
+    }
+  ],
+  "context": "Other",
+  "defineVersion": "2.1",
+  "studyDescription": "Example study"
+}

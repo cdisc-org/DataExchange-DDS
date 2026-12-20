@@ -1,6 +1,6 @@
 # DDS Validation and Documentation Makefile
 
-.PHONY: help install setup test validate lint linkml-lint check-syntax generate-json-schema generate-pydantic profiles clean docs docs-serve docs-build docs-deploy
+.PHONY: help install setup test validate lint linkml-lint check-syntax generate-json-schema generate-pydantic profiles validate-instances clean docs docs-serve docs-build docs-deploy
 
 help:
 	@echo "DDS Testing, Validation and Conversion"
@@ -14,6 +14,7 @@ help:
 	@echo "  linkml-lint                - Run LinkML schema linter"
 	@echo "  check-syntax               - Check YAML syntax"
 	@echo "  test                       - Validate examples and resolve profiles (pytest)"
+	@echo "  validate-instances         - Run the traceability validator (dds validate) on the examples"
 	@echo ""
 	@echo "Generators:"
 	@echo "  generate-json-schema       - Generate JSON Schema from LinkML"
@@ -44,6 +45,14 @@ validate:
 test:
 	@echo "Running tests..."
 	python -m pytest tests -q
+
+# The traceability tools (tools/dds). `pip install -e .` installs them as the `dds` command.
+DDS = PYTHONPATH=tools python -m dds
+VALID_EXAMPLES = $(foreach f,$(wildcard profiles/*/examples/*.json),$(if $(findstring /invalid-,$(f)),,$(f)))
+
+validate-instances:
+	@echo "Validating example instances (lineage, links, provenance, conformance)..."
+	$(DDS) validate $(VALID_EXAMPLES)
 
 lint:
 	@echo "Linting YAML file..."

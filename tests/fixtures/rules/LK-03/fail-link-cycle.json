@@ -1,0 +1,41 @@
+{
+  "OID": "MDV.LOOPA",
+  "name": "LOOPA",
+  "fileOID": "ODM.LOOPA",
+  "version": "1.0.0",
+  "itemGroups": [
+    {
+      "OID": "IG.A",
+      "name": "A",
+      "type": "Dataset",
+      "items": [
+        {
+          "OID": "IT.A.X",
+          "name": "X",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Predecessor",
+              "sourceItems": [
+                {
+                  "item": "b:IT.B.X"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "profile": [
+    "https://cdisc.org/dds/profiles/crf/1.0"
+  ],
+  "linkedInstances": [
+    {
+      "OID": "b",
+      "fileOID": "ODM.LOOPB",
+      "version": "1.0.0",
+      "href": "support-link-cycle.json"
+    }
+  ]
+}

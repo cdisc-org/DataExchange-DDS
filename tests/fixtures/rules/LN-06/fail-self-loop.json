@@ -1,0 +1,30 @@
+{
+  "OID": "MDV.T",
+  "name": "T",
+  "fileOID": "ODM.T",
+  "version": "1.0.0",
+  "itemGroups": [
+    {
+      "OID": "IG.T",
+      "name": "T",
+      "type": "Dataset",
+      "items": [
+        {
+          "OID": "IT.T.A",
+          "name": "A",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Predecessor",
+              "sourceItems": [
+                {
+                  "item": "IT.T.A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

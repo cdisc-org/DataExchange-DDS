@@ -1,0 +1,43 @@
+{
+  "OID": "MDV.CRFVS",
+  "name": "CRFVS",
+  "fileOID": "ODM.CRFVS",
+  "version": "1.0.0",
+  "itemGroups": [
+    {
+      "OID": "IG.FORM.VS",
+      "name": "VS",
+      "type": "Form",
+      "items": [
+        {
+          "OID": "IT.CRF.SYSBP_VSORRES",
+          "name": "SYSBP_VSORRES",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Collected",
+              "source": "Investigator"
+            }
+          ],
+          "crfSdtmTarget": {
+            "annotation": "VSORRES when VSTESTCD = SYSBP",
+            "variables": [
+              "VSORRES",
+              "VSTESTCD"
+            ],
+            "links": [
+              {
+                "dataset": "VS",
+                "variable": "VSORRES"
+              },
+              {
+                "dataset": "VS",
+                "variable": "VSTESTCD"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

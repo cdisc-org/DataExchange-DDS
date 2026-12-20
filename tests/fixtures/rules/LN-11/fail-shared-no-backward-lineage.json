@@ -1,0 +1,121 @@
+{
+  "OID": "MDV.T",
+  "name": "T",
+  "fileOID": "ODM.T",
+  "version": "1.0.0",
+  "itemGroups": [
+    {
+      "OID": "IG.FORM.VS",
+      "name": "VS",
+      "type": "Form",
+      "items": [
+        {
+          "OID": "IT.CRF.SYSBP_VSORRES",
+          "name": "SYSBP_VSORRES",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Collected",
+              "source": "Investigator"
+            }
+          ],
+          "crfSdtmTarget": {
+            "annotation": "VSORRES when VSTESTCD = SYSBP",
+            "variables": [
+              "VSORRES",
+              "VSTESTCD"
+            ],
+            "items": [
+              "IT.VS.VSORRES.SYSBP",
+              "IT.VS.VSTESTCD.SYSBP"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "OID": "IG.VS",
+      "name": "VS",
+      "type": "Dataset",
+      "items": [
+        {
+          "OID": "IT.VS.VSTESTCD",
+          "name": "VSTESTCD",
+          "dataType": "text"
+        },
+        {
+          "OID": "IT.VS.VSORRES",
+          "name": "VSORRES",
+          "dataType": "text"
+        }
+      ],
+      "domain": "VS",
+      "slices": [
+        {
+          "OID": "VL.VS.VSORRES",
+          "type": "ValueList",
+          "wasDerivedFrom": "IT.VS.VSORRES",
+          "items": [
+            {
+              "OID": "IT.VS.VSORRES.SYSBP",
+              "name": "VSORRES",
+              "dataType": "text",
+              "origin": [
+                {
+                  "type": "Collected",
+                  "source": "Investigator"
+                }
+              ],
+              "applicableWhen": [
+                "WC.VS.SYSBP"
+              ]
+            }
+          ]
+        },
+        {
+          "OID": "VL.VS.VSTESTCD",
+          "type": "ValueList",
+          "wasDerivedFrom": "IT.VS.VSTESTCD",
+          "items": [
+            {
+              "OID": "IT.VS.VSTESTCD.SYSBP",
+              "name": "VSTESTCD",
+              "dataType": "text",
+              "origin": [
+                {
+                  "type": "Assigned",
+                  "source": "Sponsor"
+                }
+              ],
+              "applicableWhen": [
+                "WC.VS.SYSBP"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "whereClauses": [
+    {
+      "OID": "WC.VS.SYSBP",
+      "conditions": [
+        "COND.VS.SYSBP"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "OID": "COND.VS.SYSBP",
+      "rangeChecks": [
+        {
+          "comparator": "EQ",
+          "checkValues": [
+            "SYSBP"
+          ],
+          "item": "IT.VS.VSTESTCD"
+        }
+      ]
+    }
+  ]
+}

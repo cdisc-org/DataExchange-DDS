@@ -1,0 +1,26 @@
+{
+  "OID": "MDV.UP",
+  "name": "UP",
+  "fileOID": "ODM.UP",
+  "version": "1.0.0",
+  "itemGroups": [
+    {
+      "OID": "IG.UP",
+      "name": "UP",
+      "type": "Dataset",
+      "items": [
+        {
+          "OID": "IT.UP.X",
+          "name": "X",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Collected",
+              "source": "Investigator"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

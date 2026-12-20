@@ -1,0 +1,59 @@
+{
+  "OID": "MDV.UPBAD",
+  "name": "UPBAD",
+  "fileOID": "ODM.UPBAD",
+  "version": "1.0.0",
+  "itemGroups": [
+    {
+      "OID": "IG.UP",
+      "name": "UP",
+      "type": "Dataset",
+      "items": [
+        {
+          "OID": "IT.UP.X",
+          "name": "X",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Derived",
+              "source": "Sponsor"
+            }
+          ],
+          "method": "MT.X"
+        },
+        {
+          "OID": "IT.UP.Y",
+          "name": "Y",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Predecessor",
+              "sourceItems": [
+                {
+                  "item": "IT.UP.X"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "OID": "MT.X",
+      "name": "MT.X",
+      "type": "Computation",
+      "description": "computes it",
+      "signature": {
+        "OID": "MT.X.SIG",
+        "parameters": [
+          {
+            "OID": "MT.X.P1",
+            "name": "P1"
+          }
+        ]
+      }
+    }
+  ]
+}

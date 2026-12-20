@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cdisc-dds-tools"
+version = "0.1.0"
+description = "Traceability tools for CDISC Dataset Definition Specification (DDS) instances: validate lineage, links, provenance and profile conformance, and trace items end to end."
+readme = "README.md"
+license = { file = "LICENSE.md" }
+requires-python = ">=3.10"
+dependencies = [
+    "pyyaml>=6",
+    "jsonschema>=4.18",
+]
+
+[project.scripts]
+dds = "dds.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "tools" }
+
+[tool.setuptools.packages.find]
+where = ["tools"]
+include = ["dds*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
