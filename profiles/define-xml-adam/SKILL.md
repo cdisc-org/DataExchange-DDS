@@ -16,4 +16,11 @@ It is a placeholder until the profile, its examples and its conformance rules ar
 - [`examples/`](examples/): example documents
 - [`rules/`](rules/): conformance rules
 
+## Traceability
+
+Every document for this profile records its inputs, generation activities, `implements` references and
+lineage, and claims the profile on its root. Follow the
+[DDS traceability skill](../../skills/dds-traceability/SKILL.md) as you write, and run `dds validate` before
+handing back.
+
 When `profile.yaml` changes, update the examples, the rules and this skill in the same pull request.
