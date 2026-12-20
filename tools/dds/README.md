@@ -16,7 +16,7 @@ PYTHONPATH=tools python -m dds validate profiles/define-xml-adam/examples/exampl
 Or install it (`pip install -e .`) and use the `dds` command:
 
 ```bash
-dds validate INSTANCE... [--links DIR] [--rules LN,LK,CF] [--format text|json] [--offline]
+dds validate INSTANCE... [--links DIR] [--rules LN,LK,MP,CF] [--format text|json] [--offline]
                          [--profiles DIR] [--profile-schema URI=PATH]
 dds checksum INSTANCE...      # the sha256 pin for LinkedInstance.checksum (RFC 8785 JCS)
 dds rules                     # the rule catalogue
@@ -49,6 +49,7 @@ for finding in report.findings:
 | `graph.py` | The lineage graph: source, value-level and method edges, shared by the validator and the trace command |
 | `rules/lineage.py` | LN-01 to LN-13 |
 | `rules/linking.py` | LK-01 to LK-05 |
+| `rules/provenance.py` | MP-01 to MP-06 |
 | `rules/conformance.py` | CF-01 and CF-02, with strip-and-validate views for instances that claim several profiles |
 | `profiles.py` | The profile registry and the views |
 | `findings.py` | The rule catalogue, findings and reports |

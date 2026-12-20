@@ -9,13 +9,13 @@ from .graph import LineageGraph
 from .instance import Instance, load_instance
 from .links import LinkSet
 from .profiles import ProfileRegistry, default_profiles_dir
-from .rules import Context, conformance, lineage, linking
+from .rules import Context, conformance, lineage, linking, provenance
 
 __all__ = ["validate", "IMPLEMENTED_FAMILIES"]
 
 # Rule families in the order they run. Conformance runs last, so that a schema error on an
 # element that already has a lineage or linking finding is folded into that finding.
-IMPLEMENTED_FAMILIES = ("LK", "LN", "CF")
+IMPLEMENTED_FAMILIES = ("LK", "LN", "MP", "CF")
 
 
 def validate(instance: Instance | str | Path, links_dir: str | Path | None = None,
@@ -35,6 +35,8 @@ def validate(instance: Instance | str | Path, links_dir: str | Path | None = Non
         linking.check(ctx)
     if any(r.startswith("LN-") for r in selected):
         lineage.check(ctx)
+    if any(r.startswith("MP-") for r in selected):
+        provenance.check(ctx)
     if any(r.startswith("CF-") for r in selected):
         conformance.check(ctx, registry)
 

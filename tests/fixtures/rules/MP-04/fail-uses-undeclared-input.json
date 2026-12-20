@@ -1,0 +1,98 @@
+{
+  "OID": "MDV.P",
+  "name": "P",
+  "fileOID": "ODM.P",
+  "version": "1.0.0",
+  "itemGroups": [
+    {
+      "OID": "IG.VS",
+      "name": "VS",
+      "type": "Dataset",
+      "items": [
+        {
+          "OID": "IT.VS.VSTESTCD",
+          "name": "VSTESTCD",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Collected",
+              "source": "Investigator"
+            }
+          ],
+          "implements": [
+            {
+              "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSTESTCD",
+              "standard": "STD.SDTMIG"
+            }
+          ]
+        },
+        {
+          "OID": "IT.VS.VSPOS",
+          "name": "VSPOS",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Protocol"
+            }
+          ],
+          "implements": [
+            {
+              "uri": "file:usdm/study.json#BiomedicalConceptProperty_1",
+              "input": "IN.USDM"
+            }
+          ],
+          "generatedBy": [
+            "GEN.1"
+          ]
+        }
+      ]
+    }
+  ],
+  "standards": [
+    {
+      "OID": "STD.SDTMIG",
+      "name": "SDTMIG",
+      "type": "IG",
+      "version": "3.4"
+    }
+  ],
+  "inputs": [
+    {
+      "OID": "IN.USDM",
+      "name": "Study design",
+      "type": "USDM",
+      "version": "4.0",
+      "href": "file:usdm/study.json"
+    },
+    {
+      "OID": "IN.LIB.SDTMIG",
+      "name": "SDTMIG",
+      "type": "CDISC Library",
+      "version": "3.4",
+      "standard": "STD.SDTMIG"
+    }
+  ],
+  "generation": [
+    {
+      "OID": "GEN.1",
+      "tool": "loader",
+      "toolVersion": "1.0",
+      "used": [
+        "IN.USDM",
+        "IN.LIB.SDTMIG"
+      ]
+    },
+    {
+      "OID": "GEN.2",
+      "tool": "editor",
+      "toolVersion": "2.1",
+      "used": [
+        "IN.LIB.SDTMIG",
+        "IN.COSMOS"
+      ],
+      "informedBy": [
+        "GEN.1"
+      ]
+    }
+  ]
+}

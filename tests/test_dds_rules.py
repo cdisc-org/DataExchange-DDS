@@ -24,6 +24,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from dds import canonicalize, checksum, validate  # noqa: E402
 from dds.cli import main  # noqa: E402
 from dds.findings import RULES  # noqa: E402
+from dds.validate import IMPLEMENTED_FAMILIES  # noqa: E402
 
 FIXTURES = ROOT / "tests" / "fixtures" / "rules"
 
@@ -52,7 +53,7 @@ def test_rule_fixture(rule, path):
 
 def test_every_implemented_rule_has_fixtures():
     folders = {p.name for p in FIXTURES.iterdir() if p.is_dir()}
-    implemented = {r for r in RULES if r.split("-")[0] in ("LN", "LK", "CF")}
+    implemented = {r for r in RULES if r.split("-")[0] in IMPLEMENTED_FAMILIES}
     for rule in sorted(implemented):
         assert rule in folders, f"no fixtures for {rule}"
         names = [p.name for p in (FIXTURES / rule).glob("*.json")]
