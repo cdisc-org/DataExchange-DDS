@@ -142,10 +142,12 @@ classes:
           - skos:prefLabel
       aliases:
         description: >-
-          Alternative name or identifier
+          Alternative name or identifier. Use an Alias to give the context the name applies in,
+          as ODM Alias does (for example context SDTM, name VS).
         any_of:
           - range: string
           - range: TranslatedText
+          - range: Alias
         multivalued: true
         inlined: true
         inlined_as_list: true
@@ -259,6 +261,44 @@ classes:
         any_of:
           - range: string
           - range: TranslatedText
+      question:
+        description: >-
+          The question put to the person completing the form, for example
+          "What was the date of the measurement?"
+        exact_mappings:
+          - odm:Question
+        any_of:
+          - range: string
+          - range: TranslatedText
+      prompt:
+        description: >-
+          A short label shown with the field on a form, for example "Date". ODM v2.0 Prompt;
+          ODM v1.3.2 carries it as an Alias with context prompt.
+        exact_mappings:
+          - odm:Prompt
+        any_of:
+          - range: string
+          - range: TranslatedText
+      definition:
+        description: >-
+          The definition of the field's content, such as the CDASHIG definition.
+        exact_mappings:
+          - odm:Definition
+        any_of:
+          - range: string
+          - range: TranslatedText
+      mappingInstructions:
+        description: >-
+          Instructions for mapping the collected value to its target standard, such as the CDASHIG
+          mapping instructions to SDTM.
+        any_of:
+          - range: string
+          - range: TranslatedText
+      unitsItem:
+        description: >-
+          Reference to the item that holds this item's unit of measure (ODM v2.0 ItemRef/@UnitsItemOID).
+        range: Item
+        inlined: false
 
   IsODMStandard:
     description: >-
@@ -329,6 +369,7 @@ classes:
     mixins:
       - ODMFileMetadata
       - StudyMetadata
+      - IsProfile
     attributes:
       itemGroups:
         description: >-
@@ -436,6 +477,13 @@ classes:
         description: >-
           Displays defined in this version of the metadata.
         range: Display
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
+      studyEvents:
+        description: >-
+          Study events (visits) and the forms collected at each, as in ODM StudyEventDef.
+        range: StudyEvent
         multivalued: true
         inlined: true
         inlined_as_list: true
@@ -568,6 +616,11 @@ classes:
         description: >-
           Type of item group
         range: ItemGroupType
+      repeating:
+        description: >-
+          Whether, and how, the item group repeats within its parent (ODM ItemGroupDef/@Repeating).
+          ODM v1.3.2 maps every value other than No to Yes.
+        range: RepeatingType
       items:
         description: Items in this group
         range: Item
@@ -715,6 +768,21 @@ classes:
         multivalued: true
         inlined: true
         inlined_as_list: true
+
+  Alias:
+    description: >-
+      An alternative name for an element in a named context, such as the SDTM annotation of a CRF
+      field or the USDM identifier of a form.
+    exact_mappings:
+      - odm:Alias
+    attributes:
+      context:
+        description: >-
+          The context in which the alias name applies, for example SDTM, CDASH, USDM or prompt.
+        required: true
+      name:
+        description: The alias name in that context.
+        required: true
 
   CodeList:
     description: >-
@@ -1580,6 +1648,45 @@ classes:
         range: Condition
         multivalued: true
 
+  StudyEvent:
+    description: >-
+      A study event, such as a scheduled visit, and the forms collected at it. NominalOccurrence
+      gives its timing; StudyEvent adds the forms and the ODM StudyEventDef attributes.
+    close_mappings:
+      - odm:StudyEventDef
+      - usdm:Encounter
+    is_a: GovernedElement
+    attributes:
+      type:
+        description: >-
+          Whether the event is scheduled, unscheduled, or common to all visits.
+        range: StudyEventType
+        required: true
+      repeating:
+        description: >-
+          Whether the event can occur more than once for a subject (ODM StudyEventDef/@Repeating).
+        range: boolean
+      category:
+        description: >-
+          Category of the event, such as the study epoch it falls in (ODM StudyEventDef/@Category).
+      itemGroups:
+        description: >-
+          References to the Form item groups collected at this event (ODM v1.3.2 FormRef, ODM v2.0
+          ItemGroupRef).
+        range: ItemGroup
+        multivalued: true
+        inlined: false
+      occurrence:
+        description: >-
+          When the event occurs.
+        range: NominalOccurrence
+        inlined: true
+      collectionExceptionCondition:
+        description: >-
+          Condition under which the event need not take place
+          (ODM StudyEventRef/@CollectionExceptionConditionOID).
+        range: Condition
+
   # New classes for Data Cube, Analysis Concept, and DTA governance
   DataStructureDefinition:
     description: >-
@@ -2377,6 +2484,33 @@ enums:
       Form:
         description: >-
           A data collection form.
+      Concept:
+        description: >-
+          The fields of a form that collect one biomedical concept (ODM v2.0 ItemGroupDef Type=Concept).
+
+  RepeatingType:
+    description: >-
+      Whether, and how, an item group repeats (ODM v2.0 ItemGroupDef/@Repeating).
+    permissible_values:
+      "No":
+        description: The item group occurs once.
+      Simple:
+        description: The item group repeats an unspecified number of times.
+      Static:
+        description: The item group repeats a fixed number of times, set by its parameters.
+      Dynamic:
+        description: The item group repeats a number of times determined from data.
+
+  StudyEventType:
+    description: >-
+      The type of a study event (ODM StudyEventDef/@Type).
+    permissible_values:
+      Scheduled:
+        description: A planned visit.
+      Unscheduled:
+        description: A visit that was not planned.
+      Common:
+        description: Data collected across visits, such as adverse events or concomitant medications.
 
   TimingType:
     description: >-
@@ -2538,6 +2672,10 @@ enums:
         description: Analysis Data Model Implementation Guide
       BIMO:
         description: Bioresearch Monitoring
+      CDASH:
+        description: Clinical Data Acquisition Standards Harmonization Model
+      CDASHIG:
+        description: Clinical Data Acquisition Standards Harmonization Implementation Guide
       CDISC/NCI:
         description: CDISC/NCI Controlled Terminology
       SDTMIG:
