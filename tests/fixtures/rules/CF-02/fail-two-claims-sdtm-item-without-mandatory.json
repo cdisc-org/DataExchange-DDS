@@ -292,5 +292,10 @@
   ],
   "context": "Other",
   "defineVersion": "2.1",
-  "studyDescription": "Example study"
+  "studyDescription": "Example study",
+  "annotatedCRFs": {
+    "OID": "DOC.ACRF",
+    "leafID": "LF.acrf",
+    "title": "Annotated CRF"
+  }
 }

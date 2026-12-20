@@ -9,8 +9,10 @@ An instance that claims several profiles is validated against each one's *view*:
 the instance that profile owns. The view keeps the header, the provenance and the links; keeps
 only the claims the profile accepts; keeps the item groups of the profile's lifecycle stage
 (Form, Section and Concept groups for the eCRF stage, every other group otherwise); keeps the
-code lists, where clauses, conditions and methods those groups use; and removes the extension
-slots the other claimed profiles add.
+code lists, where clauses, conditions and methods those groups use; keeps the root slots that
+belong to its stage (study events to the eCRF stage; analyses, displays and the annotated CRF
+reference to the Define-XML stage); and removes the extension slots the other claimed profiles
+add.
 """
 
 from __future__ import annotations
@@ -35,6 +37,13 @@ STAGE_BY_ID_PREFIX = (
     ("https://cdisc.org/dds/profiles/crf", "crf"),
     ("https://cdisc.org/dds/profiles/define-xml", "define"),
 )
+# Root slots that belong to one stage: a view for another stage leaves them out.
+STAGE_ROOT_SLOTS = {
+    "studyEvents": "crf",
+    "analyses": "define",
+    "displays": "define",
+    "annotatedCRFs": "define",      # def:AnnotatedCRF; a single reference in the Define-XML profile
+}
 
 
 def default_profiles_dir() -> Path | None:
@@ -139,7 +148,7 @@ class ProfileRegistry:
 # -- strip-and-validate views ---------------------------------------------------------------
 
 _ROOT_FILTERED = ("itemGroups", "codeLists", "whereClauses", "conditions", "methods",
-                  "analyses", "displays", "studyEvents", "profile")
+                  "profile") + tuple(STAGE_ROOT_SLOTS)
 
 
 def build_view(doc: dict, target: ProfileEntry, others: list[ProfileEntry]
@@ -173,18 +182,18 @@ def build_view(doc: dict, target: ProfileEntry, others: list[ProfileEntry]
 
     keep_list("itemGroups", in_stage)
     if stage is None:
-        for name in _ROOT_FILTERED:
-            if name != "profile" and name not in view and name in doc:
-                keep_list(name, lambda v: True)
+        for name in _ROOT_FILTERED:                 # an unknown stage: keep everything
+            if name not in ("profile", "itemGroups") and name in doc:
+                view[name] = copy.deepcopy(doc[name])
     else:
         used = _references(view.get("itemGroups", []), doc)
         keep_list("codeLists", lambda v: isinstance(v, dict) and v.get("OID") in used["codeLists"])
         keep_list("whereClauses", lambda v: isinstance(v, dict) and v.get("OID") in used["whereClauses"])
         keep_list("conditions", lambda v: isinstance(v, dict) and v.get("OID") in used["conditions"])
         keep_list("methods", lambda v: isinstance(v, dict) and v.get("OID") in used["methods"])
-        keep_list("studyEvents", lambda v: stage == "crf")
-        keep_list("analyses", lambda v: stage != "crf")
-        keep_list("displays", lambda v: stage != "crf")
+        for slot, owner in STAGE_ROOT_SLOTS.items():
+            if slot in doc and owner == stage:
+                view[slot] = copy.deepcopy(doc[slot])
 
     strip: dict[str, set[str]] = {}
     for other in others:
