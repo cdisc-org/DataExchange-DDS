@@ -1,0 +1,424 @@
+{
+  "OID": "MDV.STUDY",
+  "name": "STUDY",
+  "fileOID": "ODM.STUDY",
+  "version": "1.0.0",
+  "itemGroups": [
+    {
+      "OID": "IG.FORM.VS",
+      "name": "VS",
+      "type": "Form",
+      "items": [],
+      "slices": [
+        {
+          "OID": "IG.CON.SYSBP",
+          "name": "SYSBP",
+          "type": "Concept",
+          "items": [
+            {
+              "OID": "IT.CRF.SYSBP_VSORRES",
+              "name": "SYSBP_VSORRES",
+              "dataType": "text",
+              "origin": [
+                {
+                  "type": "Collected",
+                  "source": "Investigator"
+                }
+              ],
+              "crfSdtmTarget": {
+                "annotation": "VSORRES when VSTESTCD = SYSBP",
+                "variables": [
+                  "VSORRES",
+                  "VSTESTCD"
+                ],
+                "items": [
+                  "IT.VS.VSORRES.SYSBP",
+                  "IT.VS.VSTESTCD.SYSBP"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "OID": "IG.CON.HR",
+          "name": "HR",
+          "type": "Concept",
+          "items": [
+            {
+              "OID": "IT.CRF.HR_VSORRES",
+              "name": "HR_VSORRES",
+              "dataType": "text",
+              "origin": [
+                {
+                  "type": "Collected",
+                  "source": "Investigator"
+                }
+              ],
+              "crfSdtmTarget": {
+                "annotation": "VSORRES when VSTESTCD = HR",
+                "variables": [
+                  "VSORRES",
+                  "VSTESTCD"
+                ],
+                "items": [
+                  "IT.VS.VSORRES.HR",
+                  "IT.VS.VSTESTCD.HR"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "OID": "IG.CON.DATE",
+          "name": "DATE",
+          "type": "Concept",
+          "items": [
+            {
+              "OID": "IT.CRF.VSDAT",
+              "name": "VSDAT",
+              "dataType": "text",
+              "origin": [
+                {
+                  "type": "Collected",
+                  "source": "Investigator"
+                }
+              ],
+              "crfSdtmTarget": {
+                "annotation": "VSDTC",
+                "variables": [
+                  "VSDTC"
+                ],
+                "items": [
+                  "IT.VS.VSDTC"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "OID": "IG.VS",
+      "name": "VS",
+      "type": "Dataset",
+      "items": [
+        {
+          "OID": "IT.VS.USUBJID",
+          "name": "USUBJID",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Assigned",
+              "source": "Sponsor"
+            }
+          ]
+        },
+        {
+          "OID": "IT.VS.VSTESTCD",
+          "name": "VSTESTCD",
+          "dataType": "text"
+        },
+        {
+          "OID": "IT.VS.VSORRES",
+          "name": "VSORRES",
+          "dataType": "text"
+        },
+        {
+          "OID": "IT.VS.VSDTC",
+          "name": "VSDTC",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Collected",
+              "source": "Investigator",
+              "sourceItems": [
+                {
+                  "item": "IT.CRF.VSDAT"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "OID": "IT.VS.VSSTRESN",
+          "name": "VSSTRESN",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Derived",
+              "source": "Sponsor",
+              "sourceItems": [
+                {
+                  "item": "IT.VS.VSORRES"
+                },
+                {
+                  "item": "IT.VS.VSTESTCD"
+                }
+              ]
+            }
+          ],
+          "method": "MT.VS.VSSTRESN",
+          "implements": [
+            {
+              "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSSTRESN",
+              "standard": "STD.SDTMIG",
+              "label": "SDTMIG 3.4 VS.VSSTRESN"
+            }
+          ]
+        },
+        {
+          "OID": "IT.VS.VSSEQ",
+          "name": "VSSEQ",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Derived",
+              "source": "Sponsor",
+              "sourceItems": [
+                {
+                  "item": "IT.VS.USUBJID"
+                },
+                {
+                  "item": "IT.VS.VSTESTCD"
+                },
+                {
+                  "item": "IT.VS.VSDTC"
+                }
+              ]
+            }
+          ],
+          "method": "MT.VS.VSSEQ"
+        }
+      ],
+      "domain": "VS",
+      "slices": [
+        {
+          "OID": "VL.VS.VSORRES",
+          "type": "ValueList",
+          "wasDerivedFrom": "IT.VS.VSORRES",
+          "items": [
+            {
+              "OID": "IT.VS.VSORRES.SYSBP",
+              "name": "VSORRES",
+              "dataType": "text",
+              "origin": [
+                {
+                  "type": "Collected",
+                  "source": "Investigator",
+                  "sourceItems": [
+                    {
+                      "item": "IT.CRF.SYSBP_VSORRES"
+                    }
+                  ]
+                }
+              ],
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.SYSBP"
+              ]
+            },
+            {
+              "OID": "IT.VS.VSORRES.HR",
+              "name": "VSORRES",
+              "dataType": "text",
+              "origin": [
+                {
+                  "type": "Collected",
+                  "source": "Investigator",
+                  "sourceItems": [
+                    {
+                      "item": "IT.CRF.HR_VSORRES"
+                    }
+                  ]
+                }
+              ],
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.HR"
+              ]
+            }
+          ]
+        },
+        {
+          "OID": "VL.VS.VSTESTCD",
+          "type": "ValueList",
+          "wasDerivedFrom": "IT.VS.VSTESTCD",
+          "items": [
+            {
+              "OID": "IT.VS.VSTESTCD.SYSBP",
+              "name": "VSTESTCD",
+              "dataType": "text",
+              "origin": [
+                {
+                  "type": "Assigned",
+                  "source": "Sponsor",
+                  "sourceItems": [
+                    {
+                      "item": "IT.CRF.SYSBP_VSORRES"
+                    }
+                  ]
+                }
+              ],
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.SYSBP"
+              ]
+            },
+            {
+              "OID": "IT.VS.VSTESTCD.HR",
+              "name": "VSTESTCD",
+              "dataType": "text",
+              "origin": [
+                {
+                  "type": "Assigned",
+                  "source": "Sponsor",
+                  "sourceItems": [
+                    {
+                      "item": "IT.CRF.HR_VSORRES"
+                    }
+                  ]
+                }
+              ],
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.HR"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "OID": "MT.VS.VSSTRESN",
+      "name": "MT.VS.VSSTRESN",
+      "type": "Computation",
+      "description": "computes it",
+      "signature": {
+        "OID": "MT.VS.VSSTRESN.SIG",
+        "parameters": [
+          {
+            "OID": "MT.VS.VSSTRESN.P1",
+            "name": "VSORRES",
+            "items": [
+              "IT.VS.VSORRES"
+            ]
+          },
+          {
+            "OID": "MT.VS.VSSTRESN.P2",
+            "name": "VSTESTCD",
+            "items": [
+              "IT.VS.VSTESTCD"
+            ]
+          }
+        ]
+      },
+      "expressions": [
+        {
+          "context": "Python 3.12",
+          "expression": "to_standard(VSORRES, VSTESTCD)"
+        }
+      ]
+    },
+    {
+      "OID": "MT.VS.VSSEQ",
+      "name": "MT.VS.VSSEQ",
+      "type": "Computation",
+      "description": "computes it",
+      "signature": {
+        "OID": "MT.VS.VSSEQ.SIG",
+        "parameters": [
+          {
+            "OID": "MT.VS.VSSEQ.P1",
+            "name": "USUBJID",
+            "items": [
+              "IT.VS.USUBJID"
+            ]
+          },
+          {
+            "OID": "MT.VS.VSSEQ.P2",
+            "name": "VSTESTCD",
+            "items": [
+              "IT.VS.VSTESTCD"
+            ]
+          },
+          {
+            "OID": "MT.VS.VSSEQ.P3",
+            "name": "VSDTC",
+            "items": [
+              "IT.VS.VSDTC"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "whereClauses": [
+    {
+      "OID": "WC.VS.VSTESTCD.SYSBP",
+      "conditions": [
+        "COND.VS.VSTESTCD.SYSBP"
+      ]
+    },
+    {
+      "OID": "WC.VS.VSTESTCD.HR",
+      "conditions": [
+        "COND.VS.VSTESTCD.HR"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "OID": "COND.VS.VSTESTCD.SYSBP",
+      "rangeChecks": [
+        {
+          "comparator": "EQ",
+          "checkValues": [
+            "SYSBP"
+          ],
+          "item": "IT.VS.VSTESTCD"
+        }
+      ]
+    },
+    {
+      "OID": "COND.VS.VSTESTCD.HR",
+      "rangeChecks": [
+        {
+          "comparator": "EQ",
+          "checkValues": [
+            "HR"
+          ],
+          "item": "IT.VS.VSTESTCD"
+        }
+      ]
+    }
+  ],
+  "standards": [
+    {
+      "OID": "STD.SDTMIG",
+      "name": "SDTMIG",
+      "type": "IG",
+      "version": "3.4"
+    }
+  ],
+  "inputs": [
+    {
+      "OID": "IN.LIB.SDTMIG",
+      "name": "SDTMIG",
+      "type": "CDISC Library",
+      "version": "3.4",
+      "standard": "STD.SDTMIG"
+    }
+  ],
+  "generation": [
+    {
+      "OID": "GEN.1",
+      "tool": "hand-authored fixture",
+      "toolVersion": "1.0",
+      "used": [
+        "IN.LIB.SDTMIG"
+      ]
+    }
+  ],
+  "profile": [
+    "https://cdisc.org/dds/profiles/crf/1.0",
+    "https://cdisc.org/dds/profiles/define-xml/sdtm/1.0"
+  ]
+}

@@ -28,7 +28,8 @@ import yaml
 
 from .instance import CRF_GROUP_TYPES, as_list
 
-__all__ = ["ProfileEntry", "ProfileRegistry", "build_view", "default_profiles_dir", "CLAIM_VERSION"]
+__all__ = ["ProfileEntry", "ProfileRegistry", "build_view", "default_profiles_dir", "group_references",
+           "CLAIM_VERSION", "STAGE_BY_ID_PREFIX", "STAGE_ROOT_SLOTS"]
 
 CLAIM_VERSION = re.compile(r"^(?P<id>.+)/(?P<version>\d+\.\d+(?:\.\d+)?)$")
 
@@ -186,7 +187,7 @@ def build_view(doc: dict, target: ProfileEntry, others: list[ProfileEntry]
             if name not in ("profile", "itemGroups") and name in doc:
                 view[name] = copy.deepcopy(doc[name])
     else:
-        used = _references(view.get("itemGroups", []), doc)
+        used = group_references(view.get("itemGroups", []), doc, analyses=stage != "crf")
         keep_list("codeLists", lambda v: isinstance(v, dict) and v.get("OID") in used["codeLists"])
         keep_list("whereClauses", lambda v: isinstance(v, dict) and v.get("OID") in used["whereClauses"])
         keep_list("conditions", lambda v: isinstance(v, dict) and v.get("OID") in used["conditions"])
@@ -205,7 +206,9 @@ def build_view(doc: dict, target: ProfileEntry, others: list[ProfileEntry]
     return view, index_map
 
 
-def _references(groups: list, doc: dict) -> dict[str, set]:
+def group_references(groups: list, doc: dict, analyses: bool = True) -> dict[str, set]:
+    """The code lists, where clauses, conditions and methods that ``groups`` use (and, with
+    ``analyses``, that the instance's analyses use), following code list and condition parents."""
     used: dict[str, set] = {"codeLists": set(), "whereClauses": set(), "conditions": set(), "methods": set()}
 
     def walk_group(g: Any) -> None:
@@ -227,7 +230,7 @@ def _references(groups: list, doc: dict) -> dict[str, set]:
 
     for g in groups:
         walk_group(g)
-    for analysis in as_list(doc.get("analyses")):
+    for analysis in as_list(doc.get("analyses") if analyses else None):
         if isinstance(analysis, dict):
             used["whereClauses"].update(r for r in as_list(analysis.get("applicableWhen")) if isinstance(r, str))
             if isinstance(analysis.get("analysisMethod"), str):

@@ -22,7 +22,7 @@ from pathlib import Path
 from .canonical import checksum
 from .instance import Element, Instance, load_document, split_ref
 
-__all__ = ["LinkIssue", "LinkSet", "Resolution"]
+__all__ = ["LinkIssue", "LinkSet", "Resolution", "location_key"]
 
 
 @dataclass
@@ -59,18 +59,26 @@ class _Link:
 class LinkSet:
     """The subject instance and every instance it links to, transitively."""
 
-    def __init__(self, subject: Instance, links_dir: str | Path | None = None, fetch: bool = True):
+    def __init__(self, subject: Instance, links_dir: str | Path | None = None, fetch: bool = True,
+                 cache: dict[str, Instance] | None = None):
+        """``cache`` (location -> Instance) can be shared between link sets, so that one file is
+        one Instance across them, as the downstream trace needs."""
         self.subject = subject
         self.links_dir = Path(links_dir) if links_dir else None
         self.fetch = fetch
         self.issues: list[LinkIssue] = []
         self.instances: list[Instance] = [subject]
         self._links: dict[int, dict[str, _Link]] = {}   # id(instance) -> prefix -> link
-        self._by_location: dict[str, Instance] = {}
+        self._by_location: dict[str, Instance] = cache if cache is not None else {}
         if subject.location:
-            self._by_location[_location_key(subject.location)] = subject
+            self._by_location.setdefault(location_key(subject.location), subject)
         self._dir_index: dict[tuple[str, str], Path] | None = None
         self._load_all()
+
+    @property
+    def cache(self) -> dict[str, Instance]:
+        """The instances loaded so far, by location; pass it to another LinkSet to share them."""
+        return self._by_location
 
     # -- loading -----------------------------------------------------------------
 
@@ -89,7 +97,7 @@ class LinkSet:
         return self._dir_index
 
     def _open(self, location: str) -> Instance:
-        key = _location_key(location)
+        key = location_key(location)
         if key in self._by_location:
             return self._by_location[key]
         if location.startswith(("http://", "https://")):
@@ -253,16 +261,17 @@ class LinkSet:
         return Resolution(ref, status if el is not None else "missing", target, oid, el, prefix)
 
     def qualified_name(self, inst: Instance, oid: str) -> str:
-        """How the subject would write a reference to ``oid`` in ``inst``: local or prefix:OID."""
+        """How the subject would write a reference to ``oid`` in ``inst``: local, or prefix:OID
+        for an instance the subject links. The bare OID for any other instance."""
         if inst is self.subject:
             return oid
         for prefix, link in self._links.get(id(self.subject), {}).items():
             if link.target is inst:
                 return f"{prefix}:{oid}"
-        return f"{inst.label}:{oid}"
+        return oid
 
 
-def _location_key(location: str) -> str:
+def location_key(location: str) -> str:
     if location.startswith(("http://", "https://")):
         return location
     try:
