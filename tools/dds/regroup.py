@@ -23,7 +23,7 @@ from typing import Any
 from .canonical import checksum
 from .instance import CRF_GROUP_TYPES, as_list
 from .links import LinkSet
-from .profiles import STAGE_BY_ID_PREFIX, STAGE_ROOT_SLOTS, group_references
+from .profiles import STAGE_BY_ID_PREFIX, STAGE_ROOT_SLOTS, group_references, standards_used
 
 __all__ = ["split", "merge", "RegroupError"]
 
@@ -190,6 +190,14 @@ def split(doc: dict, prefix: str, groups: set[str] | None = None, stage: str | N
         for link in as_list(target.get("links")):
             if isinstance(link, dict) and link.get("item") is not None and link.get("item") not in up_items:
                 del link["item"]
+
+    # Each side declares the standards its content references (and any nothing references).
+    for side in (up, down):
+        if "standards" in side:
+            keep = standards_used(side, doc)
+            side["standards"] = [s for s in side["standards"] if not isinstance(s, dict) or s.get("OID") in keep]
+            if not side["standards"]:
+                del side["standards"]
 
     # The downstream's references to what moved now cross the boundary.
     crossing = moved_groups | moved_items

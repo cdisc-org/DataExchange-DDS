@@ -41,7 +41,7 @@ class Tracer:
             return
         cache = self.links.cache
         seen = {id(i) for ls in self._universe for i in ls.instances}
-        for path in sorted(Path(links_dir).rglob("*.json")):
+        for path in sorted(Path(links_dir).glob("*.json")):
             try:
                 inst = load_instance(path)
             except (OSError, ValueError):

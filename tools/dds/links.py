@@ -6,8 +6,8 @@ instances transitively, checks each pin (``fileOID``, ``version`` and, when decl
 and resolves references relative to the instance that makes them, so ``crf:IT.CRF.X`` means the
 same thing wherever it is read.
 
-Linked instances are found in a local directory first (``--links DIR``, matched by ``fileOID`` and
-``version``), then at their ``href``: a path relative to the declaring instance, a ``file:`` URI,
+Linked instances are found in a local directory first (``--links DIR``, the files directly in it,
+matched by ``fileOID`` and ``version``), then at their ``href``: a path relative to the declaring instance, a ``file:`` URI,
 or an ``http(s)`` URL.
 """
 
@@ -86,7 +86,7 @@ class LinkSet:
         if self._dir_index is None:
             self._dir_index = {}
             if self.links_dir and self.links_dir.is_dir():
-                for p in sorted(self.links_dir.rglob("*.json")):
+                for p in sorted(self.links_dir.glob("*.json")):
                     try:
                         data = json.loads(p.read_text(encoding="utf-8"))
                     except (OSError, ValueError):

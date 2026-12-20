@@ -198,12 +198,8 @@ def build_view(doc: dict, target: ProfileEntry, others: list[ProfileEntry]
                 view[slot] = copy.deepcopy(doc[slot])
 
     if stage is not None and "standards" in doc:
-        # A view keeps the standards its own content references, and any standard nothing
-        # references (which belongs to no stage in particular).
-        in_view = _standard_refs({k: v for k, v in view.items() if k != "standards"})
-        anywhere = _standard_refs({k: v for k, v in doc.items() if k != "standards"})
-        keep_list("standards", lambda v: not isinstance(v, dict) or v.get("OID") in in_view
-                  or v.get("OID") not in anywhere)
+        keep = standards_used(view, doc)
+        keep_list("standards", lambda v: not isinstance(v, dict) or v.get("OID") in keep)
 
     strip: dict[str, set[str]] = {}
     for other in others:
@@ -213,6 +209,16 @@ def build_view(doc: dict, target: ProfileEntry, others: list[ProfileEntry]
         schema = target.schema
         _strip_extensions(view, schema, schema.get("$defs", {}), strip, _root_class(schema))
     return view, index_map
+
+
+def standards_used(part: dict, doc: dict) -> set[str]:
+    """The OIDs of the standards declared in ``doc`` that belong in ``part`` (a view of it, or one
+    side of a split): those ``part``'s content references, and those nothing in ``doc``
+    references, which belong to no stage in particular."""
+    in_part = _standard_refs({k: v for k, v in part.items() if k != "standards"})
+    anywhere = _standard_refs({k: v for k, v in doc.items() if k != "standards"})
+    return {v.get("OID") for v in as_list(doc.get("standards")) if isinstance(v, dict)
+            and (v.get("OID") in in_part or v.get("OID") not in anywhere)}
 
 
 def _standard_refs(node: Any) -> set[str]:

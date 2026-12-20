@@ -58,7 +58,6 @@ PINNED = {  # revision -> sha256 of the file at that revision
 }
 LIB = "https://library.cdisc.org/api"
 CRF_CLAIM = "https://cdisc.org/dds/profiles/crf/1.0"
-SDTM_STANDARDS = ("STD.SDTMIG", "STD.SDTMCT")
 SDTM_CLAIM = "https://cdisc.org/dds/profiles/define-xml/sdtm/1.0"
 DDE_GEN, DEMO_GEN = "GEN.DDE.CRF", "GEN.DEMO.1"
 FORM_OID, VS_OID = "IG.FORM.VITAL-SIGNS", "IG.VS"
@@ -96,6 +95,8 @@ def inputs_and_activities(fixture_rev: str, fixture_sha: str, usdm_rev: str, usd
          "version": "4.0", "href": usdm_href, "checksum": f"sha256:{usdm_sha}"},
         {"OID": "IN.LIB.SDTMIG", "name": "SDTMIG", "type": "CDISC Library", "version": "3.4",
          "href": f"{LIB}/mdr/sdtmig/3-4", "standard": "STD.SDTMIG"},
+        # The CDASH inputs name no standard: both instances declare the inputs (the DDE loader used
+        # them), and the Define-XML SDTM profile does not allow the CDASH standards.
         {"OID": "IN.LIB.CDASHIG", "name": "CDASHIG", "type": "CDISC Library", "version": "2.3",
          "href": f"{LIB}/mdr/cdashig/2-3"},
         {"OID": "IN.CT.SDTM", "name": "CDISC/NCI SDTM Controlled Terminology", "type": "Controlled Terminology",
@@ -420,9 +421,6 @@ def split_demo(combined: dict) -> tuple[dict, dict]:
     sdtm["description"] = ("The PrE0102 (NCT01797120) SDTM VS dataset, with lineage back to the eCRF "
                            "fields in crf.json.")
     sdtm["href"] = "sdtm.json"
-    # The SDTM profile declares SDTM standards only. Both instances declare the CDASH inputs
-    # (the DDE loader used them), so those inputs name no standard.
-    sdtm["standards"] = [s for s in sdtm["standards"] if s["OID"] in SDTM_STANDARDS]
     pin(sdtm, "crf", crf)
     return crf, sdtm
 

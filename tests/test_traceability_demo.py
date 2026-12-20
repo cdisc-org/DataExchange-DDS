@@ -196,6 +196,22 @@ def test_merged_instance_gives_the_same_traces(merged_path):
     assert {oid: merged[oid] for oid in linked} == linked
 
 
+def test_splitting_the_merged_instance_gives_valid_linked_instances(merged_path, tmp_path):
+    from dds.regroup import split
+    crf, sdtm = split(load_document(merged_path), "crf", stage="crf", href="crf.json")
+    (tmp_path / "crf.json").write_text(json.dumps(crf))
+    (tmp_path / "sdtm.json").write_text(json.dumps(sdtm))
+    assert {s["OID"] for s in sdtm["standards"]} == {"STD.SDTMIG", "STD.SDTMCT"}
+    for name in ("crf.json", "sdtm.json"):
+        report = validate(tmp_path / name, fetch=False)
+        assert not report.findings, report.to_text()
+
+
+def test_a_down_trace_finds_consumers_in_the_links_folder_only():
+    root = trace(CRF, "IT.CRF.VSDAT", links_dir=DEMO, direction="down", fetch=False)["root"]
+    assert {c["instance"] for c in root["children"]} == {"sdtm.json"}
+
+
 # -- the build is reproducible ---------------------------------------------------------------
 
 @pytest.mark.skipif(not os.environ.get("DDE_REPO"), reason="set DDE_REPO to a data-definition-engine checkout")

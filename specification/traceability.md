@@ -146,8 +146,8 @@ context can expand `crf:` to the linked instance's `href`.
 
 A validator or trace resolves each linked instance as follows:
 
-1. In a local directory named by the user (`--links DIR`), as the instance there whose `fileOID` and `version`
-   match the declaration. This supports offline and CI use.
+1. In a local directory named by the user (`--links DIR`), as the instance directly in it whose `fileOID` and
+   `version` match the declaration. This supports offline and CI use.
 2. Otherwise at `href`: a path relative to the declaring instance, a `file:` URI, or an `http(s)` URL. A tool
    **may** refuse to fetch remote URLs (`--offline`).
 

@@ -116,8 +116,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     def add_link_options(p):
         p.add_argument("--links", metavar="DIR",
-                       help="folder to look for linked instances in (matched by fileOID and version) "
-                            "before their href")
+                       help="folder to look for linked instances in, not its subfolders (matched by "
+                            "fileOID and version), before their href")
         p.add_argument("--offline", action="store_true", help="never fetch linked instances over http(s)")
 
     p = sub.add_parser("validate", help="check lineage, links, provenance and profile conformance")
