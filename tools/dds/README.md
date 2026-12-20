@@ -2,8 +2,9 @@
 
 The `dds` package validates and traces DDS instances: the lineage of every item, the links
 between instances, the provenance of the metadata, and conformance to the profiles an instance
-claims. The rules it runs are defined in the DDS specification. Each rule has an id (`LN-03`), a
-severity, and fixtures in [`tests/fixtures/rules`](../../tests/fixtures/rules/).
+claims. The rules it runs are defined in the
+[DDS Traceability Specification](../../specification/traceability.md). Each rule has an id
+(`LN-03`), a severity, and fixtures in [`tests/fixtures/rules`](../../tests/fixtures/rules/).
 
 ## Running it
 
