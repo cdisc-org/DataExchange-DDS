@@ -1,6 +1,6 @@
 # DDS Validation and Documentation Makefile
 
-.PHONY: help install setup test validate lint linkml-lint check-syntax generate-json-schema generate-pydantic clean docs docs-serve docs-build docs-deploy
+.PHONY: help install setup test validate lint linkml-lint check-syntax generate-json-schema generate-pydantic profiles clean docs docs-serve docs-build docs-deploy
 
 help:
 	@echo "DDS Testing, Validation and Conversion"
@@ -18,6 +18,7 @@ help:
 	@echo "Generators:"
 	@echo "  generate-json-schema       - Generate JSON Schema from LinkML"
 	@echo "  generate-pydantic          - Generate Pydantic models from LinkML"
+	@echo "  profiles                   - Regenerate every profile snapshot and JSON Schema"
 	@echo "  clean                      - Clean up generated files"
 	@echo ""
 	@echo "Documentation:"
@@ -62,6 +63,23 @@ generate-pydantic:
 	@echo "Generating Pydantic models from LinkML..."
 	linkml generate pydantic --meta auto model/dds.yaml > generated/dds.py
 	@echo "Pydantic models generated: generated/dds.py"
+
+# Profile snapshots and JSON Schemas. A child profile resolves against its parent's snapshot.
+# The model declares no version yet, so profiles on the model need --allow-unversioned-base.
+RESOLVE = python tools/dds_profile_snapshot.py
+
+profiles:
+	@echo "Resolving profiles..."
+	$(RESOLVE) --base model/dds.yaml -d profiles/define-xml/profile.yaml \
+		-o profiles/define-xml/snapshot.yaml --json-schema profiles/define-xml/define-xml.schema.json \
+		--allow-unversioned-base
+	$(RESOLVE) --base profiles/define-xml/snapshot.yaml -d profiles/define-xml-sdtm/profile.yaml \
+		-o profiles/define-xml-sdtm/snapshot.yaml --json-schema profiles/define-xml-sdtm/define-xml-sdtm.schema.json
+	$(RESOLVE) --base profiles/define-xml/snapshot.yaml -d profiles/define-xml-adam/profile.yaml \
+		-o profiles/define-xml-adam/snapshot.yaml --json-schema profiles/define-xml-adam/define-xml-adam.schema.json
+	$(RESOLVE) --base model/dds.yaml -d profiles/crf/profile.yaml \
+		-o profiles/crf/snapshot.yaml --json-schema profiles/crf/crf.schema.json \
+		--allow-unversioned-base
 
 # Documentation generation (suppress gen-doc warnings)
 docs:

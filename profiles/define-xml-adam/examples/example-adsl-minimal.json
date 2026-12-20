@@ -2,12 +2,58 @@
  "OID": "MDV.ADAM",
  "name": "ADaM MDV",
  "fileOID": "ODM.ADAM",
+ "version": "0.1.0",
  "creationDateTime": "2026-08-31T00:00:00+00:00",
  "odmVersion": "1.3.2",
  "fileType": "Snapshot",
  "defineVersion": "2.1.0",
+ "context": "Other",
  "studyOID": "ODM.LZZT",
  "studyName": "LZZT",
+ "studyDescription": "Example ADaM subject-level dataset for the LZZT study",
+ "protocolName": "LZZT",
+ "profile": [
+  "https://cdisc.org/dds/profiles/define-xml/adam/1.0"
+ ],
+ "linkedInstances": [
+  {
+   "OID": "sdtm",
+   "fileOID": "ODM.SDTM",
+   "version": "1.0.0",
+   "href": "lzzt-sdtm.json",
+   "profile": [
+    "https://cdisc.org/dds/profiles/define-xml/sdtm/1.0"
+   ],
+   "description": "The LZZT tabulation DDS this ADaM instance derives from (not included in this example)."
+  }
+ ],
+ "inputs": [
+  {
+   "OID": "IN.LIB.ADAMIG",
+   "name": "ADaMIG",
+   "type": "CDISC Library",
+   "version": "1.3",
+   "standard": "STD.ADAMIG"
+  },
+  {
+   "OID": "IN.DDS.SDTM",
+   "name": "LZZT tabulation DDS",
+   "type": "DDS Instance",
+   "version": "1.0.0",
+   "href": "lzzt-sdtm.json"
+  }
+ ],
+ "generation": [
+  {
+   "OID": "GEN.ADAM.1",
+   "tool": "hand-authored example",
+   "toolVersion": "1.0",
+   "used": [
+    "IN.LIB.ADAMIG",
+    "IN.DDS.SDTM"
+   ]
+  }
+ ],
  "standards": [
   {
    "OID": "STD.ADAMIG",
@@ -37,7 +83,24 @@
        "type": "Predecessor",
        "sourceItems": [
         {
-         "item": "IT.DM.USUBJID"
+         "item": "sdtm:IT.DM.USUBJID"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "OID": "IT.ADSL.AGE",
+     "name": "AGE",
+     "mandatory": false,
+     "dataType": "integer",
+     "length": 3,
+     "origin": [
+      {
+       "type": "Predecessor",
+       "sourceItems": [
+        {
+         "item": "sdtm:IT.DM.AGE"
         }
        ]
       }
@@ -51,11 +114,37 @@
      "length": 8,
      "origin": [
       {
-       "type": "Derived"
+       "type": "Derived",
+       "source": "Sponsor",
+       "sourceItems": [
+        {
+         "item": "IT.ADSL.AGE",
+         "parameter": "AGE"
+        }
+       ]
       }
-     ]
+     ],
+     "method": "MT.ADSL.AGEGR1"
     }
    ]
+  }
+ ],
+ "methods": [
+  {
+   "OID": "MT.ADSL.AGEGR1",
+   "name": "Age group 1",
+   "type": "Computation",
+   "description": "AGEGR1 = '<65' when AGE < 65, '>=65' when AGE >= 65.",
+   "signature": {
+    "parameters": [
+     {
+      "OID": "PA.ADSL.AGEGR1.AGE",
+      "name": "AGE",
+      "dataType": "integer",
+      "orderNumber": 1
+     }
+    ]
+   }
   }
  ]
 }

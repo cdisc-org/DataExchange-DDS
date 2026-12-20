@@ -62,9 +62,10 @@ All profiles are drafts.
 | [`define-xml`](profiles/define-xml/profile.yaml) | DDS model | Common Define-XML v2.1 constraints shared by the SDTM and ADaM profiles |
 | [`define-xml-sdtm`](profiles/define-xml-sdtm/) | `define-xml` | SDTM tabulation datasets: differential, snapshot and JSON Schema |
 | [`define-xml-adam`](profiles/define-xml-adam/) | `define-xml` | ADaM analysis datasets, including analysis results metadata: differential, snapshot and JSON Schema |
+| [`crf`](profiles/crf/) | DDS model | ODM v1.3.2 and v2.0 CRF and aCRF generation: differential, snapshot and JSON Schema |
 
 [`profiles/define-xml-adam/examples/example-adsl-minimal.json`](profiles/define-xml-adam/examples/example-adsl-minimal.json) is a minimal ADaM example instance.
-The CRF/aCRF and DTA profiles are planned (see [Roadmap](#roadmap)).
+The DTA profile is planned (see [Roadmap](#roadmap)).
 
 ## Use Cases
 
@@ -157,6 +158,7 @@ generated JSON Schema with the script in that folder's README.
 
 ### Resolve a profile
 
+`make profiles` regenerates every profile snapshot and JSON Schema; `make test` fails if a committed one is stale.
 The resolver merges a differential onto its base and can write the profile's JSON Schema in the same step. A child
 profile is resolved against its parent's snapshot.
 
@@ -195,8 +197,10 @@ Program, so expect rough edges, exploratory work, and breaking changes between i
 should be treated as a published CDISC standard yet.
 
 Recent changes to the model include ODM v2.0 method content (`MethodSignature`, `ExternalCodeLib`, `orderNumber`,
-the exactly-one-body rule on `FormalExpression`, `SourceItem.parameter` and ISO 8601 `DataType` values) and the
-first draft profiles for Define-XML (SDTM and ADaM).
+the exactly-one-body rule on `FormalExpression`, `SourceItem.parameter` and ISO 8601 `DataType` values), the
+first draft profiles for Define-XML (SDTM and ADaM), the CRF base-model additions and the CRF profile, and the
+traceability model: linked instances, a root conformance claim, and metadata provenance (`inputs`, `generation`,
+`implements`, `generatedBy`).
 
 This project is provided "as is" without any warranty or guarantee of suitability for any particular purpose.
 

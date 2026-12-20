@@ -5,11 +5,17 @@ Each profile has its own folder. The rules for writing and resolving profiles ar
 
 | Profile | Base | Folder contents |
 | --- | --- | --- |
-| [`define-xml`](define-xml/) | DDS model (`model/dds.yaml`) | Differential (`profile.yaml`) with the Define-XML v2.1 constraints shared by SDTM and ADaM |
+| [`define-xml`](define-xml/) | DDS model (`model/dds.yaml`) | Differential, snapshot and JSON Schema with the Define-XML v2.1 constraints shared by SDTM and ADaM |
 | [`define-xml-sdtm`](define-xml-sdtm/) | `define-xml` snapshot | Differential, snapshot and JSON Schema for SDTM tabulation datasets |
 | [`define-xml-adam`](define-xml-adam/) | `define-xml` snapshot | Differential, snapshot, JSON Schema and [examples](define-xml-adam/examples/) for ADaM datasets, including analysis results metadata |
+| [`crf`](crf/) | DDS model (`model/dds.yaml`) | Differential, snapshot, JSON Schema and [examples](crf/examples/) for generating ODM v1.3.2 and v2.0 CRFs and aCRFs |
 
-CRF/aCRF and DTA profiles are planned and will follow the same layout.
+A DTA profile is planned and will follow the same layout.
+
+Every profile requires a root conformance claim (`MetaDataVersion.profile`) naming the profile's canonical URI with
+its version segment, for example `https://cdisc.org/dds/profiles/define-xml/sdtm/1.0`, and requires the instance
+to declare its `inputs` and `generation`. An instance that holds several lifecycle stages, such as a tabulation
+DDS with eCRF forms and SDTM datasets, claims each profile and is validated against each by strip-and-validate.
 
 ## Profile folder layout
 
@@ -27,7 +33,9 @@ same pull request. `make test` checks every example against its profile's JSON S
 
 ## Resolve a profile
 
-Run from the repository root. A child profile is resolved against its parent's snapshot.
+`make profiles` regenerates every snapshot and JSON Schema, and `make test` fails when a committed one is stale.
+To resolve one profile by hand, run from the repository root. A child profile is resolved against its parent's
+snapshot.
 
 ```bash
 # Parent Define-XML profile against the DDS model

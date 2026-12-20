@@ -23,6 +23,7 @@ PROFILES = ROOT / "profiles"
 RESOLVER = ROOT / "tools" / "dds_profile_snapshot.py"
 PARENT_PROFILE = "define-xml"
 CHILD_PROFILES = ["define-xml-sdtm", "define-xml-adam"]
+MODEL_PROFILES = [PARENT_PROFILE, "crf"]        # profiles whose base is the DDS model
 
 
 def _errors(schema: dict, instance_path: Path) -> list[str]:
@@ -74,18 +75,31 @@ def _resolve(base: Path, profile: str, output: Path, *extra: str) -> None:
 
 
 @pytest.fixture(scope="session")
-def parent_snapshot(tmp_path_factory: pytest.TempPathFactory) -> Path:
-    output = tmp_path_factory.mktemp("profiles") / f"{PARENT_PROFILE}.snapshot.yaml"
+def resolved(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """Resolve every profile, as ``make profiles`` does, into a temporary folder."""
+    out = tmp_path_factory.mktemp("profiles")
     # The model does not declare a version yet, while the profiles pin baseVersion 1.0.0.
-    _resolve(MODEL, PARENT_PROFILE, output, "--allow-unversioned-base")
-    return output
+    for profile in MODEL_PROFILES:
+        _resolve(MODEL, profile, out / f"{profile}.snapshot.yaml",
+                 "--json-schema", str(out / f"{profile}.schema.json"), "--allow-unversioned-base")
+    for profile in CHILD_PROFILES:
+        _resolve(out / f"{PARENT_PROFILE}.snapshot.yaml", profile, out / f"{profile}.snapshot.yaml",
+                 "--json-schema", str(out / f"{profile}.schema.json"))
+    return out
 
 
-def test_parent_profile_resolves(parent_snapshot: Path) -> None:
-    assert parent_snapshot.exists()
+@pytest.mark.parametrize("profile", MODEL_PROFILES + CHILD_PROFILES)
+def test_profile_resolves(resolved: Path, profile: str) -> None:
+    assert (resolved / f"{profile}.snapshot.yaml").exists()
+    assert (resolved / f"{profile}.schema.json").exists()
 
 
-@pytest.mark.parametrize("profile", CHILD_PROFILES)
-def test_child_profile_resolves(parent_snapshot: Path, profile: str, tmp_path: Path) -> None:
-    _resolve(parent_snapshot, profile, tmp_path / "snapshot.yaml",
-             "--json-schema", str(tmp_path / f"{profile}.schema.json"))
+@pytest.mark.parametrize("profile", MODEL_PROFILES + CHILD_PROFILES)
+def test_committed_profile_artifacts_are_current(resolved: Path, profile: str) -> None:
+    """The committed snapshot and JSON Schema must match a fresh resolution: run ``make profiles``."""
+    folder = PROFILES / profile
+    for generated, committed in [(resolved / f"{profile}.snapshot.yaml", folder / "snapshot.yaml"),
+                                 (resolved / f"{profile}.schema.json", folder / f"{profile}.schema.json")]:
+        assert committed.exists(), f"{committed.relative_to(ROOT)} is missing: run make profiles"
+        assert generated.read_text(encoding="utf-8") == committed.read_text(encoding="utf-8"), (
+            f"{committed.relative_to(ROOT)} is stale: run make profiles")

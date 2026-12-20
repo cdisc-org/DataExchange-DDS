@@ -380,16 +380,23 @@ Because the snapshot is an ordinary LinkML schema, every other LinkML generator 
 
 ## 9. Instance conformance claims
 
-Instances should say what they conform to. The base model already provides the hook: classes carrying the `IsProfile` mixin (notably `ItemGroup`, and the dataset/data-product classes) have a multivalued `profile` slot, described as "profiles this resource claims to conform to." A conformant producer populates it with the profile's canonical URI, optionally version-qualified:
+Instances say what they conform to with a **root conformance claim**: `MetaDataVersion` mixes in `IsProfile`, so the instance root carries a multivalued `profile` slot, described as "profiles this resource claims to conform to." A conformant producer populates it with the canonical URI of each profile it claims, followed by the profile's version segment:
 
 ```yaml
-itemGroups:
-  - OID: IG.ADSL
-    profile:
-      - https://cdisc.org/dds/profiles/define-xml/1.0
+OID: MDV.PRE0102.SDTM
+profile:
+  - https://cdisc.org/dds/profiles/define-xml/sdtm/1.0
 ```
 
-For whole-document claims where the root class does not mix in `IsProfile`, the claim is carried out of band (e.g., in the exchange envelope or API content negotiation) — profiles should document which mechanism they expect. Consumers must treat conformance claims as claims, not proof; validation (Section 7) is what establishes conformance.
+**Claim format.** A claim is the profile's canonical `id` (Section 10), a `/`, and the profile's `major.minor` version: `https://cdisc.org/dds/profiles/crf/1.0` claims version 1.0.x of the `crf` profile. A claim without a version segment is not a valid claim.
+
+**Every published profile requires the claim.** In the base model `profile` stays optional, so the base remains usable for exploration. Each published profile makes `MetaDataVersion.profile` required and constrains it, with a `pattern`, to its own canonical URI. A parent profile's pattern also admits its children's URIs, because conformance to a child implies conformance to the parent (Section 9a).
+
+**Several claims.** An instance that holds more than one lifecycle stage, such as a tabulation DDS with eCRF forms and SDTM datasets, lists one claim per profile. Each profile's closed JSON Schema rejects the other profile's content, so such an instance is validated against each claimed profile by **strip-and-validate**: the validator builds the part of the instance the profile owns (its view) and validates that view. The view keeps the instance's header, provenance and links, keeps only the claims that profile accepts, keeps the item groups of the profile's lifecycle stage (Form, Section and Concept groups for `crf`; every other group for the Define-XML profiles), and keeps the code lists, where clauses, conditions and methods those groups use. The DDS Traceability specification defines the view and its rule (CF-02).
+
+Earlier drafts allowed a whole-document claim to travel out of band, in an exchange envelope or through API content negotiation. That is no longer needed: the root claim replaces it. `ItemGroup.profile` remains in the base model for group-level claims, but profiles may prohibit it, as the Define-XML profiles do.
+
+Consumers must treat conformance claims as claims, not proof; validation (Section 7) is what establishes conformance. The DDS validator checks that every instance carries at least one versioned claim (CF-01) and that it validates against every profile it claims (CF-02).
 
 ---
 

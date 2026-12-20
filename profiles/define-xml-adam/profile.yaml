@@ -28,10 +28,12 @@ annotations:
 
 classes:
 
-  MetaDataVersion:            
+  MetaDataVersion:
     slot_usage:
       annotatedCRFs:
         maximum_cardinality: 0
+      profile:                  # claims this profile; the parent pattern also admits it
+        pattern: "^https://cdisc\\.org/dds/profiles/define-xml/adam/\\d+\\.\\d+$"
 
   ItemGroup:
     rules:
