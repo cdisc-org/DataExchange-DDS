@@ -1,0 +1,2957 @@
+{
+  "OID": "MDV.PRE0102.Version1.Design1.CRF",
+  "name": "PrE0102 vital signs eCRF",
+  "description": "The PrE0102 (NCT01797120) vital signs eCRF form: upstream of sdtm.json.",
+  "fileOID": "ODM.DDS.PRE0102.CRF",
+  "version": "1.0.0",
+  "creationDateTime": "2026-12-20T00:00:00+00:00",
+  "odmVersion": "1.3.2",
+  "fileType": "Snapshot",
+  "originator": "CDISC 360i DDE",
+  "context": "Other",
+  "studyOID": "ODM.PRE0102.Version1.Design1",
+  "studyName": "PrE0102",
+  "studyDescription": "PrE0102 (NCT01797120) vital signs",
+  "protocolName": "PrE0102",
+  "profile": [
+    "https://cdisc.org/dds/profiles/crf/1.0"
+  ],
+  "inputs": [
+    {
+      "OID": "IN.USDM",
+      "name": "PrE0102 (NCT01797120) USDM study definition",
+      "type": "USDM",
+      "version": "4.0",
+      "href": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json",
+      "checksum": "sha256:a0168339e0990bfa6766acd3a123bc3c754904938be175f7a2b54a29d1609f82"
+    },
+    {
+      "OID": "IN.LIB.SDTMIG",
+      "name": "SDTMIG",
+      "type": "CDISC Library",
+      "version": "3.4",
+      "href": "https://library.cdisc.org/api/mdr/sdtmig/3-4",
+      "standard": "STD.SDTMIG"
+    },
+    {
+      "OID": "IN.LIB.CDASHIG",
+      "name": "CDASHIG",
+      "type": "CDISC Library",
+      "version": "2.3",
+      "href": "https://library.cdisc.org/api/mdr/cdashig/2-3"
+    },
+    {
+      "OID": "IN.CT.SDTM",
+      "name": "CDISC/NCI SDTM Controlled Terminology",
+      "type": "Controlled Terminology",
+      "version": "2026-03-27",
+      "href": "https://library.cdisc.org/api/mdr/ct/packages/sdtmct-2026-03-27",
+      "standard": "STD.SDTMCT"
+    },
+    {
+      "OID": "IN.CT.CDASH",
+      "name": "CDISC/NCI CDASH Controlled Terminology",
+      "type": "Controlled Terminology",
+      "version": "2026-03-27",
+      "href": "https://library.cdisc.org/api/mdr/ct/packages/cdashct-2026-03-27"
+    },
+    {
+      "OID": "IN.LIB.CRF",
+      "name": "CDISC Library CRF specializations",
+      "type": "CRF Specialization",
+      "version": "2025-12-31",
+      "href": "https://library.cdisc.org/api/mdr/specializations/crf/specializations"
+    },
+    {
+      "OID": "IN.COSMOS",
+      "name": "CDISC COSMoS biomedical concepts and SDTM dataset specializations",
+      "type": "COSMoS",
+      "version": "v2",
+      "href": "https://library.cdisc.org/api/cosmos/v2"
+    },
+    {
+      "OID": "IN.DDE.CRF",
+      "name": "DDE CRF generator test fixture dds-360i-crf.json",
+      "type": "DDS Instance",
+      "version": "7559127",
+      "href": "https://github.com/cdisc-org/data-definition-engine/blob/7559127/src/generators/crf/tests/fixtures/dds-360i-crf.json",
+      "checksum": "sha256:b89ee7dd7726661d0b84e148c573e5851bcd5a690fa329d00dd6cba0cb74c9e4"
+    }
+  ],
+  "generation": [
+    {
+      "OID": "GEN.DDE.CRF",
+      "tool": "CDISC 360i data-definition-engine CRF loader",
+      "toolVersion": "unreleased",
+      "toolRevision": "7559127",
+      "targetProfile": "https://cdisc.org/dds/profiles/crf/1.0",
+      "used": [
+        "IN.USDM",
+        "IN.LIB.CRF",
+        "IN.COSMOS",
+        "IN.LIB.CDASHIG",
+        "IN.CT.CDASH",
+        "IN.LIB.SDTMIG",
+        "IN.CT.SDTM"
+      ]
+    },
+    {
+      "OID": "GEN.DEMO.1",
+      "tool": "DataExchange-DDS tools/build_traceability_demo.py",
+      "toolVersion": "0.1.0",
+      "endedAt": "2026-12-20T00:00:00+00:00",
+      "used": [
+        "IN.DDE.CRF",
+        "IN.USDM",
+        "IN.LIB.SDTMIG",
+        "IN.LIB.CDASHIG",
+        "IN.COSMOS",
+        "IN.LIB.CRF"
+      ],
+      "informedBy": [
+        "GEN.DDE.CRF"
+      ]
+    }
+  ],
+  "standards": [
+    {
+      "OID": "STD.SDTMIG",
+      "name": "SDTMIG",
+      "type": "IG",
+      "version": "3.4",
+      "status": "FINAL"
+    },
+    {
+      "OID": "STD.SDTMCT",
+      "name": "CDISC/NCI",
+      "type": "CT",
+      "version": "2026-03-27",
+      "status": "FINAL",
+      "publishingSet": "SDTM"
+    },
+    {
+      "OID": "STD.CDASHIG",
+      "name": "CDASHIG",
+      "type": "IG",
+      "version": "2.3",
+      "status": "FINAL"
+    },
+    {
+      "OID": "STD.CDASHCT",
+      "name": "CDISC/NCI",
+      "type": "CT",
+      "version": "2026-03-27",
+      "status": "FINAL",
+      "publishingSet": "CDASH"
+    }
+  ],
+  "itemGroups": [
+    {
+      "OID": "IG.FORM.VITAL-SIGNS",
+      "name": "VITAL SIGNS",
+      "label": "Vital Signs",
+      "description": "Vital Signs (Blood Pressure, Heart Rate, Temperature) and Weight",
+      "type": "Form",
+      "repeating": "No",
+      "mandatory": true,
+      "standard": "STD.CDASHIG",
+      "aliases": [
+        {
+          "context": "SDTM",
+          "name": "VS"
+        },
+        {
+          "context": "USDM",
+          "name": "Activity_6"
+        }
+      ],
+      "slices": [
+        {
+          "OID": "IG.SEC.VITAL-SIGNS.1",
+          "name": "Vital Signs",
+          "label": "Vital Signs",
+          "type": "Section",
+          "repeating": "No",
+          "mandatory": true,
+          "crfSectionInstructions": "__PLACEHOLDER__",
+          "slices": [
+            {
+              "OID": "IG.CON.SYSBP_DENORMALIZED",
+              "name": "Systolic Blood Pressure (Denormalized)",
+              "label": "Systolic Blood Pressure (Denormalized)",
+              "type": "Concept",
+              "repeating": "No",
+              "mandatory": true,
+              "standard": "STD.CDASHIG",
+              "items": [
+                {
+                  "OID": "IT.CRF.VSDAT",
+                  "name": "VSDAT",
+                  "mandatory": false,
+                  "dataType": "date",
+                  "description": "Vital Signs Date",
+                  "question": "What was the date of the measurement?",
+                  "prompt": "Date",
+                  "crfCompletionInstructions": "Record date of measurements using this format (DD-MON-YYYY).",
+                  "definition": "The date of the vital signs measurement, represented in an unambiguous date format (e.g., DD-MON-YYYY).",
+                  "implementationNotes": "The date of measurement can be determined from a collected date of visit (VISDAT); in such cases, a separate measurement date field is not required.",
+                  "mappingInstructions": "This does not map directly to an SDTMIG variable. For the SDTM submission dataset, concatenate all collected CDASH DATE and TIME components and populate the SDTMIG variable VSDTC in ISO 8601 format.",
+                  "length": 10,
+                  "origin": [
+                    {
+                      "type": "Collected",
+                      "source": "Investigator"
+                    }
+                  ],
+                  "coding": [
+                    {
+                      "code": "C82515",
+                      "codeSystem": "http://www.cdisc.org"
+                    }
+                  ],
+                  "conceptProperty": "CONCPROP.BiomedicalConceptProperty_251",
+                  "aliases": [
+                    {
+                      "context": "CDASH",
+                      "name": "VSDAT"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSDTC",
+                    "variables": [
+                      "VSDTC"
+                    ],
+                    "links": [
+                      {
+                        "dataset": "VS",
+                        "variable": "VSDTC"
+                      }
+                    ],
+                    "mapping": "concatenated"
+                  },
+                  "implements": [
+                    {
+                      "uri": "https://library.cdisc.org/api/mdr/cdashig/2-3/domains/VS/fields/VSDAT",
+                      "standard": "STD.CDASHIG",
+                      "label": "CDASHIG 2.3 VS.VSDAT"
+                    }
+                  ],
+                  "generatedBy": [
+                    "GEN.DDE.CRF",
+                    "GEN.DEMO.1"
+                  ]
+                },
+                {
+                  "OID": "IT.CRF.SYSBP_VSPOS",
+                  "name": "SYSBP_VSPOS",
+                  "mandatory": false,
+                  "dataType": "text",
+                  "description": "Vital Signs Position of Subject",
+                  "question": "What was the position of the subject during the Systolic Blood Pressure measurement?",
+                  "prompt": "Position",
+                  "crfCompletionInstructions": "Record the position of subject at time of test (e.g., SITTING).",
+                  "definition": "The position of the subject during a measurement or examination.",
+                  "implementationNotes": "Results may be affected by whether conditions for vital signs, as specified in the protocol, were properly met. One common condition is the subject's position.",
+                  "mappingInstructions": "Maps directly to the SDTMIG variable listed in the SDTMIG Target column.",
+                  "length": 50,
+                  "codeList": "CL.CDASH.C71148.SYSBP_DENORMALIZED",
+                  "origin": [
+                    {
+                      "type": "Collected",
+                      "source": "Investigator"
+                    }
+                  ],
+                  "coding": [
+                    {
+                      "code": "C62164",
+                      "codeSystem": "http://www.cdisc.org"
+                    }
+                  ],
+                  "conceptProperty": "CONCPROP.BiomedicalConceptProperty_254",
+                  "aliases": [
+                    {
+                      "context": "CDASH",
+                      "name": "VSPOS"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSPOS when VSTESTCD = SYSBP",
+                    "variables": [
+                      "VSPOS"
+                    ]
+                  },
+                  "crfSelectionType": "Single",
+                  "implements": [
+                    {
+                      "uri": "https://library.cdisc.org/api/mdr/cdashig/2-3/domains/VS/fields/VSPOS",
+                      "standard": "STD.CDASHIG",
+                      "label": "CDASHIG 2.3 VS.VSPOS"
+                    },
+                    {
+                      "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#BiomedicalConceptProperty_254",
+                      "input": "IN.USDM",
+                      "label": "USDM BiomedicalConceptProperty_254 (VSPOS)"
+                    }
+                  ],
+                  "generatedBy": [
+                    "GEN.DDE.CRF",
+                    "GEN.DEMO.1"
+                  ]
+                },
+                {
+                  "OID": "IT.CRF.SYSBP_VSLOC",
+                  "name": "SYSBP_VSLOC",
+                  "mandatory": false,
+                  "dataType": "text",
+                  "description": "Location of Vital Signs Measurement",
+                  "question": "What was the location of the subject during the Systolic Blood Pressure measurement?",
+                  "prompt": "Anatomical Location",
+                  "crfCompletionInstructions": "Record or select location on body where measurement was performed, if not preprinted on CRF.",
+                  "definition": "A description of the anatomical location of the subject, relevant to the collection of vital signs measurements.",
+                  "implementationNotes": "Collected or preprinted when the sponsor needs to identify the specific anatomical location (e.g., ARM for blood pressure). Sponsors may collect the data using a subset list of controlled terminology on the CRF. LAT, DIR, and PORTOT are used to further describe the anatomical location.",
+                  "mappingInstructions": "Maps directly to the SDTMIG variable listed in the SDTMIG Target column.",
+                  "length": 10,
+                  "codeList": "CL.CDASH.C74456.SYSBP_DENORMALIZED",
+                  "origin": [
+                    {
+                      "type": "Collected",
+                      "source": "Investigator"
+                    }
+                  ],
+                  "coding": [
+                    {
+                      "code": "C13717",
+                      "codeSystem": "http://www.cdisc.org"
+                    }
+                  ],
+                  "conceptProperty": "CONCPROP.BiomedicalConceptProperty_255",
+                  "aliases": [
+                    {
+                      "context": "CDASH",
+                      "name": "VSLOC"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSLOC when VSTESTCD = SYSBP",
+                    "variables": [
+                      "VSLOC"
+                    ]
+                  },
+                  "crfSelectionType": "Single",
+                  "implements": [
+                    {
+                      "uri": "https://library.cdisc.org/api/mdr/cdashig/2-3/domains/VS/fields/VSLOC",
+                      "standard": "STD.CDASHIG",
+                      "label": "CDASHIG 2.3 VS.VSLOC"
+                    },
+                    {
+                      "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#BiomedicalConceptProperty_255",
+                      "input": "IN.USDM",
+                      "label": "USDM BiomedicalConceptProperty_255 (VSLOC)"
+                    }
+                  ],
+                  "generatedBy": [
+                    "GEN.DDE.CRF",
+                    "GEN.DEMO.1"
+                  ]
+                },
+                {
+                  "OID": "IT.CRF.SYSBP_VSORRES",
+                  "name": "SYSBP_VSORRES",
+                  "mandatory": true,
+                  "dataType": "integer",
+                  "description": "VS Result or Finding in Original Units",
+                  "question": "What was the result of the Systolic Blood Pressure measurement?",
+                  "prompt": "(Result)",
+                  "crfCompletionInstructions": "Record the vital sign result.",
+                  "definition": "Result of the vital signs measurement as originally received or collected.",
+                  "mappingInstructions": "Maps directly to the SDTMIG variable listed in the SDTMIG Target column.",
+                  "length": 3,
+                  "unitsItem": "IT.CRF.SYSBP_VSORRESU",
+                  "origin": [
+                    {
+                      "type": "Collected",
+                      "source": "Investigator"
+                    }
+                  ],
+                  "coding": [
+                    {
+                      "code": "C70856",
+                      "codeSystem": "http://www.cdisc.org"
+                    }
+                  ],
+                  "conceptProperty": "CONCPROP.BiomedicalConceptProperty_252",
+                  "aliases": [
+                    {
+                      "context": "CDASH",
+                      "name": "VSORRES"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSORRES when VSTESTCD = SYSBP",
+                    "variables": [
+                      "VSORRES",
+                      "VSTESTCD",
+                      "VSTEST"
+                    ],
+                    "links": [
+                      {
+                        "dataset": "VS",
+                        "variable": "VSORRES"
+                      }
+                    ],
+                    "mapping": "direct"
+                  },
+                  "implements": [
+                    {
+                      "uri": "https://library.cdisc.org/api/mdr/cdashig/2-3/domains/VS/fields/VSORRES",
+                      "standard": "STD.CDASHIG",
+                      "label": "CDASHIG 2.3 VS.VSORRES"
+                    },
+                    {
+                      "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#BiomedicalConceptProperty_252",
+                      "input": "IN.USDM",
+                      "label": "USDM BiomedicalConceptProperty_252 (VSORRES)"
+                    }
+                  ],
+                  "generatedBy": [
+                    "GEN.DDE.CRF",
+                    "GEN.DEMO.1"
+                  ]
+                },
+                {
+                  "OID": "IT.CRF.SYSBP_VSORRESU",
+                  "name": "SYSBP_VSORRESU",
+                  "mandatory": true,
+                  "dataType": "text",
+                  "description": "VS Original Units",
+                  "question": "What was the unit of the Systolic Blood Pressure measurement?",
+                  "prompt": "Unit",
+                  "crfCompletionInstructions": "Record or select the original unit in which these data were collected, if not preprinted on CRF.",
+                  "definition": "The unit of the result as originally received or collected.",
+                  "implementationNotes": "This should be preprinted on the CRF (or enterable from a picklist) with the associated test when possible, rather than collected as free-text.",
+                  "mappingInstructions": "Maps directly to the SDTMIG variable listed in the SDTMIG Target column.",
+                  "length": 10,
+                  "codeList": "CL.CDASH.C66770",
+                  "preSpecifiedValue": "mmHg",
+                  "crfPrepopulatedCoding": {
+                    "code": "C49670",
+                    "codeSystem": "http://www.cdisc.org",
+                    "decode": "mmHg"
+                  },
+                  "origin": [
+                    {
+                      "type": "Protocol",
+                      "source": "Sponsor"
+                    }
+                  ],
+                  "coding": [
+                    {
+                      "code": "C49669",
+                      "codeSystem": "http://www.cdisc.org"
+                    }
+                  ],
+                  "conceptProperty": "CONCPROP.BiomedicalConceptProperty_253",
+                  "aliases": [
+                    {
+                      "context": "CDASH",
+                      "name": "VSORRESU"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSORRESU = mmHg when VSTESTCD = SYSBP",
+                    "variables": [
+                      "VSORRESU",
+                      "VSTESTCD",
+                      "VSTEST"
+                    ],
+                    "links": [
+                      {
+                        "dataset": "VS",
+                        "variable": "VSORRESU"
+                      }
+                    ],
+                    "mapping": "direct"
+                  },
+                  "implements": [
+                    {
+                      "uri": "https://library.cdisc.org/api/mdr/cdashig/2-3/domains/VS/fields/VSORRESU",
+                      "standard": "STD.CDASHIG",
+                      "label": "CDASHIG 2.3 VS.VSORRESU"
+                    },
+                    {
+                      "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#BiomedicalConceptProperty_253",
+                      "input": "IN.USDM",
+                      "label": "USDM BiomedicalConceptProperty_253 (VSORRESU)"
+                    }
+                  ],
+                  "generatedBy": [
+                    "GEN.DDE.CRF",
+                    "GEN.DEMO.1"
+                  ]
+                }
+              ],
+              "coding": [
+                {
+                  "code": "C25298",
+                  "codeSystem": "https://library.cdisc.org/api/mdr/bc/biomedicalconcepts",
+                  "decode": "Systolic Blood Pressure"
+                },
+                {
+                  "code": "SYSBP",
+                  "codeSystem": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations"
+                },
+                {
+                  "code": "SYSBP_DENORMALIZED",
+                  "codeSystem": "https://library.cdisc.org/api/mdr/specializations/crf/specializations",
+                  "codeSystemVersion": "2025-12-31"
+                }
+              ],
+              "domain": "VS",
+              "crfImplementationOption": "Denormalized",
+              "implementsConcept": "CONC.BiomedicalConcept_7",
+              "aliases": [
+                {
+                  "context": "SDTM",
+                  "name": "VSTESTCD = SYSBP; VSTEST = Systolic Blood Pressure"
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/bc/biomedicalconcepts/C25298",
+                  "input": "IN.COSMOS",
+                  "label": "Biomedical concept C25298 (Systolic Blood Pressure)"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/SYSBP",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization SYSBP"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/crf/specializations/SYSBP_DENORMALIZED",
+                  "input": "IN.LIB.CRF",
+                  "label": "CRF specialization SYSBP_DENORMALIZED",
+                  "version": "2025-12-31"
+                },
+                {
+                  "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#BiomedicalConcept_7",
+                  "input": "IN.USDM",
+                  "label": "USDM BiomedicalConcept_7"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DDE.CRF",
+                "GEN.DEMO.1"
+              ]
+            },
+            {
+              "OID": "IG.CON.DIABP_DENORMALIZED",
+              "name": "Diastolic Blood Pressure (Denormalized)",
+              "label": "Diastolic Blood Pressure (Denormalized)",
+              "type": "Concept",
+              "repeating": "No",
+              "mandatory": true,
+              "standard": "STD.CDASHIG",
+              "items": [
+                {
+                  "OID": "IT.CRF.VSDAT",
+                  "name": "VSDAT",
+                  "mandatory": false,
+                  "dataType": "date",
+                  "description": "Vital Signs Date",
+                  "question": "What was the date of the measurement?",
+                  "prompt": "Date",
+                  "crfCompletionInstructions": "Record date of measurements using this format (DD-MON-YYYY).",
+                  "definition": "The date of the vital signs measurement, represented in an unambiguous date format (e.g., DD-MON-YYYY).",
+                  "implementationNotes": "The date of measurement can be determined from a collected date of visit (VISDAT); in such cases, a separate measurement date field is not required.",
+                  "mappingInstructions": "This does not map directly to an SDTMIG variable. For the SDTM submission dataset, concatenate all collected CDASH DATE and TIME components and populate the SDTMIG variable VSDTC in ISO 8601 format.",
+                  "length": 10,
+                  "origin": [
+                    {
+                      "type": "Collected",
+                      "source": "Investigator"
+                    }
+                  ],
+                  "coding": [
+                    {
+                      "code": "C82515",
+                      "codeSystem": "http://www.cdisc.org"
+                    }
+                  ],
+                  "conceptProperty": "CONCPROP.BiomedicalConceptProperty_251",
+                  "aliases": [
+                    {
+                      "context": "CDASH",
+                      "name": "VSDAT"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSDTC",
+                    "variables": [
+                      "VSDTC"
+                    ],
+                    "links": [
+                      {
+                        "dataset": "VS",
+                        "variable": "VSDTC"
+                      }
+                    ],
+                    "mapping": "concatenated"
+                  },
+                  "implements": [
+                    {
+                      "uri": "https://library.cdisc.org/api/mdr/cdashig/2-3/domains/VS/fields/VSDAT",
+                      "standard": "STD.CDASHIG",
+                      "label": "CDASHIG 2.3 VS.VSDAT"
+                    }
+                  ],
+                  "generatedBy": [
+                    "GEN.DDE.CRF",
+                    "GEN.DEMO.1"
+                  ]
+                },
+                {
+                  "OID": "IT.CRF.DIABP_VSPOS",
+                  "name": "DIABP_VSPOS",
+                  "mandatory": false,
+                  "dataType": "text",
+                  "description": "Vital Signs Position of Subject",
+                  "question": "What was the position of the subject during the Diastolic Blood Pressure measurement?",
+                  "prompt": "Position",
+                  "crfCompletionInstructions": "Record the position of subject at time of test (e.g., SITTING).",
+                  "definition": "The position of the subject during a measurement or examination.",
+                  "implementationNotes": "Results may be affected by whether conditions for vital signs, as specified in the protocol, were properly met. One common condition is the subject's position.",
+                  "mappingInstructions": "Maps directly to the SDTMIG variable listed in the SDTMIG Target column.",
+                  "length": 50,
+                  "codeList": "CL.CDASH.C71148.DIABP_DENORMALIZED",
+                  "origin": [
+                    {
+                      "type": "Collected",
+                      "source": "Investigator"
+                    }
+                  ],
+                  "coding": [
+                    {
+                      "code": "C62164",
+                      "codeSystem": "http://www.cdisc.org"
+                    }
+                  ],
+                  "conceptProperty": "CONCPROP.BiomedicalConceptProperty_254",
+                  "aliases": [
+                    {
+                      "context": "CDASH",
+                      "name": "VSPOS"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSPOS when VSTESTCD = DIABP",
+                    "variables": [
+                      "VSPOS"
+                    ]
+                  },
+                  "crfSelectionType": "Single",
+                  "implements": [
+                    {
+                      "uri": "https://library.cdisc.org/api/mdr/cdashig/2-3/domains/VS/fields/VSPOS",
+                      "standard": "STD.CDASHIG",
+                      "label": "CDASHIG 2.3 VS.VSPOS"
+                    },
+                    {
+                      "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#BiomedicalConceptProperty_260",
+                      "input": "IN.USDM",
+                      "label": "USDM BiomedicalConceptProperty_260 (VSPOS)"
+                    }
+                  ],
+                  "generatedBy": [
+                    "GEN.DDE.CRF",
+                    "GEN.DEMO.1"
+                  ]
+                },
+                {
+                  "OID": "IT.CRF.DIABP_VSLOC",
+                  "name": "DIABP_VSLOC",
+                  "mandatory": false,
+                  "dataType": "text",
+                  "description": "Location of Vital Signs Measurement",
+                  "question": "What was the position of the subject during the Diastolic Blood Pressure measurement?",
+                  "prompt": "Anatomical Location",
+                  "crfCompletionInstructions": "Record or select location on body where measurement was performed, if not preprinted on CRF.",
+                  "definition": "A description of the anatomical location of the subject, relevant to the collection of vital signs measurements.",
+                  "implementationNotes": "Collected or preprinted when the sponsor needs to identify the specific anatomical location (e.g., ARM for blood pressure). Sponsors may collect the data using a subset list of controlled terminology on the CRF. LAT, DIR, and PORTOT are used to further describe the anatomical location.",
+                  "mappingInstructions": "Maps directly to the SDTMIG variable listed in the SDTMIG Target column.",
+                  "length": 50,
+                  "codeList": "CL.CDASH.C74456.DIABP_DENORMALIZED",
+                  "origin": [
+                    {
+                      "type": "Collected",
+                      "source": "Investigator"
+                    }
+                  ],
+                  "coding": [
+                    {
+                      "code": "C13717",
+                      "codeSystem": "http://www.cdisc.org"
+                    }
+                  ],
+                  "conceptProperty": "CONCPROP.BiomedicalConceptProperty_255",
+                  "aliases": [
+                    {
+                      "context": "CDASH",
+                      "name": "VSLOC"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSLOC when VSTESTCD = DIABP",
+                    "variables": [
+                      "VSLOC"
+                    ]
+                  },
+                  "crfSelectionType": "Single",
+                  "implements": [
+                    {
+                      "uri": "https://library.cdisc.org/api/mdr/cdashig/2-3/domains/VS/fields/VSLOC",
+                      "standard": "STD.CDASHIG",
+                      "label": "CDASHIG 2.3 VS.VSLOC"
+                    },
+                    {
+                      "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#BiomedicalConceptProperty_261",
+                      "input": "IN.USDM",
+                      "label": "USDM BiomedicalConceptProperty_261 (VSLOC)"
+                    }
+                  ],
+                  "generatedBy": [
+                    "GEN.DDE.CRF",
+                    "GEN.DEMO.1"
+                  ]
+                },
+                {
+                  "OID": "IT.CRF.DIABP_VSORRES",
+                  "name": "DIABP_VSORRES",
+                  "mandatory": true,
+                  "dataType": "integer",
+                  "description": "VS Result or Finding in Original Units",
+                  "question": "What was the result of the Diastolic Blood Pressure measurement?",
+                  "prompt": "(Result)",
+                  "crfCompletionInstructions": "Record the vital sign result.",
+                  "definition": "Result of the vital signs measurement as originally received or collected.",
+                  "mappingInstructions": "Maps directly to the SDTMIG variable listed in the SDTMIG Target column.",
+                  "length": 3,
+                  "unitsItem": "IT.CRF.DIABP_VSORRESU",
+                  "origin": [
+                    {
+                      "type": "Collected",
+                      "source": "Investigator"
+                    }
+                  ],
+                  "coding": [
+                    {
+                      "code": "C70856",
+                      "codeSystem": "http://www.cdisc.org"
+                    }
+                  ],
+                  "conceptProperty": "CONCPROP.BiomedicalConceptProperty_252",
+                  "aliases": [
+                    {
+                      "context": "CDASH",
+                      "name": "VSORRES"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSORRES when VSTESTCD = DIABP",
+                    "variables": [
+                      "VSORRES",
+                      "VSTESTCD",
+                      "VSTEST"
+                    ]
+                  },
+                  "implements": [
+                    {
+                      "uri": "https://library.cdisc.org/api/mdr/cdashig/2-3/domains/VS/fields/VSORRES",
+                      "standard": "STD.CDASHIG",
+                      "label": "CDASHIG 2.3 VS.VSORRES"
+                    },
+                    {
+                      "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#BiomedicalConceptProperty_258",
+                      "input": "IN.USDM",
+                      "label": "USDM BiomedicalConceptProperty_258 (VSORRES)"
+                    }
+                  ],
+                  "generatedBy": [
+                    "GEN.DDE.CRF",
+                    "GEN.DEMO.1"
+                  ]
+                },
+                {
+                  "OID": "IT.CRF.DIABP_VSORRESU",
+                  "name": "DIABP_VSORRESU",
+                  "mandatory": true,
+                  "dataType": "text",
+                  "description": "VS Original Units",
+                  "question": "What was the unit of the Diastolic Blood Pressure measurement?",
+                  "prompt": "Unit",
+                  "crfCompletionInstructions": "Record or select the original unit in which these data were collected, if not preprinted on CRF.",
+                  "definition": "The unit of the result as originally received or collected.",
+                  "implementationNotes": "This should be preprinted on the CRF (or enterable from a picklist) with the associated test when possible, rather than collected as free-text.",
+                  "mappingInstructions": "Maps directly to the SDTMIG variable listed in the SDTMIG Target column.",
+                  "length": 10,
+                  "codeList": "CL.CDASH.C66770",
+                  "preSpecifiedValue": "mmHg",
+                  "crfPrepopulatedCoding": {
+                    "code": "C49670",
+                    "codeSystem": "http://www.cdisc.org",
+                    "decode": "mmHg"
+                  },
+                  "origin": [
+                    {
+                      "type": "Protocol",
+                      "source": "Sponsor"
+                    }
+                  ],
+                  "coding": [
+                    {
+                      "code": "C49669",
+                      "codeSystem": "http://www.cdisc.org"
+                    }
+                  ],
+                  "conceptProperty": "CONCPROP.BiomedicalConceptProperty_253",
+                  "aliases": [
+                    {
+                      "context": "CDASH",
+                      "name": "VSORRESU"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSORRESU = mmHg when VSTESTCD = DIABP",
+                    "variables": [
+                      "VSORRESU",
+                      "VSTESTCD",
+                      "VSTEST"
+                    ]
+                  },
+                  "implements": [
+                    {
+                      "uri": "https://library.cdisc.org/api/mdr/cdashig/2-3/domains/VS/fields/VSORRESU",
+                      "standard": "STD.CDASHIG",
+                      "label": "CDASHIG 2.3 VS.VSORRESU"
+                    },
+                    {
+                      "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#BiomedicalConceptProperty_259",
+                      "input": "IN.USDM",
+                      "label": "USDM BiomedicalConceptProperty_259 (VSORRESU)"
+                    }
+                  ],
+                  "generatedBy": [
+                    "GEN.DDE.CRF",
+                    "GEN.DEMO.1"
+                  ]
+                }
+              ],
+              "coding": [
+                {
+                  "code": "C25299",
+                  "codeSystem": "https://library.cdisc.org/api/mdr/bc/biomedicalconcepts",
+                  "decode": "Diastolic Blood Pressure"
+                },
+                {
+                  "code": "DIABP",
+                  "codeSystem": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations"
+                },
+                {
+                  "code": "DIABP_DENORMALIZED",
+                  "codeSystem": "https://library.cdisc.org/api/mdr/specializations/crf/specializations",
+                  "codeSystemVersion": "2025-12-31"
+                }
+              ],
+              "domain": "VS",
+              "crfImplementationOption": "Denormalized",
+              "implementsConcept": "CONC.BiomedicalConcept_8",
+              "aliases": [],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/bc/biomedicalconcepts/C25299",
+                  "input": "IN.COSMOS",
+                  "label": "Biomedical concept C25299 (Diastolic Blood Pressure)"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/DIABP",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization DIABP"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/crf/specializations/DIABP_DENORMALIZED",
+                  "input": "IN.LIB.CRF",
+                  "label": "CRF specialization DIABP_DENORMALIZED",
+                  "version": "2025-12-31"
+                },
+                {
+                  "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#BiomedicalConcept_8",
+                  "input": "IN.USDM",
+                  "label": "USDM BiomedicalConcept_8"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DDE.CRF",
+                "GEN.DEMO.1"
+              ]
+            },
+            {
+              "OID": "IG.CON.HR_DENORMALIZED",
+              "name": "Heart Rate (Denormalized)",
+              "label": "Heart Rate (Denormalized)",
+              "type": "Concept",
+              "repeating": "No",
+              "mandatory": true,
+              "standard": "STD.CDASHIG",
+              "items": [
+                {
+                  "OID": "IT.CRF.VSDAT",
+                  "name": "VSDAT",
+                  "mandatory": false,
+                  "dataType": "date",
+                  "description": "Vital Signs Date",
+                  "question": "What was the date of the measurement?",
+                  "prompt": "Date",
+                  "crfCompletionInstructions": "Record date of measurements using this format (DD-MON-YYYY).",
+                  "definition": "The date of the vital signs measurement, represented in an unambiguous date format (e.g., DD-MON-YYYY).",
+                  "implementationNotes": "The date of measurement can be determined from a collected date of visit (VISDAT); in such cases, a separate measurement date field is not required.",
+                  "mappingInstructions": "This does not map directly to an SDTMIG variable. For the SDTM submission dataset, concatenate all collected CDASH DATE and TIME components and populate the SDTMIG variable VSDTC in ISO 8601 format.",
+                  "length": 10,
+                  "origin": [
+                    {
+                      "type": "Collected",
+                      "source": "Investigator"
+                    }
+                  ],
+                  "coding": [
+                    {
+                      "code": "C82515",
+                      "codeSystem": "http://www.cdisc.org"
+                    }
+                  ],
+                  "conceptProperty": "CONCPROP.BiomedicalConceptProperty_251",
+                  "aliases": [
+                    {
+                      "context": "CDASH",
+                      "name": "VSDAT"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSDTC",
+                    "variables": [
+                      "VSDTC"
+                    ],
+                    "links": [
+                      {
+                        "dataset": "VS",
+                        "variable": "VSDTC"
+                      }
+                    ],
+                    "mapping": "concatenated"
+                  },
+                  "implements": [
+                    {
+                      "uri": "https://library.cdisc.org/api/mdr/cdashig/2-3/domains/VS/fields/VSDAT",
+                      "standard": "STD.CDASHIG",
+                      "label": "CDASHIG 2.3 VS.VSDAT"
+                    }
+                  ],
+                  "generatedBy": [
+                    "GEN.DDE.CRF",
+                    "GEN.DEMO.1"
+                  ]
+                },
+                {
+                  "OID": "IT.CRF.HR_VSPOS",
+                  "name": "HR_VSPOS",
+                  "mandatory": false,
+                  "dataType": "text",
+                  "description": "Vital Signs Position of Subject",
+                  "question": "What was the position of the subject during the measurement?",
+                  "prompt": "Position",
+                  "crfCompletionInstructions": "Record the position of subject at time of test (e.g., SITTING).",
+                  "definition": "The position of the subject during a measurement or examination.",
+                  "implementationNotes": "Results may be affected by whether conditions for vital signs, as specified in the protocol, were properly met. One common condition is the subject's position.",
+                  "mappingInstructions": "Maps directly to the SDTMIG variable listed in the SDTMIG Target column.",
+                  "length": 50,
+                  "codeList": "CL.CDASH.C71148.HR_DENORMALIZED",
+                  "origin": [
+                    {
+                      "type": "Collected",
+                      "source": "Investigator"
+                    }
+                  ],
+                  "coding": [
+                    {
+                      "code": "C62164",
+                      "codeSystem": "http://www.cdisc.org"
+                    }
+                  ],
+                  "conceptProperty": "CONCPROP.BiomedicalConceptProperty_254",
+                  "aliases": [
+                    {
+                      "context": "CDASH",
+                      "name": "VSPOS"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSPOS when VSTESTCD = HR",
+                    "variables": [
+                      "VSPOS"
+                    ]
+                  },
+                  "crfSelectionType": "Single",
+                  "implements": [
+                    {
+                      "uri": "https://library.cdisc.org/api/mdr/cdashig/2-3/domains/VS/fields/VSPOS",
+                      "standard": "STD.CDASHIG",
+                      "label": "CDASHIG 2.3 VS.VSPOS"
+                    },
+                    {
+                      "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#BiomedicalConceptProperty_266",
+                      "input": "IN.USDM",
+                      "label": "USDM BiomedicalConceptProperty_266 (VSPOS)"
+                    }
+                  ],
+                  "generatedBy": [
+                    "GEN.DDE.CRF",
+                    "GEN.DEMO.1"
+                  ]
+                },
+                {
+                  "OID": "IT.CRF.HR_VSLOC",
+                  "name": "HR_VSLOC",
+                  "mandatory": false,
+                  "dataType": "text",
+                  "description": "Location of Vital Signs Measurement",
+                  "question": "What was the anatomical location where the measurement was taken?",
+                  "prompt": "Anatomical Location",
+                  "crfCompletionInstructions": "Record or select location on body where measurement was performed, if not preprinted on CRF.",
+                  "definition": "A description of the anatomical location of the subject, relevant to the collection of vital signs measurements.",
+                  "implementationNotes": "Collected or preprinted when the sponsor needs to identify the specific anatomical location (e.g., ARM for blood pressure). Sponsors may collect the data using a subset list of controlled terminology on the CRF. LAT, DIR, and PORTOT are used to further describe the anatomical location.",
+                  "mappingInstructions": "Maps directly to the SDTMIG variable listed in the SDTMIG Target column.",
+                  "length": 50,
+                  "codeList": "CL.CDASH.C74456.HR_DENORMALIZED",
+                  "origin": [
+                    {
+                      "type": "Collected",
+                      "source": "Investigator"
+                    }
+                  ],
+                  "coding": [
+                    {
+                      "code": "C13717",
+                      "codeSystem": "http://www.cdisc.org"
+                    }
+                  ],
+                  "conceptProperty": "CONCPROP.BiomedicalConceptProperty_255",
+                  "aliases": [
+                    {
+                      "context": "CDASH",
+                      "name": "VSLOC"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSLOC when VSTESTCD = HR",
+                    "variables": [
+                      "VSLOC"
+                    ]
+                  },
+                  "crfSelectionType": "Single",
+                  "implements": [
+                    {
+                      "uri": "https://library.cdisc.org/api/mdr/cdashig/2-3/domains/VS/fields/VSLOC",
+                      "standard": "STD.CDASHIG",
+                      "label": "CDASHIG 2.3 VS.VSLOC"
+                    },
+                    {
+                      "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#BiomedicalConceptProperty_267",
+                      "input": "IN.USDM",
+                      "label": "USDM BiomedicalConceptProperty_267 (VSLOC)"
+                    }
+                  ],
+                  "generatedBy": [
+                    "GEN.DDE.CRF",
+                    "GEN.DEMO.1"
+                  ]
+                },
+                {
+                  "OID": "IT.CRF.HR_VSLAT",
+                  "name": "HR_VSLAT",
+                  "mandatory": false,
+                  "dataType": "text",
+                  "description": "Vital Signs Laterality",
+                  "question": "What was the side of the anatomical location of the vital signs measurement?",
+                  "prompt": "Side",
+                  "crfCompletionInstructions": "Record the side of the anatomical location of the vital signs measurement.",
+                  "definition": "Qualifier for anatomical location, further detailing the side of the body.",
+                  "implementationNotes": "May be preprinted or collected when the sponsor needs to identify the specific side of the anatomical location. Sponsors may collect the data using a subset list of controlled terminology on the CRF.",
+                  "mappingInstructions": "Maps directly to the SDTMIG variable listed in the SDTMIG Target column.",
+                  "length": 10,
+                  "codeList": "CL.CDASH.C99073.HR_DENORMALIZED",
+                  "origin": [
+                    {
+                      "type": "Collected",
+                      "source": "Investigator"
+                    }
+                  ],
+                  "coding": [
+                    {
+                      "code": "C25185",
+                      "codeSystem": "http://www.cdisc.org"
+                    }
+                  ],
+                  "conceptProperty": "CONCPROP.BiomedicalConceptProperty_256",
+                  "aliases": [
+                    {
+                      "context": "CDASH",
+                      "name": "VSLAT"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSLAT when VSTESTCD = HR",
+                    "variables": [
+                      "VSLAT"
+                    ]
+                  },
+                  "crfSelectionType": "Single",
+                  "implements": [
+                    {
+                      "uri": "https://library.cdisc.org/api/mdr/cdashig/2-3/domains/VS/fields/VSLAT",
+                      "standard": "STD.CDASHIG",
+                      "label": "CDASHIG 2.3 VS.VSLAT"
+                    },
+                    {
+                      "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#BiomedicalConceptProperty_268",
+                      "input": "IN.USDM",
+                      "label": "USDM BiomedicalConceptProperty_268 (VSLAT)"
+                    }
+                  ],
+                  "generatedBy": [
+                    "GEN.DDE.CRF",
+                    "GEN.DEMO.1"
+                  ]
+                },
+                {
+                  "OID": "IT.CRF.HR_VSORRES",
+                  "name": "HR_VSORRES",
+                  "mandatory": true,
+                  "dataType": "integer",
+                  "description": "VS Result or Finding in Original Units",
+                  "question": "What was the result of the measurement?",
+                  "prompt": "Heart Rate",
+                  "crfCompletionInstructions": "Record the vital sign result.",
+                  "definition": "Result of the vital signs measurement as originally received or collected.",
+                  "mappingInstructions": "Maps directly to the SDTMIG variable listed in the SDTMIG Target column.",
+                  "length": 3,
+                  "unitsItem": "IT.CRF.HR_VSORRESU",
+                  "origin": [
+                    {
+                      "type": "Collected",
+                      "source": "Investigator"
+                    }
+                  ],
+                  "coding": [
+                    {
+                      "code": "C70856",
+                      "codeSystem": "http://www.cdisc.org"
+                    }
+                  ],
+                  "conceptProperty": "CONCPROP.BiomedicalConceptProperty_252",
+                  "aliases": [
+                    {
+                      "context": "CDASH",
+                      "name": "VSORRES"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSORRES when VSTESTCD = HR",
+                    "variables": [
+                      "VSORRES",
+                      "VSTESTCD",
+                      "VSTEST"
+                    ]
+                  },
+                  "implements": [
+                    {
+                      "uri": "https://library.cdisc.org/api/mdr/cdashig/2-3/domains/VS/fields/VSORRES",
+                      "standard": "STD.CDASHIG",
+                      "label": "CDASHIG 2.3 VS.VSORRES"
+                    },
+                    {
+                      "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#BiomedicalConceptProperty_264",
+                      "input": "IN.USDM",
+                      "label": "USDM BiomedicalConceptProperty_264 (VSORRES)"
+                    }
+                  ],
+                  "generatedBy": [
+                    "GEN.DDE.CRF",
+                    "GEN.DEMO.1"
+                  ]
+                },
+                {
+                  "OID": "IT.CRF.HR_VSORRESU",
+                  "name": "HR_VSORRESU",
+                  "mandatory": true,
+                  "dataType": "text",
+                  "description": "VS Original Units",
+                  "question": "What was the unit of the measurement?",
+                  "prompt": "Heart Rate Unit",
+                  "crfCompletionInstructions": "Record or select the original unit in which these data were collected, if not preprinted on CRF.",
+                  "definition": "The unit of the result as originally received or collected.",
+                  "implementationNotes": "This should be preprinted on the CRF (or enterable from a picklist) with the associated test when possible, rather than collected as free-text.",
+                  "mappingInstructions": "Maps directly to the SDTMIG variable listed in the SDTMIG Target column.",
+                  "length": 10,
+                  "codeList": "CL.CDASH.C66770",
+                  "preSpecifiedValue": "beats/min",
+                  "crfPrepopulatedCoding": {
+                    "code": "C49673",
+                    "codeSystem": "http://www.cdisc.org",
+                    "decode": "beats/min"
+                  },
+                  "origin": [
+                    {
+                      "type": "Protocol",
+                      "source": "Sponsor"
+                    }
+                  ],
+                  "coding": [
+                    {
+                      "code": "C73688",
+                      "codeSystem": "http://www.cdisc.org"
+                    }
+                  ],
+                  "conceptProperty": "CONCPROP.BiomedicalConceptProperty_265",
+                  "aliases": [
+                    {
+                      "context": "CDASH",
+                      "name": "VSORRESU"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSORRESU = beats/min when VSTESTCD = HR",
+                    "variables": [
+                      "VSORRESU",
+                      "VSTESTCD",
+                      "VSTEST"
+                    ]
+                  },
+                  "implements": [
+                    {
+                      "uri": "https://library.cdisc.org/api/mdr/cdashig/2-3/domains/VS/fields/VSORRESU",
+                      "standard": "STD.CDASHIG",
+                      "label": "CDASHIG 2.3 VS.VSORRESU"
+                    },
+                    {
+                      "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#BiomedicalConceptProperty_265",
+                      "input": "IN.USDM",
+                      "label": "USDM BiomedicalConceptProperty_265 (VSORRESU)"
+                    }
+                  ],
+                  "generatedBy": [
+                    "GEN.DDE.CRF",
+                    "GEN.DEMO.1"
+                  ]
+                }
+              ],
+              "coding": [
+                {
+                  "code": "C49677",
+                  "codeSystem": "https://library.cdisc.org/api/mdr/bc/biomedicalconcepts",
+                  "decode": "Heart Rate"
+                },
+                {
+                  "code": "HR",
+                  "codeSystem": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations"
+                },
+                {
+                  "code": "HR_DENORMALIZED",
+                  "codeSystem": "https://library.cdisc.org/api/mdr/specializations/crf/specializations",
+                  "codeSystemVersion": "2025-12-31"
+                }
+              ],
+              "domain": "VS",
+              "crfImplementationOption": "Denormalized",
+              "implementsConcept": "CONC.BiomedicalConcept_9",
+              "aliases": [],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/bc/biomedicalconcepts/C49677",
+                  "input": "IN.COSMOS",
+                  "label": "Biomedical concept C49677 (Heart Rate)"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/HR",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization HR"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/crf/specializations/HR_DENORMALIZED",
+                  "input": "IN.LIB.CRF",
+                  "label": "CRF specialization HR_DENORMALIZED",
+                  "version": "2025-12-31"
+                },
+                {
+                  "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#BiomedicalConcept_9",
+                  "input": "IN.USDM",
+                  "label": "USDM BiomedicalConcept_9"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DDE.CRF",
+                "GEN.DEMO.1"
+              ]
+            },
+            {
+              "OID": "IG.CON.TEMP_DENORMALIZED",
+              "name": "Temperature (Denormalized)",
+              "label": "Temperature (Denormalized)",
+              "type": "Concept",
+              "repeating": "No",
+              "mandatory": true,
+              "standard": "STD.CDASHIG",
+              "items": [
+                {
+                  "OID": "IT.CRF.VSDAT",
+                  "name": "VSDAT",
+                  "mandatory": false,
+                  "dataType": "date",
+                  "description": "Vital Signs Date",
+                  "question": "What was the date of the measurement?",
+                  "prompt": "Date",
+                  "crfCompletionInstructions": "Record date of measurements using this format (DD-MON-YYYY).",
+                  "definition": "The date of the vital signs measurement, represented in an unambiguous date format (e.g., DD-MON-YYYY).",
+                  "implementationNotes": "The date of measurement can be determined from a collected date of visit (VISDAT); in such cases, a separate measurement date field is not required.",
+                  "mappingInstructions": "This does not map directly to an SDTMIG variable. For the SDTM submission dataset, concatenate all collected CDASH DATE and TIME components and populate the SDTMIG variable VSDTC in ISO 8601 format.",
+                  "length": 10,
+                  "origin": [
+                    {
+                      "type": "Collected",
+                      "source": "Investigator"
+                    }
+                  ],
+                  "coding": [
+                    {
+                      "code": "C82515",
+                      "codeSystem": "http://www.cdisc.org"
+                    }
+                  ],
+                  "conceptProperty": "CONCPROP.BiomedicalConceptProperty_251",
+                  "aliases": [
+                    {
+                      "context": "CDASH",
+                      "name": "VSDAT"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSDTC",
+                    "variables": [
+                      "VSDTC"
+                    ],
+                    "links": [
+                      {
+                        "dataset": "VS",
+                        "variable": "VSDTC"
+                      }
+                    ],
+                    "mapping": "concatenated"
+                  },
+                  "implements": [
+                    {
+                      "uri": "https://library.cdisc.org/api/mdr/cdashig/2-3/domains/VS/fields/VSDAT",
+                      "standard": "STD.CDASHIG",
+                      "label": "CDASHIG 2.3 VS.VSDAT"
+                    }
+                  ],
+                  "generatedBy": [
+                    "GEN.DDE.CRF",
+                    "GEN.DEMO.1"
+                  ]
+                },
+                {
+                  "OID": "IT.CRF.TEMP_VSORRES",
+                  "name": "TEMP_VSORRES",
+                  "mandatory": true,
+                  "dataType": "float",
+                  "description": "VS Result or Finding in Original Units",
+                  "question": "What was the result of the measurement?",
+                  "prompt": "Temperature",
+                  "crfCompletionInstructions": "Record the vital sign result.",
+                  "definition": "Result of the vital signs measurement as originally received or collected.",
+                  "mappingInstructions": "Maps directly to the SDTMIG variable listed in the SDTMIG Target column.",
+                  "length": 4,
+                  "unitsItem": "IT.CRF.TEMP_VSORRESU",
+                  "origin": [
+                    {
+                      "type": "Collected",
+                      "source": "Investigator"
+                    }
+                  ],
+                  "coding": [
+                    {
+                      "code": "C70856",
+                      "codeSystem": "http://www.cdisc.org"
+                    }
+                  ],
+                  "conceptProperty": "CONCPROP.BiomedicalConceptProperty_252",
+                  "aliases": [
+                    {
+                      "context": "CDASH",
+                      "name": "VSORRES"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSORRES when VSTESTCD = TEMP",
+                    "variables": [
+                      "VSORRES",
+                      "VSTESTCD",
+                      "VSTEST"
+                    ]
+                  },
+                  "implements": [
+                    {
+                      "uri": "https://library.cdisc.org/api/mdr/cdashig/2-3/domains/VS/fields/VSORRES",
+                      "standard": "STD.CDASHIG",
+                      "label": "CDASHIG 2.3 VS.VSORRES"
+                    },
+                    {
+                      "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#BiomedicalConceptProperty_270",
+                      "input": "IN.USDM",
+                      "label": "USDM BiomedicalConceptProperty_270 (VSORRES)"
+                    }
+                  ],
+                  "generatedBy": [
+                    "GEN.DDE.CRF",
+                    "GEN.DEMO.1"
+                  ]
+                },
+                {
+                  "OID": "IT.CRF.TEMP_VSORRESU",
+                  "name": "TEMP_VSORRESU",
+                  "mandatory": true,
+                  "dataType": "text",
+                  "description": "VS Original Units",
+                  "question": "What was the unit of the measurement?",
+                  "prompt": "Temperature Unit",
+                  "crfCompletionInstructions": "Record or select the original unit in which these data were collected, if not preprinted on CRF.",
+                  "definition": "The unit of the result as originally received or collected.",
+                  "implementationNotes": "This should be preprinted on the CRF (or enterable from a picklist) with the associated test when possible, rather than collected as free-text.",
+                  "mappingInstructions": "Maps directly to the SDTMIG variable listed in the SDTMIG Target column.",
+                  "length": 2,
+                  "codeList": "CL.CDASH.C66770.TEMP_DENORMALIZED",
+                  "origin": [
+                    {
+                      "type": "Collected",
+                      "source": "Investigator"
+                    }
+                  ],
+                  "coding": [
+                    {
+                      "code": "C44276",
+                      "codeSystem": "http://www.cdisc.org"
+                    }
+                  ],
+                  "conceptProperty": "CONCPROP.BiomedicalConceptProperty_271",
+                  "aliases": [
+                    {
+                      "context": "CDASH",
+                      "name": "VSORRESU"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSORRESU when VSTESTCD = TEMP",
+                    "variables": [
+                      "VSORRESU",
+                      "VSTESTCD",
+                      "VSTEST"
+                    ]
+                  },
+                  "crfSelectionType": "Single",
+                  "implements": [
+                    {
+                      "uri": "https://library.cdisc.org/api/mdr/cdashig/2-3/domains/VS/fields/VSORRESU",
+                      "standard": "STD.CDASHIG",
+                      "label": "CDASHIG 2.3 VS.VSORRESU"
+                    },
+                    {
+                      "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#BiomedicalConceptProperty_271",
+                      "input": "IN.USDM",
+                      "label": "USDM BiomedicalConceptProperty_271 (VSORRESU)"
+                    }
+                  ],
+                  "generatedBy": [
+                    "GEN.DDE.CRF",
+                    "GEN.DEMO.1"
+                  ]
+                },
+                {
+                  "OID": "IT.CRF.TEMP_VSLOC",
+                  "name": "TEMP_VSLOC",
+                  "mandatory": false,
+                  "dataType": "text",
+                  "description": "Location of Vital Signs Measurement",
+                  "question": "What was the anatomical location where the measurement was taken?",
+                  "prompt": "Anatomical Location",
+                  "crfCompletionInstructions": "Record or select location on body where measurement was performed, if not preprinted on CRF.",
+                  "definition": "A description of the anatomical location of the subject, relevant to the collection of vital signs measurements.",
+                  "implementationNotes": "Collected or preprinted when the sponsor needs to identify the specific anatomical location (e.g., ARM for blood pressure). Sponsors may collect the data using a subset list of controlled terminology on the CRF. LAT, DIR, and PORTOT are used to further describe the anatomical location.",
+                  "mappingInstructions": "Maps directly to the SDTMIG variable listed in the SDTMIG Target column.",
+                  "length": 11,
+                  "codeList": "CL.CDASH.C74456.TEMP_DENORMALIZED",
+                  "origin": [
+                    {
+                      "type": "Collected",
+                      "source": "Investigator"
+                    }
+                  ],
+                  "coding": [
+                    {
+                      "code": "C13717",
+                      "codeSystem": "http://www.cdisc.org"
+                    }
+                  ],
+                  "conceptProperty": "CONCPROP.BiomedicalConceptProperty_255",
+                  "aliases": [
+                    {
+                      "context": "CDASH",
+                      "name": "VSLOC"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSLOC when VSTESTCD = TEMP",
+                    "variables": [
+                      "VSLOC"
+                    ]
+                  },
+                  "crfSelectionType": "Single",
+                  "implements": [
+                    {
+                      "uri": "https://library.cdisc.org/api/mdr/cdashig/2-3/domains/VS/fields/VSLOC",
+                      "standard": "STD.CDASHIG",
+                      "label": "CDASHIG 2.3 VS.VSLOC"
+                    },
+                    {
+                      "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#BiomedicalConceptProperty_272",
+                      "input": "IN.USDM",
+                      "label": "USDM BiomedicalConceptProperty_272 (VSLOC)"
+                    }
+                  ],
+                  "generatedBy": [
+                    "GEN.DDE.CRF",
+                    "GEN.DEMO.1"
+                  ]
+                }
+              ],
+              "coding": [
+                {
+                  "code": "C174446",
+                  "codeSystem": "https://library.cdisc.org/api/mdr/bc/biomedicalconcepts",
+                  "decode": "Body Temperature"
+                },
+                {
+                  "code": "TEMP",
+                  "codeSystem": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations"
+                },
+                {
+                  "code": "TEMP_DENORMALIZED",
+                  "codeSystem": "https://library.cdisc.org/api/mdr/specializations/crf/specializations",
+                  "codeSystemVersion": "2025-12-31"
+                }
+              ],
+              "domain": "VS",
+              "crfImplementationOption": "Denormalized",
+              "implementsConcept": "CONC.BiomedicalConcept_10",
+              "aliases": [],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/bc/biomedicalconcepts/C174446",
+                  "input": "IN.COSMOS",
+                  "label": "Biomedical concept C174446 (Body Temperature)"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/TEMP",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization TEMP"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/crf/specializations/TEMP_DENORMALIZED",
+                  "input": "IN.LIB.CRF",
+                  "label": "CRF specialization TEMP_DENORMALIZED",
+                  "version": "2025-12-31"
+                },
+                {
+                  "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#BiomedicalConcept_10",
+                  "input": "IN.USDM",
+                  "label": "USDM BiomedicalConcept_10"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DDE.CRF",
+                "GEN.DEMO.1"
+              ]
+            },
+            {
+              "OID": "IG.CON.WEIGHT_DENORMALIZED",
+              "name": "Weight (Denormalized)",
+              "label": "Weight (Denormalized)",
+              "type": "Concept",
+              "repeating": "No",
+              "mandatory": true,
+              "standard": "STD.CDASHIG",
+              "items": [
+                {
+                  "OID": "IT.CRF.VSDAT",
+                  "name": "VSDAT",
+                  "mandatory": false,
+                  "dataType": "date",
+                  "description": "Vital Signs Date",
+                  "question": "What was the date of the measurement?",
+                  "prompt": "Date",
+                  "crfCompletionInstructions": "Record date of measurements using this format (DD-MON-YYYY).",
+                  "definition": "The date of the vital signs measurement, represented in an unambiguous date format (e.g., DD-MON-YYYY).",
+                  "implementationNotes": "The date of measurement can be determined from a collected date of visit (VISDAT); in such cases, a separate measurement date field is not required.",
+                  "mappingInstructions": "This does not map directly to an SDTMIG variable. For the SDTM submission dataset, concatenate all collected CDASH DATE and TIME components and populate the SDTMIG variable VSDTC in ISO 8601 format.",
+                  "length": 10,
+                  "origin": [
+                    {
+                      "type": "Collected",
+                      "source": "Investigator"
+                    }
+                  ],
+                  "coding": [
+                    {
+                      "code": "C82515",
+                      "codeSystem": "http://www.cdisc.org"
+                    }
+                  ],
+                  "conceptProperty": "CONCPROP.BiomedicalConceptProperty_251",
+                  "aliases": [
+                    {
+                      "context": "CDASH",
+                      "name": "VSDAT"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSDTC",
+                    "variables": [
+                      "VSDTC"
+                    ],
+                    "links": [
+                      {
+                        "dataset": "VS",
+                        "variable": "VSDTC"
+                      }
+                    ],
+                    "mapping": "concatenated"
+                  },
+                  "implements": [
+                    {
+                      "uri": "https://library.cdisc.org/api/mdr/cdashig/2-3/domains/VS/fields/VSDAT",
+                      "standard": "STD.CDASHIG",
+                      "label": "CDASHIG 2.3 VS.VSDAT"
+                    }
+                  ],
+                  "generatedBy": [
+                    "GEN.DDE.CRF",
+                    "GEN.DEMO.1"
+                  ]
+                },
+                {
+                  "OID": "IT.CRF.WEIGHT_VSORRES",
+                  "name": "WEIGHT_VSORRES",
+                  "mandatory": true,
+                  "dataType": "float",
+                  "description": "VS Result or Finding in Original Units",
+                  "question": "What was the result of the measurement?",
+                  "prompt": "Weight",
+                  "crfCompletionInstructions": "Record the vital sign result.",
+                  "definition": "Result of the vital signs measurement as originally received or collected.",
+                  "mappingInstructions": "Maps directly to the SDTMIG variable listed in the SDTMIG Target column.",
+                  "length": 4,
+                  "unitsItem": "IT.CRF.WEIGHT_VSORRESU",
+                  "origin": [
+                    {
+                      "type": "Collected",
+                      "source": "Investigator"
+                    }
+                  ],
+                  "coding": [
+                    {
+                      "code": "C70856",
+                      "codeSystem": "http://www.cdisc.org"
+                    }
+                  ],
+                  "conceptProperty": "CONCPROP.BiomedicalConceptProperty_252",
+                  "aliases": [
+                    {
+                      "context": "CDASH",
+                      "name": "VSORRES"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSORRES when VSTESTCD = WEIGHT",
+                    "variables": [
+                      "VSORRES",
+                      "VSTESTCD",
+                      "VSTEST"
+                    ]
+                  },
+                  "implements": [
+                    {
+                      "uri": "https://library.cdisc.org/api/mdr/cdashig/2-3/domains/VS/fields/VSORRES",
+                      "standard": "STD.CDASHIG",
+                      "label": "CDASHIG 2.3 VS.VSORRES"
+                    },
+                    {
+                      "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#BiomedicalConceptProperty_274",
+                      "input": "IN.USDM",
+                      "label": "USDM BiomedicalConceptProperty_274 (VSORRES)"
+                    }
+                  ],
+                  "generatedBy": [
+                    "GEN.DDE.CRF",
+                    "GEN.DEMO.1"
+                  ]
+                },
+                {
+                  "OID": "IT.CRF.WEIGHT_VSORRESU",
+                  "name": "WEIGHT_VSORRESU",
+                  "mandatory": true,
+                  "dataType": "text",
+                  "description": "VS Original Units",
+                  "question": "What was the unit of the measurement?",
+                  "prompt": "Weight Unit",
+                  "crfCompletionInstructions": "Record or select the original unit in which these data were collected, if not preprinted on CRF.",
+                  "definition": "The unit of the result as originally received or collected.",
+                  "implementationNotes": "This should be preprinted on the CRF (or enterable from a picklist) with the associated test when possible, rather than collected as free-text.",
+                  "mappingInstructions": "Maps directly to the SDTMIG variable listed in the SDTMIG Target column.",
+                  "length": 10,
+                  "codeList": "CL.CDASH.C66770.WEIGHT_DENORMALIZED",
+                  "origin": [
+                    {
+                      "type": "Collected",
+                      "source": "Investigator"
+                    }
+                  ],
+                  "coding": [
+                    {
+                      "code": "C48208",
+                      "codeSystem": "http://www.cdisc.org"
+                    }
+                  ],
+                  "conceptProperty": "CONCPROP.BiomedicalConceptProperty_275",
+                  "aliases": [
+                    {
+                      "context": "CDASH",
+                      "name": "VSORRESU"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSORRESU when VSTESTCD = WEIGHT",
+                    "variables": [
+                      "VSORRESU",
+                      "VSTESTCD",
+                      "VSTEST"
+                    ]
+                  },
+                  "crfSelectionType": "Single",
+                  "implements": [
+                    {
+                      "uri": "https://library.cdisc.org/api/mdr/cdashig/2-3/domains/VS/fields/VSORRESU",
+                      "standard": "STD.CDASHIG",
+                      "label": "CDASHIG 2.3 VS.VSORRESU"
+                    },
+                    {
+                      "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#BiomedicalConceptProperty_275",
+                      "input": "IN.USDM",
+                      "label": "USDM BiomedicalConceptProperty_275 (VSORRESU)"
+                    }
+                  ],
+                  "generatedBy": [
+                    "GEN.DDE.CRF",
+                    "GEN.DEMO.1"
+                  ]
+                }
+              ],
+              "coding": [
+                {
+                  "code": "C81328",
+                  "codeSystem": "https://library.cdisc.org/api/mdr/bc/biomedicalconcepts",
+                  "decode": "Body Weight"
+                },
+                {
+                  "code": "WEIGHT",
+                  "codeSystem": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations"
+                },
+                {
+                  "code": "WEIGHT_DENORMALIZED",
+                  "codeSystem": "https://library.cdisc.org/api/mdr/specializations/crf/specializations",
+                  "codeSystemVersion": "2025-12-31"
+                }
+              ],
+              "domain": "VS",
+              "crfImplementationOption": "Denormalized",
+              "implementsConcept": "CONC.BiomedicalConcept_11",
+              "aliases": [],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/bc/biomedicalconcepts/C81328",
+                  "input": "IN.COSMOS",
+                  "label": "Biomedical concept C81328 (Body Weight)"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/WEIGHT",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization WEIGHT"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/crf/specializations/WEIGHT_DENORMALIZED",
+                  "input": "IN.LIB.CRF",
+                  "label": "CRF specialization WEIGHT_DENORMALIZED",
+                  "version": "2025-12-31"
+                },
+                {
+                  "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#BiomedicalConcept_11",
+                  "input": "IN.USDM",
+                  "label": "USDM BiomedicalConcept_11"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DDE.CRF",
+                "GEN.DEMO.1"
+              ]
+            },
+            {
+              "OID": "IG.CON.HEIGHT_DENORMALIZED",
+              "name": "Height (Denormalized)",
+              "label": "Height (Denormalized)",
+              "type": "Concept",
+              "repeating": "No",
+              "mandatory": true,
+              "standard": "STD.CDASHIG",
+              "items": [
+                {
+                  "OID": "IT.CRF.VSDAT",
+                  "name": "VSDAT",
+                  "mandatory": false,
+                  "dataType": "date",
+                  "description": "Vital Signs Date",
+                  "question": "What was the date of the measurement?",
+                  "prompt": "Date",
+                  "crfCompletionInstructions": "Record date of measurements using this format (DD-MON-YYYY).",
+                  "definition": "The date of the vital signs measurement, represented in an unambiguous date format (e.g., DD-MON-YYYY).",
+                  "implementationNotes": "The date of measurement can be determined from a collected date of visit (VISDAT); in such cases, a separate measurement date field is not required.",
+                  "mappingInstructions": "This does not map directly to an SDTMIG variable. For the SDTM submission dataset, concatenate all collected CDASH DATE and TIME components and populate the SDTMIG variable VSDTC in ISO 8601 format.",
+                  "length": 10,
+                  "origin": [
+                    {
+                      "type": "Collected",
+                      "source": "Investigator"
+                    }
+                  ],
+                  "coding": [
+                    {
+                      "code": "C82515",
+                      "codeSystem": "http://www.cdisc.org"
+                    }
+                  ],
+                  "conceptProperty": "CONCPROP.BiomedicalConceptProperty_251",
+                  "aliases": [
+                    {
+                      "context": "CDASH",
+                      "name": "VSDAT"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSDTC",
+                    "variables": [
+                      "VSDTC"
+                    ],
+                    "links": [
+                      {
+                        "dataset": "VS",
+                        "variable": "VSDTC"
+                      }
+                    ],
+                    "mapping": "concatenated"
+                  },
+                  "implements": [
+                    {
+                      "uri": "https://library.cdisc.org/api/mdr/cdashig/2-3/domains/VS/fields/VSDAT",
+                      "standard": "STD.CDASHIG",
+                      "label": "CDASHIG 2.3 VS.VSDAT"
+                    }
+                  ],
+                  "generatedBy": [
+                    "GEN.DDE.CRF",
+                    "GEN.DEMO.1"
+                  ]
+                },
+                {
+                  "OID": "IT.CRF.HEIGHT_VSORRES",
+                  "name": "HEIGHT_VSORRES",
+                  "mandatory": true,
+                  "dataType": "float",
+                  "description": "VS Result or Finding in Original Units",
+                  "question": "What was the result of the measurement?",
+                  "prompt": "Height",
+                  "crfCompletionInstructions": "Record the vital sign result.",
+                  "definition": "Result of the vital signs measurement as originally received or collected.",
+                  "mappingInstructions": "Maps directly to the SDTMIG variable listed in the SDTMIG Target column.",
+                  "length": 4,
+                  "unitsItem": "IT.CRF.HEIGHT_VSORRESU",
+                  "origin": [
+                    {
+                      "type": "Collected",
+                      "source": "Investigator"
+                    }
+                  ],
+                  "coding": [
+                    {
+                      "code": "C70856",
+                      "codeSystem": "http://www.cdisc.org"
+                    }
+                  ],
+                  "conceptProperty": "CONCPROP.BiomedicalConceptProperty_252",
+                  "aliases": [
+                    {
+                      "context": "CDASH",
+                      "name": "VSORRES"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSORRES when VSTESTCD = HEIGHT",
+                    "variables": [
+                      "VSORRES",
+                      "VSTESTCD",
+                      "VSTEST"
+                    ]
+                  },
+                  "implements": [
+                    {
+                      "uri": "https://library.cdisc.org/api/mdr/cdashig/2-3/domains/VS/fields/VSORRES",
+                      "standard": "STD.CDASHIG",
+                      "label": "CDASHIG 2.3 VS.VSORRES"
+                    }
+                  ],
+                  "generatedBy": [
+                    "GEN.DDE.CRF",
+                    "GEN.DEMO.1"
+                  ]
+                },
+                {
+                  "OID": "IT.CRF.HEIGHT_VSORRESU",
+                  "name": "HEIGHT_VSORRESU",
+                  "mandatory": true,
+                  "dataType": "text",
+                  "description": "VS Original Units",
+                  "question": "What was the unit of the measurement?",
+                  "prompt": "Height Unit",
+                  "crfCompletionInstructions": "Record or select the original unit in which these data were collected, if not preprinted on CRF.",
+                  "definition": "The unit of the result as originally received or collected.",
+                  "implementationNotes": "This should be preprinted on the CRF (or enterable from a picklist) with the associated test when possible, rather than collected as free-text.",
+                  "mappingInstructions": "Maps directly to the SDTMIG variable listed in the SDTMIG Target column.",
+                  "length": 2,
+                  "codeList": "CL.CDASH.C66770.HEIGHT_DENORMALIZED",
+                  "origin": [
+                    {
+                      "type": "Collected",
+                      "source": "Investigator"
+                    }
+                  ],
+                  "coding": [
+                    {
+                      "code": "C168688",
+                      "codeSystem": "http://www.cdisc.org"
+                    }
+                  ],
+                  "aliases": [
+                    {
+                      "context": "CDASH",
+                      "name": "VSORRESU"
+                    }
+                  ],
+                  "crfSdtmTarget": {
+                    "annotation": "VSORRESU when VSTESTCD = HEIGHT",
+                    "variables": [
+                      "VSORRESU",
+                      "VSTESTCD",
+                      "VSTEST"
+                    ]
+                  },
+                  "crfSelectionType": "Single",
+                  "implements": [
+                    {
+                      "uri": "https://library.cdisc.org/api/mdr/cdashig/2-3/domains/VS/fields/VSORRESU",
+                      "standard": "STD.CDASHIG",
+                      "label": "CDASHIG 2.3 VS.VSORRESU"
+                    }
+                  ],
+                  "generatedBy": [
+                    "GEN.DDE.CRF",
+                    "GEN.DEMO.1"
+                  ]
+                }
+              ],
+              "coding": [
+                {
+                  "code": "C164634",
+                  "codeSystem": "https://library.cdisc.org/api/mdr/bc/biomedicalconcepts",
+                  "decode": "Body Height"
+                },
+                {
+                  "code": "HEIGHT",
+                  "codeSystem": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations"
+                },
+                {
+                  "code": "HEIGHT_DENORMALIZED",
+                  "codeSystem": "https://library.cdisc.org/api/mdr/specializations/crf/specializations",
+                  "codeSystemVersion": "2025-12-31"
+                }
+              ],
+              "domain": "VS",
+              "crfImplementationOption": "Denormalized",
+              "implementsConcept": "CONC.BiomedicalConcept_128",
+              "aliases": [],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/bc/biomedicalconcepts/C164634",
+                  "input": "IN.COSMOS",
+                  "label": "Biomedical concept C164634 (Body Height)"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/HEIGHT",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization HEIGHT"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/crf/specializations/HEIGHT_DENORMALIZED",
+                  "input": "IN.LIB.CRF",
+                  "label": "CRF specialization HEIGHT_DENORMALIZED",
+                  "version": "2025-12-31"
+                },
+                {
+                  "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#BiomedicalConcept_128",
+                  "input": "IN.USDM",
+                  "label": "USDM BiomedicalConcept_128"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DDE.CRF",
+                "GEN.DEMO.1"
+              ]
+            }
+          ],
+          "generatedBy": [
+            "GEN.DDE.CRF",
+            "GEN.DEMO.1"
+          ]
+        }
+      ],
+      "domain": "VS",
+      "implements": [
+        {
+          "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#Activity_6",
+          "input": "IN.USDM",
+          "label": "USDM Activity_6 (Vital Signs)"
+        }
+      ],
+      "generatedBy": [
+        "GEN.DDE.CRF",
+        "GEN.DEMO.1"
+      ]
+    }
+  ],
+  "codeLists": [
+    {
+      "OID": "CL.CDASH.C71148.SYSBP_DENORMALIZED",
+      "name": "CDISC SDTM Body Position Terminology (SYSBP_DENORMALIZED subset)",
+      "dataType": "text",
+      "codeListItems": [
+        {
+          "codedValue": "PRONE",
+          "decode": "Prone",
+          "coding": {
+            "code": "C62165",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "SEMI-RECUMBENT",
+          "decode": "Semi-recumbent",
+          "coding": {
+            "code": "C111310",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "SITTING",
+          "decode": "Sitting",
+          "coding": {
+            "code": "C62122",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "STANDING",
+          "decode": "Standing",
+          "coding": {
+            "code": "C62166",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "SUPINE",
+          "decode": "Supine",
+          "coding": {
+            "code": "C62167",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        }
+      ],
+      "coding": [
+        {
+          "code": "C71148",
+          "codeSystem": "http://www.cdisc.org",
+          "codeSystemVersion": "2026-03-27"
+        }
+      ],
+      "wasDerivedFrom": "CL.CDASH.C71148",
+      "standard": "STD.CDASHCT",
+      "generatedBy": [
+        "GEN.DDE.CRF",
+        "GEN.DEMO.1"
+      ]
+    },
+    {
+      "OID": "CL.CDASH.C74456.SYSBP_DENORMALIZED",
+      "name": "CDISC SDTM Anatomical Location Terminology (SYSBP_DENORMALIZED subset)",
+      "dataType": "text",
+      "codeListItems": [
+        {
+          "codedValue": "BRACHIAL ARTERY",
+          "decode": "Brachial Artery",
+          "coding": {
+            "code": "C12681",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "FEMORAL ARTERY",
+          "decode": "Femoral Artery",
+          "coding": {
+            "code": "C12715",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "PERIPHERAL ARTERY",
+          "decode": "Peripheral Artery"
+        },
+        {
+          "codedValue": "RADIAL ARTERY",
+          "decode": "Radial Artery",
+          "coding": {
+            "code": "C12838",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        }
+      ],
+      "coding": [
+        {
+          "code": "C74456",
+          "codeSystem": "http://www.cdisc.org",
+          "codeSystemVersion": "2026-03-27"
+        }
+      ],
+      "wasDerivedFrom": "CL.CDASH.C74456",
+      "standard": "STD.CDASHCT",
+      "generatedBy": [
+        "GEN.DDE.CRF",
+        "GEN.DEMO.1"
+      ]
+    },
+    {
+      "OID": "CL.CDASH.C66770",
+      "name": "CDISC SDTM Unit for Vital Sign Result Terminology",
+      "dataType": "text",
+      "codeListItems": [
+        {
+          "codedValue": "%",
+          "decode": "Percentage",
+          "coding": {
+            "code": "C25613",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "beats/min",
+          "decode": "Beats per Minute",
+          "coding": {
+            "code": "C49673",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "breaths/min",
+          "decode": "Breaths per Minute",
+          "coding": {
+            "code": "C49674",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "C",
+          "decode": "Degree Celsius",
+          "coding": {
+            "code": "C42559",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "cm",
+          "decode": "Centimeter",
+          "coding": {
+            "code": "C49668",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "cmHg",
+          "decode": "Centimeters of Mercury",
+          "coding": {
+            "code": "C147129",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "dL",
+          "decode": "Deciliter",
+          "coding": {
+            "code": "C64697",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "F",
+          "decode": "Degree Fahrenheit",
+          "coding": {
+            "code": "C44277",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "ft",
+          "decode": "International Foot",
+          "coding": {
+            "code": "C71253",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "g",
+          "decode": "Gram",
+          "coding": {
+            "code": "C48155",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "Hz",
+          "decode": "Hertz",
+          "coding": {
+            "code": "C42545",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "in",
+          "decode": "Inch",
+          "coding": {
+            "code": "C48500",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "K",
+          "decode": "Kelvin",
+          "coding": {
+            "code": "C42537",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "kcal/day",
+          "decode": "Kilocalorie per Day",
+          "coding": {
+            "code": "C139135",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "kg",
+          "decode": "Kilogram",
+          "coding": {
+            "code": "C28252",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "kg/m2",
+          "decode": "Kilogram per Square Meter",
+          "coding": {
+            "code": "C49671",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "L",
+          "decode": "Liter",
+          "coding": {
+            "code": "C48505",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "LB",
+          "decode": "Pound",
+          "coding": {
+            "code": "C48531",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "m",
+          "decode": "Meter",
+          "coding": {
+            "code": "C41139",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "m2",
+          "decode": "Square Meter",
+          "coding": {
+            "code": "C42569",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "MET",
+          "decode": "Metabolic Equivalent of Task Unit",
+          "coding": {
+            "code": "C127805",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "mm",
+          "decode": "Millimeter",
+          "coding": {
+            "code": "C28251",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "mmHg",
+          "decode": "Millimeter of Mercury",
+          "coding": {
+            "code": "C49670",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "ms",
+          "decode": "Millisecond",
+          "coding": {
+            "code": "C41140",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "oz",
+          "decode": "Ounce",
+          "coding": {
+            "code": "C48519",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "Pa",
+          "decode": "Pascal",
+          "coding": {
+            "code": "C42547",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "RATIO",
+          "decode": "Ratio",
+          "coding": {
+            "code": "C44256",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "s",
+          "decode": "Second",
+          "coding": {
+            "code": "C42535",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "Watt",
+          "decode": "Watt",
+          "coding": {
+            "code": "C42549",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        }
+      ],
+      "coding": [
+        {
+          "code": "C66770",
+          "codeSystem": "http://www.cdisc.org",
+          "codeSystemVersion": "2026-03-27"
+        }
+      ],
+      "standard": "STD.CDASHCT",
+      "generatedBy": [
+        "GEN.DDE.CRF",
+        "GEN.DEMO.1"
+      ]
+    },
+    {
+      "OID": "CL.CDASH.C71148.DIABP_DENORMALIZED",
+      "name": "CDISC SDTM Body Position Terminology (DIABP_DENORMALIZED subset)",
+      "dataType": "text",
+      "codeListItems": [
+        {
+          "codedValue": "PRONE",
+          "decode": "Prone",
+          "coding": {
+            "code": "C62165",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "SEMI-RECUMBENT",
+          "decode": "Semi-recumbent",
+          "coding": {
+            "code": "C111310",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "SITTING",
+          "decode": "Sitting",
+          "coding": {
+            "code": "C62122",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "STANDING",
+          "decode": "Standing",
+          "coding": {
+            "code": "C62166",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "SUPINE",
+          "decode": "Supine",
+          "coding": {
+            "code": "C62167",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        }
+      ],
+      "coding": [
+        {
+          "code": "C71148",
+          "codeSystem": "http://www.cdisc.org",
+          "codeSystemVersion": "2026-03-27"
+        }
+      ],
+      "wasDerivedFrom": "CL.CDASH.C71148",
+      "standard": "STD.CDASHCT",
+      "generatedBy": [
+        "GEN.DDE.CRF",
+        "GEN.DEMO.1"
+      ]
+    },
+    {
+      "OID": "CL.CDASH.C74456.DIABP_DENORMALIZED",
+      "name": "CDISC SDTM Anatomical Location Terminology (DIABP_DENORMALIZED subset)",
+      "dataType": "text",
+      "codeListItems": [
+        {
+          "codedValue": "BRACHIAL ARTERY",
+          "decode": "Brachial Artery",
+          "coding": {
+            "code": "C12681",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "FEMORAL ARTERY",
+          "decode": "Femoral Artery",
+          "coding": {
+            "code": "C12715",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "PERIPHERAL ARTERY",
+          "decode": "Peripheral Artery"
+        },
+        {
+          "codedValue": "RADIAL ARTERY",
+          "decode": "Radial Artery",
+          "coding": {
+            "code": "C12838",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        }
+      ],
+      "coding": [
+        {
+          "code": "C74456",
+          "codeSystem": "http://www.cdisc.org",
+          "codeSystemVersion": "2026-03-27"
+        }
+      ],
+      "wasDerivedFrom": "CL.CDASH.C74456",
+      "standard": "STD.CDASHCT",
+      "generatedBy": [
+        "GEN.DDE.CRF",
+        "GEN.DEMO.1"
+      ]
+    },
+    {
+      "OID": "CL.CDASH.C71148.HR_DENORMALIZED",
+      "name": "CDISC SDTM Body Position Terminology (HR_DENORMALIZED subset)",
+      "dataType": "text",
+      "codeListItems": [
+        {
+          "codedValue": "PRONE",
+          "decode": "Prone",
+          "coding": {
+            "code": "C62165",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "SEMI-RECUMBENT",
+          "decode": "Semi-recumbent",
+          "coding": {
+            "code": "C111310",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "SITTING",
+          "decode": "Sitting",
+          "coding": {
+            "code": "C62122",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "STANDING",
+          "decode": "Standing",
+          "coding": {
+            "code": "C62166",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "SUPINE",
+          "decode": "Supine",
+          "coding": {
+            "code": "C62167",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        }
+      ],
+      "coding": [
+        {
+          "code": "C71148",
+          "codeSystem": "http://www.cdisc.org",
+          "codeSystemVersion": "2026-03-27"
+        }
+      ],
+      "wasDerivedFrom": "CL.CDASH.C71148",
+      "standard": "STD.CDASHCT",
+      "generatedBy": [
+        "GEN.DDE.CRF",
+        "GEN.DEMO.1"
+      ]
+    },
+    {
+      "OID": "CL.CDASH.C74456.HR_DENORMALIZED",
+      "name": "CDISC SDTM Anatomical Location Terminology (HR_DENORMALIZED subset)",
+      "dataType": "text",
+      "codeListItems": [
+        {
+          "codedValue": "BRACHIAL ARTERY",
+          "decode": "Brachial Artery",
+          "coding": {
+            "code": "C12681",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "FEMORAL ARTERY",
+          "decode": "Femoral Artery",
+          "coding": {
+            "code": "C12715",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "PERIPHERAL ARTERY",
+          "decode": "Peripheral Artery"
+        },
+        {
+          "codedValue": "RADIAL ARTERY",
+          "decode": "Radial Artery",
+          "coding": {
+            "code": "C12838",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        }
+      ],
+      "coding": [
+        {
+          "code": "C74456",
+          "codeSystem": "http://www.cdisc.org",
+          "codeSystemVersion": "2026-03-27"
+        }
+      ],
+      "wasDerivedFrom": "CL.CDASH.C74456",
+      "standard": "STD.CDASHCT",
+      "generatedBy": [
+        "GEN.DDE.CRF",
+        "GEN.DEMO.1"
+      ]
+    },
+    {
+      "OID": "CL.CDASH.C99073.HR_DENORMALIZED",
+      "name": "CDISC SDTM Laterality Terminology (HR_DENORMALIZED subset)",
+      "dataType": "text",
+      "codeListItems": [
+        {
+          "codedValue": "LEFT",
+          "decode": "Left",
+          "coding": {
+            "code": "C25229",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "RIGHT",
+          "decode": "Right",
+          "coding": {
+            "code": "C25228",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        }
+      ],
+      "coding": [
+        {
+          "code": "C99073",
+          "codeSystem": "http://www.cdisc.org",
+          "codeSystemVersion": "2026-03-27"
+        }
+      ],
+      "wasDerivedFrom": "CL.CDASH.C99073",
+      "standard": "STD.CDASHCT",
+      "generatedBy": [
+        "GEN.DDE.CRF",
+        "GEN.DEMO.1"
+      ]
+    },
+    {
+      "OID": "CL.CDASH.C66770.TEMP_DENORMALIZED",
+      "name": "CDISC SDTM Unit for Vital Sign Result Terminology (TEMP_DENORMALIZED subset)",
+      "dataType": "text",
+      "codeListItems": [
+        {
+          "codedValue": "C",
+          "decode": "Celsius",
+          "coding": {
+            "code": "C42559",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "F",
+          "decode": "Fahrenheit",
+          "coding": {
+            "code": "C44277",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        }
+      ],
+      "coding": [
+        {
+          "code": "C66770",
+          "codeSystem": "http://www.cdisc.org",
+          "codeSystemVersion": "2026-03-27"
+        }
+      ],
+      "wasDerivedFrom": "CL.CDASH.C66770",
+      "standard": "STD.CDASHCT",
+      "generatedBy": [
+        "GEN.DDE.CRF",
+        "GEN.DEMO.1"
+      ]
+    },
+    {
+      "OID": "CL.CDASH.C74456.TEMP_DENORMALIZED",
+      "name": "CDISC SDTM Anatomical Location Terminology (TEMP_DENORMALIZED subset)",
+      "dataType": "text",
+      "codeListItems": [
+        {
+          "codedValue": "AXILLA",
+          "decode": "Axilla",
+          "coding": {
+            "code": "C12674",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "EAR",
+          "decode": "Ear",
+          "coding": {
+            "code": "C12394",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "FOREHEAD",
+          "decode": "Forehead",
+          "coding": {
+            "code": "C89803",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "ORAL CAVITY",
+          "decode": "Oral Cavity",
+          "coding": {
+            "code": "C12421",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "RECTUM",
+          "decode": "Rectum",
+          "coding": {
+            "code": "C12390",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        }
+      ],
+      "coding": [
+        {
+          "code": "C74456",
+          "codeSystem": "http://www.cdisc.org",
+          "codeSystemVersion": "2026-03-27"
+        }
+      ],
+      "wasDerivedFrom": "CL.CDASH.C74456",
+      "standard": "STD.CDASHCT",
+      "generatedBy": [
+        "GEN.DDE.CRF",
+        "GEN.DEMO.1"
+      ]
+    },
+    {
+      "OID": "CL.CDASH.C66770.WEIGHT_DENORMALIZED",
+      "name": "CDISC SDTM Unit for Vital Sign Result Terminology (WEIGHT_DENORMALIZED subset)",
+      "dataType": "text",
+      "codeListItems": [
+        {
+          "codedValue": "LB",
+          "decode": "LB",
+          "coding": {
+            "code": "C48531",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "g",
+          "decode": "g",
+          "coding": {
+            "code": "C48155",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "kg",
+          "decode": "kg",
+          "coding": {
+            "code": "C28252",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        }
+      ],
+      "coding": [
+        {
+          "code": "C66770",
+          "codeSystem": "http://www.cdisc.org",
+          "codeSystemVersion": "2026-03-27"
+        }
+      ],
+      "wasDerivedFrom": "CL.CDASH.C66770",
+      "standard": "STD.CDASHCT",
+      "generatedBy": [
+        "GEN.DDE.CRF",
+        "GEN.DEMO.1"
+      ]
+    },
+    {
+      "OID": "CL.CDASH.C66770.HEIGHT_DENORMALIZED",
+      "name": "CDISC SDTM Unit for Vital Sign Result Terminology (HEIGHT_DENORMALIZED subset)",
+      "dataType": "text",
+      "codeListItems": [
+        {
+          "codedValue": "cm",
+          "decode": "cm",
+          "coding": {
+            "code": "C49668",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "in",
+          "decode": "in",
+          "coding": {
+            "code": "C48500",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        },
+        {
+          "codedValue": "m",
+          "decode": "m",
+          "coding": {
+            "code": "C41139",
+            "codeSystem": "http://www.cdisc.org"
+          }
+        }
+      ],
+      "coding": [
+        {
+          "code": "C66770",
+          "codeSystem": "http://www.cdisc.org",
+          "codeSystemVersion": "2026-03-27"
+        }
+      ],
+      "wasDerivedFrom": "CL.CDASH.C66770",
+      "standard": "STD.CDASHCT",
+      "generatedBy": [
+        "GEN.DDE.CRF",
+        "GEN.DEMO.1"
+      ]
+    }
+  ],
+  "studyEvents": [
+    {
+      "OID": "SE.PRE-STUDY",
+      "name": "PRE-STUDY",
+      "label": "Pre-Study",
+      "type": "Scheduled",
+      "repeating": false,
+      "itemGroups": [
+        "IG.FORM.VITAL-SIGNS"
+      ],
+      "crfEncounterRef": "Encounter_1",
+      "description": "Occuring before Randomization and Treatment",
+      "category": "Pre-Study Phase",
+      "coding": [
+        {
+          "code": "C25716",
+          "codeSystem": "http://www.cdisc.org",
+          "decode": "Visit"
+        }
+      ],
+      "implements": [
+        {
+          "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#Encounter_1",
+          "input": "IN.USDM",
+          "label": "USDM Encounter_1"
+        }
+      ],
+      "generatedBy": [
+        "GEN.DDE.CRF",
+        "GEN.DEMO.1"
+      ]
+    },
+    {
+      "OID": "SE.C1D1",
+      "name": "C1D1",
+      "label": "Cycle 1 Day 1",
+      "type": "Scheduled",
+      "repeating": false,
+      "itemGroups": [
+        "IG.FORM.VITAL-SIGNS"
+      ],
+      "crfEncounterRef": "Encounter_2",
+      "description": "First day fulvestrant is given with everolimus/placebo; start of Induction Phase. Treatment begins within 7 working days of randomization.",
+      "category": "Induction Phase",
+      "coding": [
+        {
+          "code": "C25716",
+          "codeSystem": "http://www.cdisc.org",
+          "decode": "Visit"
+        }
+      ],
+      "implements": [
+        {
+          "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#Encounter_2",
+          "input": "IN.USDM",
+          "label": "USDM Encounter_2"
+        }
+      ],
+      "generatedBy": [
+        "GEN.DDE.CRF",
+        "GEN.DEMO.1"
+      ]
+    },
+    {
+      "OID": "SE.C1D15",
+      "name": "C1D15",
+      "label": "Cycle 1 Day 15",
+      "type": "Scheduled",
+      "repeating": false,
+      "itemGroups": [
+        "IG.FORM.VITAL-SIGNS"
+      ],
+      "crfEncounterRef": "Encounter_3",
+      "description": "Second fulvestrant dose (Cycle 1 only) plus safety assessments.",
+      "category": "Induction Phase",
+      "coding": [
+        {
+          "code": "C25716",
+          "codeSystem": "http://www.cdisc.org",
+          "decode": "Visit"
+        }
+      ],
+      "implements": [
+        {
+          "uri": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json#Encounter_3",
+          "input": "IN.USDM",
+          "label": "USDM Encounter_3"
+        }
+      ],
+      "generatedBy": [
+        "GEN.DDE.CRF",
+        "GEN.DEMO.1"
+      ]
+    }
+  ],
+  "href": "crf.json"
+}

@@ -36,6 +36,10 @@ remains links to, pinned by version and checksum. `merge` puts linked instances 
 instance that links them. Splitting and merging back gives the original instance, except for
 `crfSdtmTarget.items`: an upstream instance never points downstream, so split drops them.
 
+The traceability demonstrator in [`examples/traceability`](../../examples/traceability/README.md)
+is a linked eCRF and SDTM pair to try these on: `make traceability` validates it, traces every
+item and runs its acceptance tests.
+
 `validate` exits with 0 when there are no errors, 1 when there are, and 2 when an instance
 cannot be read. Warnings do not change the exit code.
 

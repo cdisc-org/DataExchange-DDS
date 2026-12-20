@@ -1,6 +1,6 @@
 # DDS Validation and Documentation Makefile
 
-.PHONY: help install setup test validate lint linkml-lint check-syntax generate-json-schema generate-pydantic profiles validate-instances clean docs docs-serve docs-build docs-deploy
+.PHONY: help install setup test validate lint linkml-lint check-syntax generate-json-schema generate-pydantic profiles validate-instances traceability traceability-demo clean docs docs-serve docs-build docs-deploy
 
 help:
 	@echo "DDS Testing, Validation and Conversion"
@@ -15,6 +15,8 @@ help:
 	@echo "  check-syntax               - Check YAML syntax"
 	@echo "  test                       - Validate examples and resolve profiles (pytest)"
 	@echo "  validate-instances         - Run the traceability validator (dds validate) on the examples"
+	@echo "  traceability               - Check the traceability demonstrator (examples/traceability)"
+	@echo "  traceability-demo          - Rebuild the demonstrator (needs DDE_REPO=path/to/data-definition-engine)"
 	@echo ""
 	@echo "Generators:"
 	@echo "  generate-json-schema       - Generate JSON Schema from LinkML"
@@ -53,6 +55,25 @@ VALID_EXAMPLES = $(foreach f,$(wildcard profiles/*/examples/*.json),$(if $(finds
 validate-instances:
 	@echo "Validating example instances (lineage, links, provenance, conformance)..."
 	$(DDS) validate $(VALID_EXAMPLES)
+
+# The v1.0 traceability demonstrator (examples/traceability): check it, or rebuild it from a
+# data-definition-engine checkout (make traceability-demo DDE_REPO=../data-definition-engine).
+TRACE_DEMO = examples/traceability
+DDE_FIXTURE_REV = 7559127
+DDE_USDM_REV = f7b597c
+
+traceability:
+	@echo "Checking the traceability demonstrator..."
+	$(DDS) validate $(TRACE_DEMO)/crf.json $(TRACE_DEMO)/sdtm.json
+	$(DDS) trace $(TRACE_DEMO)/sdtm.json --all
+	python -m pytest tests/test_traceability_demo.py -q
+
+traceability-demo:
+	@test -n "$(DDE_REPO)" || { echo "set DDE_REPO to a data-definition-engine checkout"; exit 2; }
+	mkdir -p build/dde
+	git -C $(DDE_REPO) show $(DDE_FIXTURE_REV):src/generators/crf/tests/fixtures/dds-360i-crf.json > build/dde/dds-360i-crf.json
+	git -C $(DDE_REPO) show $(DDE_USDM_REV):data/protocols/NCT01797120/NCT01797120-latest.json > build/dde/usdm.json
+	python tools/build_traceability_demo.py --fixture build/dde/dds-360i-crf.json --usdm build/dde/usdm.json
 
 lint:
 	@echo "Linting YAML file..."

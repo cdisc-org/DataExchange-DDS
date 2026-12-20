@@ -82,6 +82,30 @@ class Tracer:
                              + ("" if res.status == "missing" else f" ({res.status})"))
         return Node(res.instance, res.oid)
 
+    def element_record(self, ref: str) -> dict | None:
+        """For an element that is not an item (an item group, study event, method, code list):
+        what it is, what it implements, and which activity generated it."""
+        res = self.links.resolve(self.links.subject, ref, "any")
+        if not res.ok:
+            return None
+        inst, el = res.instance, res.element
+        d = el.data
+        rec: dict[str, Any] = {"ref": self.links.qualified_name(inst, el.oid), "oid": el.oid,
+                               "kind": el.kind, "name": el.name, **self._ident(inst)}
+        if d.get("type"):
+            rec["type"] = d["type"]
+        if el.kind == "ItemGroup":
+            rec["items"] = [i.get("OID") for i in as_list(d.get("items")) if isinstance(i, dict)]
+            rec["slices"] = [g.get("OID") for g in as_list(d.get("slices")) if isinstance(g, dict)]
+        if self.provenance:
+            impl = self.implements(inst, d)
+            if impl:
+                rec["implements"] = impl
+            gen = self.generated_by(inst, d)
+            if gen:
+                rec["generatedBy"] = gen
+        return rec
+
     def _ident(self, inst: Instance) -> dict:
         return {"instance": inst.label, "fileOID": inst.file_oid, "version": inst.version}
 
@@ -228,6 +252,10 @@ def trace(instance: Instance | str | Path, oid: str, links_dir: str | Path | Non
     """The trace record for one item: ``{"subject", "direction", "root", "summary"}``."""
     inst = instance if isinstance(instance, Instance) else load_instance(instance)
     tracer = Tracer(LinkSet(inst, links_dir=links_dir, fetch=fetch), provenance=provenance)
+    if tracer.links.resolve(inst, oid, "item").ok is False:
+        element = tracer.element_record(oid)
+        if element is not None:                 # not an item: no lineage, only provenance
+            return {"subject": inst.describe(), "direction": direction, "root": element}
     if direction == "down":
         tracer.add_consumers(links_dir)
     root = tracer.tree(tracer.locate(oid), direction, depth)
@@ -279,14 +307,44 @@ def _line(rec: dict, parent_instance: str | None) -> str:
         parts.append(f"method {rec['method'].get('oid')}")
     status = rec.get("status")
     if status == "collapsed":
-        parts.append(f"({rec.get('collapsed')} branches, collapsed)")
+        n = rec.get("collapsed")
+        parts.append(f"({n} branch{'es' if n != 1 else ''}, collapsed)")
     elif status in _MARK:
         parts.append(_MARK[status])
     return "  ".join(p for p in parts if p)
 
 
+def _provenance_lines(root: dict) -> list[str]:
+    lines = []
+    for k, ref in enumerate(root.get("implements", [])):
+        target = ref.get("standard") or ref.get("input") or {}
+        what = " ".join(str(x) for x in (target.get("name"), target.get("version")) if x)
+        head = ref.get("label") or what or target.get("oid", "")
+        via = f"  ({target.get('oid')})" if ref.get("label") and target.get("oid") else ""
+        lines.append(f"  {'implements' if k == 0 else '':<12}{head}{via}")
+        if ref.get("uri"):
+            lines.append(f"  {'':<12}{ref['uri']}")
+    for k, gen in enumerate(root.get("generatedBy", [])):
+        tool = " ".join(str(x) for x in (gen.get("tool"), gen.get("toolVersion")) if x)
+        rev = f" (rev {gen['toolRevision']})" if gen.get("toolRevision") else ""
+        when = f", {str(gen.get('endedAt') or gen.get('startedAt'))[:10]}" if gen.get("endedAt") or gen.get("startedAt") else ""
+        lines.append(f"  {'generated' if k == 0 else '':<12}{gen['oid']}  {tool}{rev}{when}")
+        used = ", ".join(f"{u['oid']} ({u.get('version', '?')})" for u in gen.get("used", []))
+        if used:
+            lines.append(f"  {'':<12}used {used}")
+    return lines
+
+
 def render_text(record: dict) -> str:
     root = record["root"]
+    if root.get("kind"):                         # an element other than an item
+        kind = root["kind"] + (f" ({root['type']})" if root.get("type") else "")
+        lines = [f"{root['ref']}  {root.get('name', '')}  {kind}  [{root['instance']} {root.get('version') or ''}]"
+                 .replace(" ]", "]")]
+        for key in ("slices", "items"):
+            if root.get(key):
+                lines.append(f"  {key:<12}{', '.join(root[key])}")
+        return "\n".join(lines + _provenance_lines(root))
     lines = [_line(root, None)]
     if root.get("label"):
         lines[0] += f"  {root['label']}"
@@ -309,21 +367,7 @@ def render_text(record: dict) -> str:
             walk(kid, prefix + ("    " if last else "│   "), kid.get("instance", parent_instance))
     walk(root, "", root.get("instance"))
 
-    for k, ref in enumerate(root.get("implements", [])):
-        target = ref.get("standard") or ref.get("input") or {}
-        what = " ".join(str(x) for x in (target.get("name"), target.get("version")) if x)
-        head = ref.get("label") or what or target.get("oid", "")
-        lines.append(f"  {'implements' if k == 0 else '':<12}{head}")
-        if ref.get("uri"):
-            lines.append(f"  {'':<12}{ref['uri']}")
-    for k, gen in enumerate(root.get("generatedBy", [])):
-        tool = " ".join(str(x) for x in (gen.get("tool"), gen.get("toolVersion")) if x)
-        rev = f" (rev {gen['toolRevision']})" if gen.get("toolRevision") else ""
-        when = f", {str(gen.get('endedAt') or gen.get('startedAt'))[:10]}" if gen.get("endedAt") or gen.get("startedAt") else ""
-        lines.append(f"  {'generated' if k == 0 else '':<12}{gen['oid']}  {tool}{rev}{when}")
-        used = ", ".join(f"{u['oid']} ({u.get('version', '?')})" for u in gen.get("used", []))
-        if used:
-            lines.append(f"  {'':<12}used {used}")
+    lines += _provenance_lines(root)
     s = record.get("summary")
     if s:
         if s["complete"]:

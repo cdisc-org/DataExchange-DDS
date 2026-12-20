@@ -9,7 +9,8 @@ An instance that claims several profiles is validated against each one's *view*:
 the instance that profile owns. The view keeps the header, the provenance and the links; keeps
 only the claims the profile accepts; keeps the item groups of the profile's lifecycle stage
 (Form, Section and Concept groups for the eCRF stage, every other group otherwise); keeps the
-code lists, where clauses, conditions and methods those groups use; keeps the root slots that
+code lists, where clauses, conditions and methods those groups use, and the standards its content
+references; keeps the root slots that
 belong to its stage (study events to the eCRF stage; analyses, displays and the annotated CRF
 reference to the Define-XML stage); and removes the extension slots the other claimed profiles
 add.
@@ -196,6 +197,14 @@ def build_view(doc: dict, target: ProfileEntry, others: list[ProfileEntry]
             if slot in doc and owner == stage:
                 view[slot] = copy.deepcopy(doc[slot])
 
+    if stage is not None and "standards" in doc:
+        # A view keeps the standards its own content references, and any standard nothing
+        # references (which belongs to no stage in particular).
+        in_view = _standard_refs({k: v for k, v in view.items() if k != "standards"})
+        anywhere = _standard_refs({k: v for k, v in doc.items() if k != "standards"})
+        keep_list("standards", lambda v: not isinstance(v, dict) or v.get("OID") in in_view
+                  or v.get("OID") not in anywhere)
+
     strip: dict[str, set[str]] = {}
     for other in others:
         for cname, slots in other.extension_slots().items():
@@ -204,6 +213,20 @@ def build_view(doc: dict, target: ProfileEntry, others: list[ProfileEntry]
         schema = target.schema
         _strip_extensions(view, schema, schema.get("$defs", {}), strip, _root_class(schema))
     return view, index_map
+
+
+def _standard_refs(node: Any) -> set[str]:
+    """Every string value of a ``standard`` key (item groups, items, implements, inputs)."""
+    found: set[str] = set()
+    if isinstance(node, dict):
+        if isinstance(node.get("standard"), str):
+            found.add(node["standard"])
+        for v in node.values():
+            found |= _standard_refs(v)
+    elif isinstance(node, list):
+        for v in node:
+            found |= _standard_refs(v)
+    return found
 
 
 def group_references(groups: list, doc: dict, analyses: bool = True) -> dict[str, set]:
