@@ -145,7 +145,8 @@ the study identifier. The method descriptions are the build's.
   The model's `NominalOccurrence.timing` is a reference to a `Timing`, and nothing in an
   instance holds `Timing` definitions. The build drops `occurrence`. Either the model inlines
   the timing, or it adds a home for timings.
-- **Fixture concept properties.** The fixture's field-level `conceptProperty` values reuse the
-  systolic blood pressure property ids for the other tests (for example, `DIABP_VSORRES` has
-  property 252, which belongs to systolic blood pressure). The build leaves them as they are. The
-  fields' USDM `implements` references use the correct property of each test's concept.
+- **Fixture concept properties.** Most of the fixture's field-level `conceptProperty` values
+  name systolic blood pressure's properties, whatever the test. For example, `DIABP_VSORRES` has
+  property 252, which belongs to systolic blood pressure, and `VSDAT` has 251, which belongs to
+  the ECOG performance status concept. The build leaves them as they are. The fields' USDM
+  `implements` references use the correct property of each test's concept.
