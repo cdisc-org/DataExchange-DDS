@@ -95,9 +95,35 @@ classes:
           - range: User
           - range: Organization
           - range: string
+      implements:
+        description: >-
+          The external specification elements this element instantiates, such as an SDTMIG variable,
+          a CDASHIG field, a COSMoS biomedical concept or dataset specialization, a CDISC Library CRF
+          specialization, or a USDM element. Each reference names the declared standard or input it
+          belongs to, which supplies its version. Distinct from coding (what the element means as a
+          term in a code system), wasDerivedFrom (an element inside this DDS it was derived from),
+          and standard (the standard a group or item as a whole follows).
+        range: ExternalReference
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
+        close_mappings:
+          - prov:wasDerivedFrom
+        related_mappings:
+          - dcterms:conformsTo
+      generatedBy:
+        description: >-
+          The generation activities that created or last changed this element. May be omitted when
+          the instance has a single generation activity, which then covers every element.
+        range: GenerationActivity
+        multivalued: true
+        inlined: false
+        exact_mappings:
+          - prov:wasGeneratedBy
       wasDerivedFrom:
         description: >-
           Reference to another item that this item implements or extends, e.g. a template Item definition.
+          A ValueList slice uses it to name the item whose value-level metadata it holds.
         exact_mappings:
           - prov:wasDerivedFrom
         any_of:
@@ -365,12 +391,52 @@ classes:
       A container element that represents a given version of a specification, linking to a particular usage context such as a study, dataset, or data collection instrument.
     close_mappings:
       - usdm:StudyDesign
+    broad_mappings:
+      - prov:Entity
     is_a: GovernedElement
     mixins:
       - ODMFileMetadata
       - StudyMetadata
       - IsProfile
+    slot_usage:
+      version:
+        description: >-
+          The version of this instance, independent of the model and profile versions. Semantic
+          versioning is recommended. Downstream instances pin it in LinkedInstance.version.
+      href:
+        description: >-
+          The canonical URI of this instance, or a location it can be resolved from.
+      profile:
+        description: >-
+          Conformance claims: the canonical URI, with its version segment, of each profile this
+          instance claims to conform to, for example https://cdisc.org/dds/profiles/define-xml/sdtm/1.0.
+          An instance that holds several lifecycle stages lists one claim per profile. Claims are
+          checked, never trusted.
     attributes:
+      linkedInstances:
+        description: >-
+          The upstream DDS instances this instance references, each pinned by version and optionally
+          by checksum. A reference into a linked instance is a qualified OID: the declaration's OID,
+          a colon, and the element's OID in that instance.
+        range: LinkedInstance
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
+      inputs:
+        description: >-
+          Everything this instance was generated from, with versions: USDM study designs, CDISC Library
+          products, COSMoS packages, controlled terminology, sponsor metadata, other DDS instances.
+        range: Input
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
+      generation:
+        description: >-
+          The activities that created or changed this instance's content, in order.
+        range: GenerationActivity
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
       itemGroups:
         description: >-
           Item groups, containing items, defined in this version of the metadata
@@ -503,6 +569,8 @@ classes:
       - qb:ComponentProperty
       - omop:Field
       - omop:DerivedColumn
+    broad_mappings:
+      - prov:Entity
     related_mappings:
       - usdm:BiomedicalConceptProperty
       - usdm:DerivationConceptProperty
@@ -538,7 +606,9 @@ classes:
         range: CodeList
       method:
         description: >-
-          Reference to the Method element that describes how to derive this item's value.
+          Reference to the Method element that describes how to derive this item's value. Required
+          for Derived origins and not allowed for Predecessor origins. A qualified OID (prefix:OID)
+          refers to a method in a linked instance.
         range: Method
       rangeChecks:
         description: Range checks applied to this item (e.g. edit checks, CORE rules)
@@ -1137,6 +1207,8 @@ classes:
       context:
         description: >-
           The specific context within the containing element to which this formal expression applies.
+          For an executable expression, name the language and its version, for example Python 3.12
+          or SAS 9.4, so that a run can be tied to the expression it executed.
         exact_mappings:
           - fhir:Expression/language
       expression:
@@ -1225,6 +1297,8 @@ classes:
     close_mappings:
       - fhir:Expression
       - omop:Transformation
+    broad_mappings:
+      - prov:Plan
     is_a: GovernedElement
     attributes:
       type:
@@ -1261,7 +1335,10 @@ classes:
       A data source that provides the origin of information for an item
     attributes:
       item:
-        description: Reference to an item
+        description: >-
+          Reference to the source item. An unqualified OID is local. A qualified OID, prefix:OID,
+          refers to an item in the linked instance declared in MetaDataVersion.linkedInstances with
+          that prefix, for example crf:IT.CRF.SYSBP_VSORRES.
         range: Item
         inlined: false
       document:
@@ -1310,7 +1387,11 @@ classes:
           A default value for the parameter.
       items:
         description: >-
-          A list of item dependencies for the parameter.
+          The items the parameter reads, as local OIDs or qualified OIDs (prefix:OID) into a linked
+          instance. For a Derived item, the items its method's parameters read must equal its source
+          items.
+        related_mappings:
+          - prov:used
         any_of:
           - range: Item
           - range: Dimension
@@ -1381,7 +1462,11 @@ classes:
 
   Origin:
     description: >-
-      A provenance element that describes the source of data for an item
+      A provenance element that describes the source of data for an item. Lineage is recorded
+      backward, on the consumer: an item names its source items, and a source never lists its
+      consumers. The origin type fixes what lineage the item must state (see OriginType). A chain
+      of source items is complete when every path back from an item ends at an item with no source
+      items whose origin type is Collected, Assigned, Protocol, or Not Available.
     attributes:
       type:
         description: >-
@@ -1393,11 +1478,15 @@ classes:
         range: OriginSource
       sourceItems:
         description: >-
-          Source items for this origin
+          The items this item's value comes from, locally or in a linked instance. Derived origins
+          name at least one, Predecessor origins exactly one, and Collected or Assigned origins may
+          name the upstream item, such as the eCRF field an SDTM variable was collected through.
         range: SourceItem
         multivalued: true
         inlined: true
         inlined_as_list: true
+        close_mappings:
+          - prov:wasDerivedFrom
       documents:
         description: >-
           Reference to a document that describes this origin in detail.
@@ -2222,7 +2311,8 @@ classes:
         inlined: false
       inputData:
         description: >-
-          Datasets or slices/subsets of datasets asked for by this analysis.
+          Datasets or slices/subsets of datasets asked for by this analysis, as local OIDs or
+          qualified OIDs (prefix:OID) into a linked instance.
           If a Item is referenced by a Parameter e.g. Analysis Variable, make sure to include its parent ItemGroup here.
         any_of:
           - range: ItemGroup
@@ -2233,6 +2323,8 @@ classes:
   Display:
     description: >-
       A rendered output of an analysis result.
+    broad_mappings:
+      - prov:Entity
     is_a: GovernedElement
     mixins:
       - Versioned
@@ -2252,6 +2344,226 @@ classes:
         multivalued: true
         inlined: true
         inlined_as_list: true
+
+  # Traceability: linked instances and metadata provenance
+
+  LinkedInstance:
+    description: >-
+      An upstream DDS instance that this instance references, pinned by version and optionally by
+      checksum. References into it are qualified OIDs: this declaration's OID, a colon, and the
+      element's OID in the linked instance, for example crf:IT.CRF.SYSBP_VSORRES. Lineage is
+      recorded on the downstream side, so an instance declares the instances it consumes and never
+      those that consume it.
+    broad_mappings:
+      - prov:Entity
+    attributes:
+      OID:
+        description: >-
+          The prefix used in qualified references into the linked instance, for example crf or sdtm.
+          Must not contain a colon.
+        identifier: true
+        required: true
+        pattern: "^[^:]+$"
+      fileOID:
+        description: The linked instance's fileOID.
+        required: true
+      version:
+        description: The pinned version of the linked instance (its MetaDataVersion version).
+        required: true
+      href:
+        description: >-
+          Where to resolve the linked instance: a path relative to this instance, a URL, or a registry URI.
+        required: true
+      checksum:
+        description: >-
+          sha256: followed by the lowercase hex SHA-256 digest of the linked instance's canonical JSON
+          (RFC 8785 JSON Canonicalization Scheme). When present it pins the exact content. The
+          checksum is computed by whoever pins the instance and is never stored in the instance it
+          describes.
+        pattern: "^sha256:[0-9a-f]{64}$"
+      profile:
+        description: >-
+          The profiles the linked instance is expected to claim, which shows the link points at the
+          expected kind of stage.
+        range: uri
+        multivalued: true
+      description:
+        description: Human-readable note about the link.
+
+  Input:
+    description: >-
+      Something this instance was generated from, with its version: a USDM study design, a CDISC
+      Library product, a COSMoS package, controlled terminology, sponsor metadata, another DDS
+      instance. MetaDataVersion.standards says what the instance conforms to; inputs say what fed
+      the generator. A CDISC Library product is usually both, so an input can name its standard.
+    broad_mappings:
+      - prov:Entity
+    attributes:
+      OID:
+        description: Identifier of the input, for example IN.USDM, IN.LIB.SDTMIG or IN.CT.SDTM.
+        identifier: true
+        required: true
+      name:
+        description: Human-readable name of the input.
+        required: true
+      type:
+        description: The kind of input.
+        range: InputType
+        required: true
+      version:
+        description: The release, package date, or file version of the input.
+        required: true
+      href:
+        description: >-
+          Where the input was obtained: a file URI, an API base URL, or a repository URL.
+        range: uri
+      retrieved:
+        description: >-
+          When the input was retrieved. Needed for API sources that change in place.
+        range: datetime
+      checksum:
+        description: >-
+          sha256: followed by the lowercase hex SHA-256 digest of a file input.
+        pattern: "^sha256:[0-9a-f]{64}$"
+      standard:
+        description: >-
+          The declared Standard this input supplies, for example IN.LIB.SDTMIG supplies STD.SDTMIG.
+        range: Standard
+        inlined: false
+
+  GenerationActivity:
+    description: >-
+      An activity that created or changed this instance's content, such as a loader, a generator,
+      a linker, or an AI-assisted edit: the tool that ran, the inputs it used, and who was
+      responsible. Activities chain through informedBy, which records incremental loading.
+      ODMFileMetadata originator, sourceSystem and sourceSystemVersion stay for ODM and
+      Define-XML compatibility; generators fill them from the most recent activity.
+    broad_mappings:
+      - prov:Activity
+    attributes:
+      OID:
+        description: Identifier of the activity, for example GEN.CRF.1.
+        identifier: true
+        required: true
+      tool:
+        description: Name of the software that ran.
+        required: true
+      toolVersion:
+        description: Release version of the software.
+        required: true
+      toolRevision:
+        description: Version control revision of the software, for unreleased builds.
+      startedAt:
+        description: When the activity started.
+        range: datetime
+        exact_mappings:
+          - prov:startedAtTime
+      endedAt:
+        description: When the activity ended.
+        range: datetime
+        exact_mappings:
+          - prov:endedAtTime
+      used:
+        description: The declared inputs the activity used.
+        range: Input
+        multivalued: true
+        required: true
+        minimum_cardinality: 1
+        inlined: false
+        exact_mappings:
+          - prov:used
+      associatedWith:
+        description: >-
+          People or organizations responsible for the activity: a reference to a User or
+          Organization, or the party's name.
+        any_of:
+          - range: User
+          - range: Organization
+          - range: string
+        multivalued: true
+        inlined: false
+        exact_mappings:
+          - prov:wasAssociatedWith
+      aiAssistance:
+        description: >-
+          Generative AI agents that took part in the activity.
+        range: AIAssistance
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
+        broad_mappings:
+          - prov:wasAssociatedWith
+      informedBy:
+        description: >-
+          Earlier activities this one builds on, which records a chain of incremental loads.
+        range: GenerationActivity
+        multivalued: true
+        inlined: false
+        exact_mappings:
+          - prov:wasInformedBy
+      targetProfile:
+        description: The profile the activity was producing content for.
+        range: uri
+
+  AIAssistance:
+    description: >-
+      A generative AI agent's part in a generation activity: the model and its version, the skill
+      or prompt that guided it and that version, and the role it played. With generatedBy, a
+      reviewer can list every element an AI-assisted activity produced or changed.
+    broad_mappings:
+      - prov:SoftwareAgent
+    attributes:
+      model:
+        description: Identifier of the AI model.
+        required: true
+      modelVersion:
+        description: Version or snapshot of the AI model.
+      skill:
+        description: >-
+          Identifier of the skill or prompt that guided the agent, such as the path of a SKILL.md file.
+      skillVersion:
+        description: Version of the skill or prompt.
+      role:
+        description: The part the agent played.
+        range: AIAssistanceRole
+        required: true
+
+  ExternalReference:
+    description: >-
+      A reference from a DDS element to the external specification element it implements. Exactly
+      one of standard or input names the declared standard or input the referenced element belongs
+      to, and that declaration supplies the version. URIs are CDISC Library API URIs until CDISC
+      publishes persistent identifiers. USDM element ids are local to the USDM file, so they are
+      written as fragments of the declared USDM input's href.
+    attributes:
+      uri:
+        description: The external element's identifier.
+        range: uri
+        required: true
+      standard:
+        description: The declared Standard the referenced element belongs to.
+        range: Standard
+        inlined: false
+      input:
+        description: The declared Input the referenced element belongs to.
+        range: Input
+        inlined: false
+      version:
+        description: >-
+          Optional. When given, it must equal the version of the declared standard or input.
+      relation:
+        description: >-
+          How this element relates to the referenced one. Defaults to implements.
+        range: ReferenceRelation
+      label:
+        description: Human-readable label, for example SDTMIG 3.4 VS.VSORRES.
+    exactly_one_of:
+      - slot_conditions:
+          standard:
+            required: true
+      - slot_conditions:
+          input:
+            required: true
 enums:
   AliasPredicate:
     description: >-
@@ -2411,34 +2723,48 @@ enums:
   OriginType:
     description: >-
       An enumeration that defines the types of origins for data items.
-      Values sourced from NCI Thesaurus subset C170449.
+      Values sourced from NCI Thesaurus subset C170449. Each description ends with what the
+      origin type requires for lineage: whether the item names source items, whether it has a
+      method, and whether it can start a chain of source items.
     permissible_values:
       Assigned:
         description: >-
           A value that is derived through designation, such as values from a look up table or a label on a CRF.
+          Lineage: source items optional, for example the field whose value determined the
+          assignment; no method. Starts a chain when it names no source items.
         meaning: NCIT:C170547
       Collected:
         description: >-
           A value that is actually observed and recorded by a person or obtained by an instrument.
+          Lineage: source items optional; an SDTM variable collected through an eCRF field or a
+          data transfer field names that upstream item. Starts a chain when it names no source items.
         meaning: NCIT:C170548
       Derived:
         description: >-
           A value that is calculated by an algorithm or reproducible rule, and which is dependent upon other data values.
+          Lineage: at least one source item and a method are required, and the items the method
+          reads must equal the source items. Never starts a chain.
         meaning: NCIT:C170549
       Not Available:
         description: >-
           A value that is not discoverable or accessible.
+          Lineage: no source items and no method. Starts a chain.
         meaning: NCIT:C126101
       Other:
         description: >-
           Different than the one(s) previously specified or mentioned. (NCI)
+          Lineage: source items and method optional; must cite a document. Never completes a chain
+          on its own.
       Predecessor:
         description: >-
           A value that is copied from another variable.
+          Lineage: exactly one source item and no method. Never starts a chain.
         meaning: NCIT:C170550
       Protocol:
         description: >-
           A value that is included as part of the study protocol.
+          Lineage: no source items and no method; should implement the USDM element it comes from.
+          Starts a chain.
         meaning: NCIT:C170551
 
   OriginSource:
@@ -2772,3 +3098,51 @@ enums:
       TIME-TO-EVENT: {}
       MEDICAL DEVICE TIME-TO-EVENT: {}
       ADVERSE EVENT: {}
+
+  InputType:
+    description: >-
+      The kinds of input a DDS instance can be generated from.
+    permissible_values:
+      USDM:
+        description: A USDM study design.
+      CDISC Library:
+        description: A product retrieved from the CDISC Library, such as an implementation guide.
+      COSMoS:
+        description: A COSMoS package of biomedical concepts and dataset specializations.
+      Controlled Terminology:
+        description: A controlled terminology package.
+      CRF Specialization:
+        description: A set of CRF specializations.
+      Sponsor Metadata:
+        description: Sponsor-maintained metadata, such as a sponsor library or a specification workbook.
+      Data Transfer Agreement:
+        description: A data transfer agreement or the DTA metadata derived from one.
+      DDS Instance:
+        description: Another DDS instance.
+      Other:
+        description: Any other input.
+
+  ReferenceRelation:
+    description: >-
+      How a DDS element relates to the external specification element it references.
+    permissible_values:
+      implements:
+        description: >-
+          A study-specific instance of the referenced element. The default.
+      specializes:
+        description: >-
+          A narrowed form of the referenced element, such as value-level items from a dataset specialization.
+      adaptedFrom:
+        description: >-
+          Loosely based on the referenced element, with sponsor changes.
+
+  AIAssistanceRole:
+    description: >-
+      The part a generative AI agent played in a generation activity.
+    permissible_values:
+      generate:
+        description: The agent produced new content.
+      edit:
+        description: The agent changed existing content.
+      review:
+        description: The agent reviewed content without changing it.
