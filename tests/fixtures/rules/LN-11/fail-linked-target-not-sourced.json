@@ -34,12 +34,7 @@
               "origin": [
                 {
                   "type": "Collected",
-                  "source": "Investigator",
-                  "sourceItems": [
-                    {
-                      "item": "crf:IT.CRF.SYSBP_VSORRES"
-                    }
-                  ]
+                  "source": "Investigator"
                 }
               ],
               "applicableWhen": [
@@ -60,7 +55,12 @@
               "origin": [
                 {
                   "type": "Assigned",
-                  "source": "Sponsor"
+                  "source": "Sponsor",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.SYSBP_VSORRES"
+                    }
+                  ]
                 }
               ],
               "applicableWhen": [

@@ -338,8 +338,10 @@ def _crf_agreement(ctx: Context) -> None:
     In one instance holding both stages, items are compared by OID, a value-level item standing
     for its parent variable. Across a link, variables are compared by name, restricted to the
     datasets the subject defines, and a value-level item's where clause must agree with the
-    condition the annotation states (``VSORRES when VSTESTCD = SYSBP``). A comparison that an
-    unresolved source item makes indeterminate is skipped: that source is reported by LN-03.
+    condition the annotation states (``VSORRES when VSTESTCD = SYSBP``). A variable the annotation
+    only uses in its condition (VSTESTCD there) may be targeted and may name the field as a source,
+    but neither is required. A comparison that an unresolved source item makes indeterminate is
+    skipped: that source is reported by LN-03.
     """
     g = ctx.graph
     subject = ctx.subject
@@ -396,6 +398,10 @@ def _crf_agreement(ctx: Context) -> None:
                       if v and str(v) in variables_by_name}
             oids = {o for o in as_list(target.get("items")) if isinstance(o, str)}
             oids |= {l["item"] for l in links if isinstance(l.get("item"), str)}
+            # Variables the annotation only uses as a condition ("VSORRES when VSTESTCD = SYSBP")
+            # may be listed, and may name the field as a source, but neither is required.
+            wanted = _annotation_conditions(annotation)
+            conditions = {v for v, _ in wanted}
             missing_back: list[str] = []
             missing_fwd: list[str] = []
             bvars = {variable(n) for n in backward}
@@ -407,19 +413,20 @@ def _crf_agreement(ctx: Context) -> None:
                 fvars = {variable(Node(subject, o)) for o in oids if o in subject.items}
                 if touches_pending(fvars):
                     continue
+                required = {n for n in fvars if g.item(n).name not in conditions}
                 missing_back = [f"{o} (not in this instance)" for o in sorted(oids - set(subject.items))]
-                missing_back += sorted(n.oid for n in fvars - bvars)
+                missing_back += sorted(n.oid for n in required - bvars)
                 missing_back += sorted(o for o in oids if subject.is_value_level(o)
                                        and Node(subject, o) not in set(backward))
-                missing_fwd = sorted(n.oid for n in bvars - fvars)
+                missing_fwd = sorted(n.oid for n in bvars - fvars if g.item(n).name not in conditions)
             else:
                 candidates = set().union(*(variables_by_name.get(n, set()) for n in named)) if named else set()
                 if touches_pending(candidates):
                     continue
                 bnames = {g.item(n).name for n in bvars if g.item(n)}
-                missing_back = sorted(named - bnames)
-                missing_fwd = sorted(n.oid for n in bvars if g.item(n) and g.item(n).name not in named)
-                wanted = _annotation_conditions(annotation)
+                missing_back = sorted((named - conditions) - bnames)
+                missing_fwd = sorted(n.oid for n in bvars
+                                     if g.item(n) and g.item(n).name not in named | conditions)
                 for n in backward if wanted else []:
                     if subject.is_value_level(n.oid):
                         have = g.where_conditions(subject, g.item(n))
