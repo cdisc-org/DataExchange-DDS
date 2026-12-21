@@ -1,0 +1,2181 @@
+{
+  "OID": "MDV.PRE0102.Version1.Design1",
+  "name": "PrE0102 SDTM VS",
+  "description": "Broken on purpose (no-claim): see examples/traceability/README.md.",
+  "fileOID": "ODM.DDS.PRE0102",
+  "version": "1.0.0",
+  "creationDateTime": "2026-12-20T00:00:00+00:00",
+  "odmVersion": "1.3.2",
+  "fileType": "Snapshot",
+  "originator": "CDISC 360i DDE",
+  "defineVersion": "2.1.0",
+  "context": "Other",
+  "studyOID": "ODM.PRE0102.Version1.Design1",
+  "studyName": "PrE0102",
+  "studyDescription": "PrE0102 (NCT01797120) vital signs",
+  "protocolName": "PrE0102",
+  "inputs": [
+    {
+      "OID": "IN.USDM",
+      "name": "PrE0102 (NCT01797120) USDM study definition",
+      "type": "USDM",
+      "version": "4.0",
+      "href": "https://github.com/cdisc-org/data-definition-engine/blob/f7b597c/data/protocols/NCT01797120/NCT01797120-latest.json",
+      "checksum": "sha256:a0168339e0990bfa6766acd3a123bc3c754904938be175f7a2b54a29d1609f82"
+    },
+    {
+      "OID": "IN.LIB.SDTMIG",
+      "name": "SDTMIG",
+      "type": "CDISC Library",
+      "version": "3.4",
+      "href": "https://library.cdisc.org/api/mdr/sdtmig/3-4",
+      "standard": "STD.SDTMIG"
+    },
+    {
+      "OID": "IN.LIB.CDASHIG",
+      "name": "CDASHIG",
+      "type": "CDISC Library",
+      "version": "2.3",
+      "href": "https://library.cdisc.org/api/mdr/cdashig/2-3"
+    },
+    {
+      "OID": "IN.CT.SDTM",
+      "name": "CDISC/NCI SDTM Controlled Terminology",
+      "type": "Controlled Terminology",
+      "version": "2026-03-27",
+      "href": "https://library.cdisc.org/api/mdr/ct/packages/sdtmct-2026-03-27",
+      "standard": "STD.SDTMCT"
+    },
+    {
+      "OID": "IN.CT.CDASH",
+      "name": "CDISC/NCI CDASH Controlled Terminology",
+      "type": "Controlled Terminology",
+      "version": "2026-03-27",
+      "href": "https://library.cdisc.org/api/mdr/ct/packages/cdashct-2026-03-27"
+    },
+    {
+      "OID": "IN.LIB.CRF",
+      "name": "CDISC Library CRF specializations",
+      "type": "CRF Specialization",
+      "version": "2025-12-31",
+      "href": "https://library.cdisc.org/api/mdr/specializations/crf/specializations"
+    },
+    {
+      "OID": "IN.COSMOS",
+      "name": "CDISC COSMoS biomedical concepts and SDTM dataset specializations",
+      "type": "COSMoS",
+      "version": "v2",
+      "href": "https://library.cdisc.org/api/cosmos/v2"
+    },
+    {
+      "OID": "IN.DDE.CRF",
+      "name": "DDE CRF generator test fixture dds-360i-crf.json",
+      "type": "DDS Instance",
+      "version": "7559127",
+      "href": "https://github.com/cdisc-org/data-definition-engine/blob/7559127/src/generators/crf/tests/fixtures/dds-360i-crf.json",
+      "checksum": "sha256:b89ee7dd7726661d0b84e148c573e5851bcd5a690fa329d00dd6cba0cb74c9e4"
+    }
+  ],
+  "generation": [
+    {
+      "OID": "GEN.DDE.CRF",
+      "tool": "CDISC 360i data-definition-engine CRF loader",
+      "toolVersion": "unreleased",
+      "toolRevision": "7559127",
+      "targetProfile": "https://cdisc.org/dds/profiles/crf/1.0",
+      "used": [
+        "IN.USDM",
+        "IN.LIB.CRF",
+        "IN.COSMOS",
+        "IN.LIB.CDASHIG",
+        "IN.CT.CDASH",
+        "IN.LIB.SDTMIG",
+        "IN.CT.SDTM"
+      ]
+    },
+    {
+      "OID": "GEN.DEMO.1",
+      "tool": "DataExchange-DDS tools/build_traceability_demo.py",
+      "toolVersion": "0.1.0",
+      "endedAt": "2026-12-20T00:00:00+00:00",
+      "used": [
+        "IN.DDE.CRF",
+        "IN.USDM",
+        "IN.LIB.SDTMIG",
+        "IN.LIB.CDASHIG",
+        "IN.COSMOS",
+        "IN.LIB.CRF"
+      ],
+      "informedBy": [
+        "GEN.DDE.CRF"
+      ]
+    }
+  ],
+  "standards": [
+    {
+      "OID": "STD.SDTMIG",
+      "name": "SDTMIG",
+      "type": "IG",
+      "version": "3.4",
+      "status": "FINAL"
+    },
+    {
+      "OID": "STD.SDTMCT",
+      "name": "CDISC/NCI",
+      "type": "CT",
+      "version": "2026-03-27",
+      "status": "FINAL",
+      "publishingSet": "SDTM"
+    }
+  ],
+  "itemGroups": [
+    {
+      "OID": "IG.VS",
+      "name": "VS",
+      "description": "Vital Signs",
+      "domain": "VS",
+      "purpose": "Tabulation",
+      "structure": "One record per vital sign measurement per time point per visit per subject",
+      "isReferenceData": false,
+      "keySequence": [
+        "STUDYID",
+        "USUBJID",
+        "VSSEQ"
+      ],
+      "standard": "STD.SDTMIG",
+      "observationClass": {
+        "name": "FINDINGS"
+      },
+      "items": [
+        {
+          "OID": "IT.VS.STUDYID",
+          "mandatory": true,
+          "name": "STUDYID",
+          "description": "Study Identifier",
+          "role": "Identifier",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Assigned",
+              "source": "Sponsor"
+            }
+          ],
+          "length": 7,
+          "implements": [
+            {
+              "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/STUDYID",
+              "standard": "STD.SDTMIG",
+              "label": "SDTMIG 3.4 VS.STUDYID"
+            }
+          ],
+          "generatedBy": [
+            "GEN.DDE.CRF",
+            "GEN.DEMO.1"
+          ]
+        },
+        {
+          "OID": "IT.VS.DOMAIN",
+          "mandatory": true,
+          "name": "DOMAIN",
+          "description": "Domain Abbreviation",
+          "role": "Identifier",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Assigned",
+              "source": "Sponsor"
+            }
+          ],
+          "length": 2,
+          "implements": [
+            {
+              "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/DOMAIN",
+              "standard": "STD.SDTMIG",
+              "label": "SDTMIG 3.4 VS.DOMAIN"
+            }
+          ],
+          "generatedBy": [
+            "GEN.DDE.CRF",
+            "GEN.DEMO.1"
+          ]
+        },
+        {
+          "OID": "IT.VS.USUBJID",
+          "mandatory": true,
+          "name": "USUBJID",
+          "description": "Unique Subject Identifier",
+          "role": "Identifier",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Assigned",
+              "source": "Sponsor"
+            }
+          ],
+          "length": 20,
+          "implements": [
+            {
+              "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/USUBJID",
+              "standard": "STD.SDTMIG",
+              "label": "SDTMIG 3.4 VS.USUBJID"
+            }
+          ],
+          "generatedBy": [
+            "GEN.DDE.CRF",
+            "GEN.DEMO.1"
+          ]
+        },
+        {
+          "OID": "IT.VS.VSSEQ",
+          "mandatory": true,
+          "name": "VSSEQ",
+          "description": "Sequence Number",
+          "role": "Identifier",
+          "dataType": "integer",
+          "origin": [
+            {
+              "type": "Derived",
+              "source": "Sponsor",
+              "sourceItems": [
+                {
+                  "item": "IT.VS.USUBJID"
+                },
+                {
+                  "item": "IT.VS.VSTESTCD"
+                },
+                {
+                  "item": "IT.VS.VSDTC"
+                }
+              ]
+            }
+          ],
+          "length": 8,
+          "implements": [
+            {
+              "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSSEQ",
+              "standard": "STD.SDTMIG",
+              "label": "SDTMIG 3.4 VS.VSSEQ"
+            }
+          ],
+          "generatedBy": [
+            "GEN.DDE.CRF",
+            "GEN.DEMO.1"
+          ],
+          "method": "MT.VS.VSSEQ"
+        },
+        {
+          "OID": "IT.VS.VSTESTCD",
+          "mandatory": true,
+          "name": "VSTESTCD",
+          "description": "Vital Signs Test Short Name",
+          "role": "Topic",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Assigned",
+              "source": "Sponsor"
+            }
+          ],
+          "codeList": "CL.VSTESTCD",
+          "length": 8,
+          "implements": [
+            {
+              "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSTESTCD",
+              "standard": "STD.SDTMIG",
+              "label": "SDTMIG 3.4 VS.VSTESTCD"
+            }
+          ],
+          "generatedBy": [
+            "GEN.DDE.CRF",
+            "GEN.DEMO.1"
+          ]
+        },
+        {
+          "OID": "IT.VS.VSTEST",
+          "mandatory": true,
+          "name": "VSTEST",
+          "description": "Vital Signs Test Name",
+          "role": "Synonym Qualifier",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Assigned",
+              "source": "Sponsor"
+            }
+          ],
+          "codeList": "CL.VSTEST",
+          "length": 40,
+          "implements": [
+            {
+              "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSTEST",
+              "standard": "STD.SDTMIG",
+              "label": "SDTMIG 3.4 VS.VSTEST"
+            }
+          ],
+          "generatedBy": [
+            "GEN.DDE.CRF",
+            "GEN.DEMO.1"
+          ]
+        },
+        {
+          "OID": "IT.VS.VSPOS",
+          "mandatory": false,
+          "name": "VSPOS",
+          "description": "Vital Signs Position of Subject",
+          "role": "Record Qualifier",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Collected",
+              "source": "Investigator"
+            }
+          ],
+          "codeList": "CL.POSITION",
+          "length": 50,
+          "implements": [
+            {
+              "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSPOS",
+              "standard": "STD.SDTMIG",
+              "label": "SDTMIG 3.4 VS.VSPOS"
+            }
+          ],
+          "generatedBy": [
+            "GEN.DDE.CRF",
+            "GEN.DEMO.1"
+          ]
+        },
+        {
+          "OID": "IT.VS.VSORRES",
+          "mandatory": false,
+          "name": "VSORRES",
+          "description": "Result or Finding in Original Units",
+          "role": "Result Qualifier",
+          "dataType": "integer",
+          "length": 3,
+          "origin": [
+            {
+              "type": "Collected",
+              "source": "Investigator"
+            }
+          ],
+          "implements": [
+            {
+              "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSORRES",
+              "standard": "STD.SDTMIG",
+              "label": "SDTMIG 3.4 VS.VSORRES"
+            }
+          ],
+          "generatedBy": [
+            "GEN.DDE.CRF",
+            "GEN.DEMO.1"
+          ]
+        },
+        {
+          "OID": "IT.VS.VSORRESU",
+          "mandatory": false,
+          "name": "VSORRESU",
+          "description": "Original Units",
+          "role": "Variable Qualifier",
+          "dataType": "text",
+          "length": 20,
+          "origin": [
+            {
+              "type": "Collected",
+              "source": "Investigator"
+            }
+          ],
+          "codeList": "CL.VSRESU",
+          "implements": [
+            {
+              "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSORRESU",
+              "standard": "STD.SDTMIG",
+              "label": "SDTMIG 3.4 VS.VSORRESU"
+            }
+          ],
+          "generatedBy": [
+            "GEN.DDE.CRF",
+            "GEN.DEMO.1"
+          ]
+        },
+        {
+          "OID": "IT.VS.VSSTRESC",
+          "mandatory": false,
+          "name": "VSSTRESC",
+          "description": "Character Result/Finding in Std Format",
+          "role": "Result Qualifier",
+          "dataType": "integer",
+          "length": 3,
+          "origin": [
+            {
+              "type": "Derived",
+              "source": "Sponsor",
+              "sourceItems": [
+                {
+                  "item": "IT.VS.VSORRES"
+                },
+                {
+                  "item": "IT.VS.VSORRESU"
+                },
+                {
+                  "item": "IT.VS.VSTESTCD"
+                }
+              ]
+            }
+          ],
+          "implements": [
+            {
+              "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSSTRESC",
+              "standard": "STD.SDTMIG",
+              "label": "SDTMIG 3.4 VS.VSSTRESC"
+            }
+          ],
+          "generatedBy": [
+            "GEN.DDE.CRF",
+            "GEN.DEMO.1"
+          ],
+          "method": "MT.VS.VSSTRESC"
+        },
+        {
+          "OID": "IT.VS.VSSTRESN",
+          "mandatory": false,
+          "name": "VSSTRESN",
+          "description": "Numeric Result/Finding in Standard Units",
+          "role": "Result Qualifier",
+          "dataType": "integer",
+          "length": 3,
+          "origin": [
+            {
+              "type": "Derived",
+              "source": "Sponsor",
+              "sourceItems": [
+                {
+                  "item": "IT.VS.VSORRES"
+                },
+                {
+                  "item": "IT.VS.VSORRESU"
+                },
+                {
+                  "item": "IT.VS.VSTESTCD"
+                }
+              ]
+            }
+          ],
+          "implements": [
+            {
+              "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSSTRESN",
+              "standard": "STD.SDTMIG",
+              "label": "SDTMIG 3.4 VS.VSSTRESN"
+            }
+          ],
+          "generatedBy": [
+            "GEN.DDE.CRF",
+            "GEN.DEMO.1"
+          ],
+          "method": "MT.VS.VSSTRESN"
+        },
+        {
+          "OID": "IT.VS.VSSTRESU",
+          "mandatory": false,
+          "name": "VSSTRESU",
+          "description": "Standard Units",
+          "role": "Variable Qualifier",
+          "dataType": "text",
+          "length": 20,
+          "origin": [
+            {
+              "type": "Assigned",
+              "source": "Sponsor"
+            }
+          ],
+          "codeList": "CL.VSRESU",
+          "implements": [
+            {
+              "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSSTRESU",
+              "standard": "STD.SDTMIG",
+              "label": "SDTMIG 3.4 VS.VSSTRESU"
+            }
+          ],
+          "generatedBy": [
+            "GEN.DDE.CRF",
+            "GEN.DEMO.1"
+          ]
+        },
+        {
+          "OID": "IT.VS.VSLOC",
+          "mandatory": false,
+          "name": "VSLOC",
+          "description": "Location of Vital Signs Measurement",
+          "role": "Record Qualifier",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Collected",
+              "source": "Investigator"
+            }
+          ],
+          "codeList": "CL.LOC",
+          "length": 50,
+          "implements": [
+            {
+              "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSLOC",
+              "standard": "STD.SDTMIG",
+              "label": "SDTMIG 3.4 VS.VSLOC"
+            }
+          ],
+          "generatedBy": [
+            "GEN.DDE.CRF",
+            "GEN.DEMO.1"
+          ]
+        },
+        {
+          "OID": "IT.VS.VSLAT",
+          "mandatory": false,
+          "name": "VSLAT",
+          "description": "Laterality",
+          "role": "Result Qualifier",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Collected",
+              "source": "Investigator"
+            }
+          ],
+          "codeList": "CL.LAT",
+          "length": 10,
+          "implements": [
+            {
+              "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSLAT",
+              "standard": "STD.SDTMIG",
+              "label": "SDTMIG 3.4 VS.VSLAT"
+            }
+          ],
+          "generatedBy": [
+            "GEN.DDE.CRF",
+            "GEN.DEMO.1"
+          ]
+        },
+        {
+          "OID": "IT.VS.VSLOBXFL",
+          "mandatory": false,
+          "name": "VSLOBXFL",
+          "description": "Last Observation Before Exposure Flag",
+          "role": "Record Qualifier",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Collected",
+              "source": "Investigator"
+            }
+          ],
+          "codeList": "CL.NY",
+          "length": 1,
+          "implements": [
+            {
+              "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSLOBXFL",
+              "standard": "STD.SDTMIG",
+              "label": "SDTMIG 3.4 VS.VSLOBXFL"
+            }
+          ],
+          "generatedBy": [
+            "GEN.DDE.CRF",
+            "GEN.DEMO.1"
+          ]
+        },
+        {
+          "OID": "IT.VS.VISITNUM",
+          "mandatory": false,
+          "name": "VISITNUM",
+          "description": "Visit Number",
+          "role": "Timing",
+          "dataType": "integer",
+          "origin": [
+            {
+              "type": "Collected",
+              "source": "Investigator"
+            }
+          ],
+          "length": 8,
+          "implements": [
+            {
+              "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VISITNUM",
+              "standard": "STD.SDTMIG",
+              "label": "SDTMIG 3.4 VS.VISITNUM"
+            }
+          ],
+          "generatedBy": [
+            "GEN.DDE.CRF",
+            "GEN.DEMO.1"
+          ]
+        },
+        {
+          "OID": "IT.VS.VSDTC",
+          "mandatory": false,
+          "name": "VSDTC",
+          "description": "Date/Time of Measurements",
+          "role": "Timing",
+          "dataType": "datetime",
+          "origin": [
+            {
+              "type": "Collected",
+              "source": "Investigator",
+              "sourceItems": [
+                {
+                  "item": "crf:IT.CRF.VSDAT"
+                }
+              ]
+            }
+          ],
+          "implements": [
+            {
+              "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSDTC",
+              "standard": "STD.SDTMIG",
+              "label": "SDTMIG 3.4 VS.VSDTC"
+            }
+          ],
+          "generatedBy": [
+            "GEN.DDE.CRF",
+            "GEN.DEMO.1"
+          ]
+        }
+      ],
+      "implements": [
+        {
+          "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS",
+          "standard": "STD.SDTMIG",
+          "label": "SDTMIG 3.4 VS"
+        }
+      ],
+      "generatedBy": [
+        "GEN.DDE.CRF",
+        "GEN.DEMO.1"
+      ],
+      "slices": [
+        {
+          "OID": "VL.VS.VSTESTCD",
+          "type": "ValueList",
+          "wasDerivedFrom": "IT.VS.VSTESTCD",
+          "items": [
+            {
+              "OID": "IT.VS.VSTESTCD.SYSBP",
+              "name": "VSTESTCD",
+              "mandatory": true,
+              "dataType": "text",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.SYSBP"
+              ],
+              "origin": [
+                {
+                  "type": "Assigned",
+                  "source": "Sponsor",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.SYSBP_VSORRES"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSTESTCD",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSTESTCD"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/SYSBP",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization SYSBP"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 8,
+              "codeList": "CL.VSTESTCD"
+            },
+            {
+              "OID": "IT.VS.VSTESTCD.DIABP",
+              "name": "VSTESTCD",
+              "mandatory": true,
+              "dataType": "text",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.DIABP"
+              ],
+              "origin": [
+                {
+                  "type": "Assigned",
+                  "source": "Sponsor",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.DIABP_VSORRES"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSTESTCD",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSTESTCD"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/DIABP",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization DIABP"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 8,
+              "codeList": "CL.VSTESTCD"
+            },
+            {
+              "OID": "IT.VS.VSTESTCD.HR",
+              "name": "VSTESTCD",
+              "mandatory": true,
+              "dataType": "text",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.HR"
+              ],
+              "origin": [
+                {
+                  "type": "Assigned",
+                  "source": "Sponsor",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.HR_VSORRES"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSTESTCD",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSTESTCD"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/HR",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization HR"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 8,
+              "codeList": "CL.VSTESTCD"
+            },
+            {
+              "OID": "IT.VS.VSTESTCD.TEMP",
+              "name": "VSTESTCD",
+              "mandatory": true,
+              "dataType": "text",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.TEMP"
+              ],
+              "origin": [
+                {
+                  "type": "Assigned",
+                  "source": "Sponsor",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.TEMP_VSORRES"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSTESTCD",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSTESTCD"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/TEMP",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization TEMP"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 8,
+              "codeList": "CL.VSTESTCD"
+            },
+            {
+              "OID": "IT.VS.VSTESTCD.WEIGHT",
+              "name": "VSTESTCD",
+              "mandatory": true,
+              "dataType": "text",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.WEIGHT"
+              ],
+              "origin": [
+                {
+                  "type": "Assigned",
+                  "source": "Sponsor",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.WEIGHT_VSORRES"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSTESTCD",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSTESTCD"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/WEIGHT",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization WEIGHT"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 8,
+              "codeList": "CL.VSTESTCD"
+            },
+            {
+              "OID": "IT.VS.VSTESTCD.HEIGHT",
+              "name": "VSTESTCD",
+              "mandatory": true,
+              "dataType": "text",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.HEIGHT"
+              ],
+              "origin": [
+                {
+                  "type": "Assigned",
+                  "source": "Sponsor",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.HEIGHT_VSORRES"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSTESTCD",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSTESTCD"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/HEIGHT",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization HEIGHT"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 8,
+              "codeList": "CL.VSTESTCD"
+            }
+          ],
+          "generatedBy": [
+            "GEN.DEMO.1"
+          ]
+        },
+        {
+          "OID": "VL.VS.VSTEST",
+          "type": "ValueList",
+          "wasDerivedFrom": "IT.VS.VSTEST",
+          "items": [
+            {
+              "OID": "IT.VS.VSTEST.SYSBP",
+              "name": "VSTEST",
+              "mandatory": true,
+              "dataType": "text",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.SYSBP"
+              ],
+              "origin": [
+                {
+                  "type": "Assigned",
+                  "source": "Sponsor",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.SYSBP_VSORRES"
+                    },
+                    {
+                      "item": "crf:IT.CRF.SYSBP_VSORRESU"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSTEST",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSTEST"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/SYSBP",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization SYSBP"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 40,
+              "codeList": "CL.VSTEST"
+            },
+            {
+              "OID": "IT.VS.VSTEST.DIABP",
+              "name": "VSTEST",
+              "mandatory": true,
+              "dataType": "text",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.DIABP"
+              ],
+              "origin": [
+                {
+                  "type": "Assigned",
+                  "source": "Sponsor",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.DIABP_VSORRES"
+                    },
+                    {
+                      "item": "crf:IT.CRF.DIABP_VSORRESU"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSTEST",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSTEST"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/DIABP",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization DIABP"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 40,
+              "codeList": "CL.VSTEST"
+            },
+            {
+              "OID": "IT.VS.VSTEST.HR",
+              "name": "VSTEST",
+              "mandatory": true,
+              "dataType": "text",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.HR"
+              ],
+              "origin": [
+                {
+                  "type": "Assigned",
+                  "source": "Sponsor",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.HR_VSORRES"
+                    },
+                    {
+                      "item": "crf:IT.CRF.HR_VSORRESU"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSTEST",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSTEST"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/HR",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization HR"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 40,
+              "codeList": "CL.VSTEST"
+            },
+            {
+              "OID": "IT.VS.VSTEST.TEMP",
+              "name": "VSTEST",
+              "mandatory": true,
+              "dataType": "text",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.TEMP"
+              ],
+              "origin": [
+                {
+                  "type": "Assigned",
+                  "source": "Sponsor",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.TEMP_VSORRES"
+                    },
+                    {
+                      "item": "crf:IT.CRF.TEMP_VSORRESU"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSTEST",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSTEST"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/TEMP",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization TEMP"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 40,
+              "codeList": "CL.VSTEST"
+            },
+            {
+              "OID": "IT.VS.VSTEST.WEIGHT",
+              "name": "VSTEST",
+              "mandatory": true,
+              "dataType": "text",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.WEIGHT"
+              ],
+              "origin": [
+                {
+                  "type": "Assigned",
+                  "source": "Sponsor",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.WEIGHT_VSORRES"
+                    },
+                    {
+                      "item": "crf:IT.CRF.WEIGHT_VSORRESU"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSTEST",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSTEST"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/WEIGHT",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization WEIGHT"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 40,
+              "codeList": "CL.VSTEST"
+            },
+            {
+              "OID": "IT.VS.VSTEST.HEIGHT",
+              "name": "VSTEST",
+              "mandatory": true,
+              "dataType": "text",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.HEIGHT"
+              ],
+              "origin": [
+                {
+                  "type": "Assigned",
+                  "source": "Sponsor",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.HEIGHT_VSORRES"
+                    },
+                    {
+                      "item": "crf:IT.CRF.HEIGHT_VSORRESU"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSTEST",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSTEST"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/HEIGHT",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization HEIGHT"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 40,
+              "codeList": "CL.VSTEST"
+            }
+          ],
+          "generatedBy": [
+            "GEN.DEMO.1"
+          ]
+        },
+        {
+          "OID": "VL.VS.VSPOS",
+          "type": "ValueList",
+          "wasDerivedFrom": "IT.VS.VSPOS",
+          "items": [
+            {
+              "OID": "IT.VS.VSPOS.SYSBP",
+              "name": "VSPOS",
+              "mandatory": false,
+              "dataType": "text",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.SYSBP"
+              ],
+              "origin": [
+                {
+                  "type": "Collected",
+                  "source": "Investigator",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.SYSBP_VSPOS"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSPOS",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSPOS"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/SYSBP",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization SYSBP"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 50,
+              "codeList": "CL.POSITION"
+            },
+            {
+              "OID": "IT.VS.VSPOS.DIABP",
+              "name": "VSPOS",
+              "mandatory": false,
+              "dataType": "text",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.DIABP"
+              ],
+              "origin": [
+                {
+                  "type": "Collected",
+                  "source": "Investigator",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.DIABP_VSPOS"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSPOS",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSPOS"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/DIABP",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization DIABP"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 50,
+              "codeList": "CL.POSITION"
+            },
+            {
+              "OID": "IT.VS.VSPOS.HR",
+              "name": "VSPOS",
+              "mandatory": false,
+              "dataType": "text",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.HR"
+              ],
+              "origin": [
+                {
+                  "type": "Collected",
+                  "source": "Investigator",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.HR_VSPOS"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSPOS",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSPOS"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/HR",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization HR"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 50,
+              "codeList": "CL.POSITION"
+            }
+          ],
+          "generatedBy": [
+            "GEN.DEMO.1"
+          ]
+        },
+        {
+          "OID": "VL.VS.VSORRES",
+          "type": "ValueList",
+          "wasDerivedFrom": "IT.VS.VSORRES",
+          "items": [
+            {
+              "OID": "IT.VS.VSORRES.SYSBP",
+              "name": "VSORRES",
+              "mandatory": false,
+              "dataType": "integer",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.SYSBP"
+              ],
+              "origin": [
+                {
+                  "type": "Collected",
+                  "source": "Investigator",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.SYSBP_VSORRES"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSORRES",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSORRES"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/SYSBP",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization SYSBP"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 3
+            },
+            {
+              "OID": "IT.VS.VSORRES.DIABP",
+              "name": "VSORRES",
+              "mandatory": false,
+              "dataType": "integer",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.DIABP"
+              ],
+              "origin": [
+                {
+                  "type": "Collected",
+                  "source": "Investigator",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.DIABP_VSORRES"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSORRES",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSORRES"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/DIABP",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization DIABP"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 3
+            },
+            {
+              "OID": "IT.VS.VSORRES.HR",
+              "name": "VSORRES",
+              "mandatory": false,
+              "dataType": "integer",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.HR"
+              ],
+              "origin": [
+                {
+                  "type": "Collected",
+                  "source": "Investigator",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.HR_VSORRES"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSORRES",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSORRES"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/HR",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization HR"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 3
+            },
+            {
+              "OID": "IT.VS.VSORRES.TEMP",
+              "name": "VSORRES",
+              "mandatory": false,
+              "dataType": "integer",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.TEMP"
+              ],
+              "origin": [
+                {
+                  "type": "Collected",
+                  "source": "Investigator",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.TEMP_VSORRES"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSORRES",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSORRES"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/TEMP",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization TEMP"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 3
+            },
+            {
+              "OID": "IT.VS.VSORRES.WEIGHT",
+              "name": "VSORRES",
+              "mandatory": false,
+              "dataType": "integer",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.WEIGHT"
+              ],
+              "origin": [
+                {
+                  "type": "Collected",
+                  "source": "Investigator",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.WEIGHT_VSORRES"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSORRES",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSORRES"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/WEIGHT",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization WEIGHT"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 3
+            },
+            {
+              "OID": "IT.VS.VSORRES.HEIGHT",
+              "name": "VSORRES",
+              "mandatory": false,
+              "dataType": "integer",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.HEIGHT"
+              ],
+              "origin": [
+                {
+                  "type": "Collected",
+                  "source": "Investigator",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.HEIGHT_VSORRES"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSORRES",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSORRES"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/HEIGHT",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization HEIGHT"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 3
+            }
+          ],
+          "generatedBy": [
+            "GEN.DEMO.1"
+          ]
+        },
+        {
+          "OID": "VL.VS.VSORRESU",
+          "type": "ValueList",
+          "wasDerivedFrom": "IT.VS.VSORRESU",
+          "items": [
+            {
+              "OID": "IT.VS.VSORRESU.SYSBP",
+              "name": "VSORRESU",
+              "mandatory": false,
+              "dataType": "text",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.SYSBP"
+              ],
+              "origin": [
+                {
+                  "type": "Assigned",
+                  "source": "Sponsor",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.SYSBP_VSORRESU"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSORRESU",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSORRESU"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/SYSBP",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization SYSBP"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 20,
+              "codeList": "CL.VSRESU"
+            },
+            {
+              "OID": "IT.VS.VSORRESU.DIABP",
+              "name": "VSORRESU",
+              "mandatory": false,
+              "dataType": "text",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.DIABP"
+              ],
+              "origin": [
+                {
+                  "type": "Assigned",
+                  "source": "Sponsor",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.DIABP_VSORRESU"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSORRESU",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSORRESU"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/DIABP",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization DIABP"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 20,
+              "codeList": "CL.VSRESU"
+            },
+            {
+              "OID": "IT.VS.VSORRESU.HR",
+              "name": "VSORRESU",
+              "mandatory": false,
+              "dataType": "text",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.HR"
+              ],
+              "origin": [
+                {
+                  "type": "Assigned",
+                  "source": "Sponsor",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.HR_VSORRESU"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSORRESU",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSORRESU"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/HR",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization HR"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 20,
+              "codeList": "CL.VSRESU"
+            },
+            {
+              "OID": "IT.VS.VSORRESU.TEMP",
+              "name": "VSORRESU",
+              "mandatory": false,
+              "dataType": "text",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.TEMP"
+              ],
+              "origin": [
+                {
+                  "type": "Collected",
+                  "source": "Investigator",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.TEMP_VSORRESU"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSORRESU",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSORRESU"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/TEMP",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization TEMP"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 20,
+              "codeList": "CL.VSRESU"
+            },
+            {
+              "OID": "IT.VS.VSORRESU.WEIGHT",
+              "name": "VSORRESU",
+              "mandatory": false,
+              "dataType": "text",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.WEIGHT"
+              ],
+              "origin": [
+                {
+                  "type": "Collected",
+                  "source": "Investigator",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.WEIGHT_VSORRESU"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSORRESU",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSORRESU"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/WEIGHT",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization WEIGHT"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 20,
+              "codeList": "CL.VSRESU"
+            },
+            {
+              "OID": "IT.VS.VSORRESU.HEIGHT",
+              "name": "VSORRESU",
+              "mandatory": false,
+              "dataType": "text",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.HEIGHT"
+              ],
+              "origin": [
+                {
+                  "type": "Collected",
+                  "source": "Investigator",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.HEIGHT_VSORRESU"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSORRESU",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSORRESU"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/HEIGHT",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization HEIGHT"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 20,
+              "codeList": "CL.VSRESU"
+            }
+          ],
+          "generatedBy": [
+            "GEN.DEMO.1"
+          ]
+        },
+        {
+          "OID": "VL.VS.VSLOC",
+          "type": "ValueList",
+          "wasDerivedFrom": "IT.VS.VSLOC",
+          "items": [
+            {
+              "OID": "IT.VS.VSLOC.SYSBP",
+              "name": "VSLOC",
+              "mandatory": false,
+              "dataType": "text",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.SYSBP"
+              ],
+              "origin": [
+                {
+                  "type": "Collected",
+                  "source": "Investigator",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.SYSBP_VSLOC"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSLOC",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSLOC"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/SYSBP",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization SYSBP"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 50,
+              "codeList": "CL.LOC"
+            },
+            {
+              "OID": "IT.VS.VSLOC.DIABP",
+              "name": "VSLOC",
+              "mandatory": false,
+              "dataType": "text",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.DIABP"
+              ],
+              "origin": [
+                {
+                  "type": "Collected",
+                  "source": "Investigator",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.DIABP_VSLOC"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSLOC",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSLOC"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/DIABP",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization DIABP"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 50,
+              "codeList": "CL.LOC"
+            },
+            {
+              "OID": "IT.VS.VSLOC.HR",
+              "name": "VSLOC",
+              "mandatory": false,
+              "dataType": "text",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.HR"
+              ],
+              "origin": [
+                {
+                  "type": "Collected",
+                  "source": "Investigator",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.HR_VSLOC"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSLOC",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSLOC"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/HR",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization HR"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 50,
+              "codeList": "CL.LOC"
+            },
+            {
+              "OID": "IT.VS.VSLOC.TEMP",
+              "name": "VSLOC",
+              "mandatory": false,
+              "dataType": "text",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.TEMP"
+              ],
+              "origin": [
+                {
+                  "type": "Collected",
+                  "source": "Investigator",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.TEMP_VSLOC"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSLOC",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSLOC"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/TEMP",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization TEMP"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 50,
+              "codeList": "CL.LOC"
+            }
+          ],
+          "generatedBy": [
+            "GEN.DEMO.1"
+          ]
+        },
+        {
+          "OID": "VL.VS.VSLAT",
+          "type": "ValueList",
+          "wasDerivedFrom": "IT.VS.VSLAT",
+          "items": [
+            {
+              "OID": "IT.VS.VSLAT.HR",
+              "name": "VSLAT",
+              "mandatory": false,
+              "dataType": "text",
+              "applicableWhen": [
+                "WC.VS.VSTESTCD.HR"
+              ],
+              "origin": [
+                {
+                  "type": "Collected",
+                  "source": "Investigator",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.HR_VSLAT"
+                    }
+                  ]
+                }
+              ],
+              "implements": [
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/sdtmig/3-4/datasets/VS/variables/VSLAT",
+                  "standard": "STD.SDTMIG",
+                  "label": "SDTMIG 3.4 VS.VSLAT"
+                },
+                {
+                  "uri": "https://library.cdisc.org/api/mdr/specializations/sdtm/datasetspecializations/HR",
+                  "input": "IN.COSMOS",
+                  "label": "SDTM dataset specialization HR"
+                }
+              ],
+              "generatedBy": [
+                "GEN.DEMO.1"
+              ],
+              "length": 10,
+              "codeList": "CL.LAT"
+            }
+          ],
+          "generatedBy": [
+            "GEN.DEMO.1"
+          ]
+        }
+      ]
+    }
+  ],
+  "whereClauses": [
+    {
+      "OID": "WC.VS.VSTESTCD.SYSBP",
+      "conditions": [
+        "COND.VS.VSTESTCD.SYSBP"
+      ],
+      "generatedBy": [
+        "GEN.DEMO.1"
+      ]
+    },
+    {
+      "OID": "WC.VS.VSTESTCD.DIABP",
+      "conditions": [
+        "COND.VS.VSTESTCD.DIABP"
+      ],
+      "generatedBy": [
+        "GEN.DEMO.1"
+      ]
+    },
+    {
+      "OID": "WC.VS.VSTESTCD.HR",
+      "conditions": [
+        "COND.VS.VSTESTCD.HR"
+      ],
+      "generatedBy": [
+        "GEN.DEMO.1"
+      ]
+    },
+    {
+      "OID": "WC.VS.VSTESTCD.TEMP",
+      "conditions": [
+        "COND.VS.VSTESTCD.TEMP"
+      ],
+      "generatedBy": [
+        "GEN.DEMO.1"
+      ]
+    },
+    {
+      "OID": "WC.VS.VSTESTCD.WEIGHT",
+      "conditions": [
+        "COND.VS.VSTESTCD.WEIGHT"
+      ],
+      "generatedBy": [
+        "GEN.DEMO.1"
+      ]
+    },
+    {
+      "OID": "WC.VS.VSTESTCD.HEIGHT",
+      "conditions": [
+        "COND.VS.VSTESTCD.HEIGHT"
+      ],
+      "generatedBy": [
+        "GEN.DEMO.1"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "OID": "COND.VS.VSTESTCD.SYSBP",
+      "rangeChecks": [
+        {
+          "comparator": "EQ",
+          "checkValues": [
+            "SYSBP"
+          ],
+          "item": "IT.VS.VSTESTCD",
+          "softHard": "Soft"
+        }
+      ]
+    },
+    {
+      "OID": "COND.VS.VSTESTCD.DIABP",
+      "rangeChecks": [
+        {
+          "comparator": "EQ",
+          "checkValues": [
+            "DIABP"
+          ],
+          "item": "IT.VS.VSTESTCD",
+          "softHard": "Soft"
+        }
+      ]
+    },
+    {
+      "OID": "COND.VS.VSTESTCD.HR",
+      "rangeChecks": [
+        {
+          "comparator": "EQ",
+          "checkValues": [
+            "HR"
+          ],
+          "item": "IT.VS.VSTESTCD",
+          "softHard": "Soft"
+        }
+      ]
+    },
+    {
+      "OID": "COND.VS.VSTESTCD.TEMP",
+      "rangeChecks": [
+        {
+          "comparator": "EQ",
+          "checkValues": [
+            "TEMP"
+          ],
+          "item": "IT.VS.VSTESTCD",
+          "softHard": "Soft"
+        }
+      ]
+    },
+    {
+      "OID": "COND.VS.VSTESTCD.WEIGHT",
+      "rangeChecks": [
+        {
+          "comparator": "EQ",
+          "checkValues": [
+            "WEIGHT"
+          ],
+          "item": "IT.VS.VSTESTCD",
+          "softHard": "Soft"
+        }
+      ]
+    },
+    {
+      "OID": "COND.VS.VSTESTCD.HEIGHT",
+      "rangeChecks": [
+        {
+          "comparator": "EQ",
+          "checkValues": [
+            "HEIGHT"
+          ],
+          "item": "IT.VS.VSTESTCD",
+          "softHard": "Soft"
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "OID": "MT.VS.VSSTRESC",
+      "name": "Algorithm to derive VS.VSSTRESC",
+      "type": "Computation",
+      "description": "Character result in standard units: VSORRES converted from VSORRESU to the standard unit of VSTESTCD, as text.",
+      "generatedBy": [
+        "GEN.DEMO.1"
+      ],
+      "signature": {
+        "parameters": [
+          {
+            "OID": "PA.VS.VSSTRESC.VSORRES",
+            "name": "VSORRES",
+            "items": [
+              "IT.VS.VSORRES"
+            ]
+          },
+          {
+            "OID": "PA.VS.VSSTRESC.VSORRESU",
+            "name": "VSORRESU",
+            "items": [
+              "IT.VS.VSORRESU"
+            ]
+          },
+          {
+            "OID": "PA.VS.VSSTRESC.VSTESTCD",
+            "name": "VSTESTCD",
+            "items": [
+              "IT.VS.VSTESTCD"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "OID": "MT.VS.VSSTRESN",
+      "name": "Algorithm to derive VS.VSSTRESN",
+      "type": "Computation",
+      "description": "Numeric result in standard units: VSORRES converted from VSORRESU to the standard unit of VSTESTCD.",
+      "generatedBy": [
+        "GEN.DEMO.1"
+      ],
+      "signature": {
+        "parameters": [
+          {
+            "OID": "PA.VS.VSSTRESN.VSORRES",
+            "name": "VSORRES",
+            "items": [
+              "IT.VS.VSORRES"
+            ]
+          },
+          {
+            "OID": "PA.VS.VSSTRESN.VSORRESU",
+            "name": "VSORRESU",
+            "items": [
+              "IT.VS.VSORRESU"
+            ]
+          },
+          {
+            "OID": "PA.VS.VSSTRESN.VSTESTCD",
+            "name": "VSTESTCD",
+            "items": [
+              "IT.VS.VSTESTCD"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "OID": "MT.VS.VSSEQ",
+      "name": "Algorithm to derive VS.VSSEQ",
+      "type": "Computation",
+      "description": "Sequence number: the record's position within USUBJID, ordered by VSTESTCD and VSDTC.",
+      "generatedBy": [
+        "GEN.DEMO.1"
+      ],
+      "signature": {
+        "parameters": [
+          {
+            "OID": "PA.VS.VSSEQ.USUBJID",
+            "name": "USUBJID",
+            "items": [
+              "IT.VS.USUBJID"
+            ]
+          },
+          {
+            "OID": "PA.VS.VSSEQ.VSTESTCD",
+            "name": "VSTESTCD",
+            "items": [
+              "IT.VS.VSTESTCD"
+            ]
+          },
+          {
+            "OID": "PA.VS.VSSEQ.VSDTC",
+            "name": "VSDTC",
+            "items": [
+              "IT.VS.VSDTC"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "annotatedCRFs": {
+    "OID": "DOC.ACRF",
+    "leafID": "LF.acrf",
+    "title": "Annotated CRF",
+    "href": "acrf.html"
+  },
+  "linkedInstances": [
+    {
+      "OID": "crf",
+      "fileOID": "ODM.DDS.PRE0102.CRF",
+      "version": "1.0.0",
+      "href": "../crf.json",
+      "checksum": "sha256:386e1c3f59dd1dbd1f6ab72f05807415007c7d950b290f77d2ba536af017d426",
+      "profile": [
+        "https://cdisc.org/dds/profiles/crf/1.0"
+      ]
+    }
+  ],
+  "href": "sdtm.json"
+}

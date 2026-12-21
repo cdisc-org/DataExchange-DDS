@@ -1,0 +1,39 @@
+{
+  "OID": "MDV.T",
+  "name": "T",
+  "fileOID": "ODM.T",
+  "version": "1.0.0",
+  "itemGroups": [
+    {
+      "OID": "IG.T",
+      "name": "T",
+      "type": "Dataset",
+      "items": [
+        {
+          "OID": "IT.T.A",
+          "name": "A",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Predecessor",
+              "sourceItems": [
+                {
+                  "item": "up:IT.UP.X"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "linkedInstances": [
+    {
+      "OID": "up",
+      "fileOID": "ODM.UP",
+      "version": "1.0.0",
+      "href": "support-upstream.json",
+      "checksum": "sha256:a4be3287041ed25a4a4d1d33394b4abb12c8d355806f6bff719806e151b8081e"
+    }
+  ]
+}

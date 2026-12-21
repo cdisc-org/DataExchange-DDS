@@ -1,5 +1,47 @@
 {
   "$defs": {
+    "AIAssistance": {
+      "additionalProperties": false,
+      "description": "A generative AI agent's part in a generation activity: the model and its version, the skill or prompt that guided it and that version, and the role it played. With generatedBy, a reviewer can list every element an AI-assisted activity produced or changed.",
+      "properties": {
+        "model": {
+          "description": "Identifier of the AI model.",
+          "type": "string"
+        },
+        "modelVersion": {
+          "description": "Version or snapshot of the AI model.",
+          "type": "string"
+        },
+        "role": {
+          "$ref": "#/$defs/AIAssistanceRole",
+          "description": "The part the agent played."
+        },
+        "skill": {
+          "description": "Identifier of the skill or prompt that guided the agent, such as the path of a SKILL.md file.",
+          "type": "string"
+        },
+        "skillVersion": {
+          "description": "Version of the skill or prompt.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model",
+        "role"
+      ],
+      "title": "AIAssistance",
+      "type": "object"
+    },
+    "AIAssistanceRole": {
+      "description": "The part a generative AI agent played in a generation activity.",
+      "enum": [
+        "generate",
+        "edit",
+        "review"
+      ],
+      "title": "AIAssistanceRole",
+      "type": "string"
+    },
     "AliasPredicate": {
       "description": "An enumeration that defines permissible values for the relationship between an element and its alias",
       "enum": [
@@ -19,21 +61,7 @@
           "description": "Local identifier within this study/context. Use CDISC OID format for regulatory submissions, or simple strings for internal use.",
           "type": "string"
         },
-        "aliases": {
-          "description": "Alternative name or identifier",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/TranslatedText"
-              }
-            ],
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "aliases": false,
         "codeListItems": {
           "description": "The individual values that make up this CodeList. The type of CodeListItem included determines its behaviour",
           "items": {
@@ -56,7 +84,7 @@
           "type": "array"
         },
         "dataType": {
-          "$ref": "#/$defs/DataType",
+          "$ref": "#/$defs/DefineCodeListDataType",
           "description": "The data type for the values in the code list"
         },
         "description": {
@@ -71,39 +99,35 @@
           "description": "Detailed description, shown in tooltips",
           "type": "string"
         },
-        "externalCodeList": {
-          "description": "Reference to a code list that is defined externally to this study",
-          "type": "string"
-        },
+        "externalCodeList": false,
         "formatName": {
           "description": "Name of a standard format definition",
           "type": "string"
+        },
+        "generatedBy": {
+          "description": "The generation activities that created or last changed this element. May be omitted when the instance has a single generation activity, which then covers every element.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
         "href": {
           "description": "Machine-readable instructions to obtain the resource e.g. FHIR path, URL",
           "type": "string"
         },
+        "implements": {
+          "description": "The external specification elements this element instantiates, such as an SDTMIG variable, a CDASHIG field, a COSMoS biomedical concept or dataset specialization, a CDISC Library CRF specialization, or a USDM element. Each reference names the declared standard or input it belongs to, which supplies its version. Distinct from coding (what the element means as a term in a code system), wasDerivedFrom (an element inside this DDS it was derived from), and standard (the standard a group or item as a whole follows).",
+          "items": {
+            "$ref": "#/$defs/ExternalReference"
+          },
+          "type": "array"
+        },
         "isNonStandard": {
           "description": "One or more members of this set are non-standard extensions",
           "type": "boolean"
         },
-        "label": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Human-readable label, shown in UIs",
-          "type": "string"
-        },
-        "lastUpdated": {
-          "description": "When the resource was last updated",
-          "format": "date-time",
-          "type": "string"
-        },
+        "label": false,
+        "lastUpdated": false,
         "mandatory": {
           "description": "Is this element required?",
           "type": "boolean"
@@ -112,21 +136,7 @@
           "description": "Short name or identifier, used for field names",
           "type": "string"
         },
-        "owner": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            }
-          ],
-          "description": "Party responsible for this element",
-          "type": "string"
-        },
+        "owner": false,
         "purpose": {
           "anyOf": [
             {
@@ -139,21 +149,12 @@
           "description": "Purpose or rationale for this data element",
           "type": "string"
         },
-        "siteOrSponsorComments": {
-          "description": "Comment on the element, such as a rationale for its inclusion or exclusion",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "siteOrSponsorComments": false,
         "standard": {
           "description": "Reference to the standard being implemented",
           "type": "string"
         },
-        "uuid": {
-          "description": "Universal unique identifier",
-          "type": "string"
-        },
+        "uuid": false,
         "version": {
           "description": "The version of the external resources",
           "type": "string"
@@ -170,7 +171,7 @@
               "type": "string"
             }
           ],
-          "description": "Reference to another item that this item implements or extends, e.g. a template Item definition.",
+          "description": "Reference to another item that this item implements or extends, e.g. a template Item definition. A ValueList slice uses it to name the item whose value-level metadata it holds.",
           "type": "string"
         }
       },
@@ -184,21 +185,7 @@
       "additionalProperties": false,
       "description": "A structured member of a CodeList that extends the Coding class with additional context-specific properties",
       "properties": {
-        "aliases": {
-          "description": "Alternative labels for the code (ODM Alias, skos:altLabel)",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/TranslatedText"
-              }
-            ],
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "aliases": false,
         "codedValue": {
           "description": "The value of the CodeListItem before decoding",
           "type": "string"
@@ -223,10 +210,7 @@
           "description": "A detailed description of the code (e.g., for documentation purposes)",
           "type": "string"
         },
-        "other": {
-          "description": "Flag to indicate that the term represents \"other\" content",
-          "type": "boolean"
-        },
+        "other": false,
         "weight": {
           "description": "Numeric significance of the code (e.g., for scoring)",
           "type": "number"
@@ -286,21 +270,7 @@
           "description": "Local identifier within this study/context. Use CDISC OID format for regulatory submissions, or simple strings for internal use.",
           "type": "string"
         },
-        "aliases": {
-          "description": "Alternative name or identifier",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/TranslatedText"
-              }
-            ],
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "aliases": false,
         "coding": {
           "description": "Semantic tags for this element",
           "items": {
@@ -334,23 +304,22 @@
           },
           "type": "array"
         },
-        "label": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Human-readable label, shown in UIs",
-          "type": "string"
+        "generatedBy": {
+          "description": "The generation activities that created or last changed this element. May be omitted when the instance has a single generation activity, which then covers every element.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
-        "lastUpdated": {
-          "description": "When the resource was last updated",
-          "format": "date-time",
-          "type": "string"
+        "implements": {
+          "description": "The external specification elements this element instantiates, such as an SDTMIG variable, a CDASHIG field, a COSMoS biomedical concept or dataset specialization, a CDISC Library CRF specialization, or a USDM element. Each reference names the declared standard or input it belongs to, which supplies its version. Distinct from coding (what the element means as a term in a code system), wasDerivedFrom (an element inside this DDS it was derived from), and standard (the standard a group or item as a whole follows).",
+          "items": {
+            "$ref": "#/$defs/ExternalReference"
+          },
+          "type": "array"
         },
+        "label": false,
+        "lastUpdated": false,
         "mandatory": {
           "description": "Is this element required?",
           "type": "boolean"
@@ -359,21 +328,7 @@
           "description": "Short name or identifier, used for field names",
           "type": "string"
         },
-        "owner": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            }
-          ],
-          "description": "Party responsible for this element",
-          "type": "string"
-        },
+        "owner": false,
         "purpose": {
           "anyOf": [
             {
@@ -386,13 +341,7 @@
           "description": "Purpose or rationale for this data element",
           "type": "string"
         },
-        "siteOrSponsorComments": {
-          "description": "Comment on the element, such as a rationale for its inclusion or exclusion",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "siteOrSponsorComments": false,
         "text": {
           "anyOf": [
             {
@@ -405,10 +354,7 @@
           "description": "The comment text.",
           "type": "string"
         },
-        "uuid": {
-          "description": "Universal unique identifier",
-          "type": "string"
-        },
+        "uuid": false,
         "wasDerivedFrom": {
           "anyOf": [
             {
@@ -421,7 +367,7 @@
               "type": "string"
             }
           ],
-          "description": "Reference to another item that this item implements or extends, e.g. a template Item definition.",
+          "description": "Reference to another item that this item implements or extends, e.g. a template Item definition. A ValueList slice uses it to name the item whose value-level metadata it holds.",
           "type": "string"
         }
       },
@@ -447,152 +393,6 @@
       "title": "Comparator",
       "type": "string"
     },
-    "ConceptProperty": {
-      "additionalProperties": false,
-      "description": "A reified property concept that exists within the context of its containing topic concept",
-      "properties": {
-        "OID": {
-          "description": "Local identifier within this study/context. Use CDISC OID format for regulatory submissions, or simple strings for internal use.",
-          "type": "string"
-        },
-        "aliases": {
-          "description": "Alternative name or identifier",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/TranslatedText"
-              }
-            ],
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "codeList": {
-          "description": "Reference to a CodeList that constrains the values of this property",
-          "type": "string"
-        },
-        "coding": {
-          "description": "Semantic tags for this element",
-          "items": {
-            "$ref": "#/$defs/Coding"
-          },
-          "type": "array"
-        },
-        "comments": {
-          "description": "Comment on the element, such as a rationale for its inclusion or exclusion",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "description": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Detailed description, shown in tooltips",
-          "type": "string"
-        },
-        "label": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Human-readable label, shown in UIs",
-          "type": "string"
-        },
-        "lastUpdated": {
-          "description": "When the resource was last updated",
-          "format": "date-time",
-          "type": "string"
-        },
-        "mandatory": {
-          "description": "Is this element required?",
-          "type": "boolean"
-        },
-        "maxOccurs": {
-          "description": "Maximum number of occurrences of this property in the context. Leave empty for unbounded. Set to 0 to disable property",
-          "type": "integer"
-        },
-        "minOccurs": {
-          "description": "Minimum number of occurrences of this property in the context. Set to >0 to mandate some number of occurrences",
-          "type": "integer"
-        },
-        "name": {
-          "description": "Short name or identifier, used for field names",
-          "type": "string"
-        },
-        "owner": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            }
-          ],
-          "description": "Party responsible for this element",
-          "type": "string"
-        },
-        "purpose": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Purpose or rationale for this data element",
-          "type": "string"
-        },
-        "siteOrSponsorComments": {
-          "description": "Comment on the element, such as a rationale for its inclusion or exclusion",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "uuid": {
-          "description": "Universal unique identifier",
-          "type": "string"
-        },
-        "wasDerivedFrom": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            }
-          ],
-          "description": "Reference to another item that this item implements or extends, e.g. a template Item definition.",
-          "type": "string"
-        }
-      },
-      "required": [
-        "OID"
-      ],
-      "title": "ConceptProperty",
-      "type": "object"
-    },
     "Condition": {
       "additionalProperties": false,
       "description": "A reusable, composable, and nestable logical construct allowing for complex expressions. Conditions are most useful when given a meaningful name and linked to Study Definitions.",
@@ -601,21 +401,7 @@
           "description": "Local identifier within this study/context. Use CDISC OID format for regulatory submissions, or simple strings for internal use.",
           "type": "string"
         },
-        "aliases": {
-          "description": "Alternative name or identifier",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/TranslatedText"
-              }
-            ],
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "aliases": false,
         "coding": {
           "description": "Semantic tags for this element",
           "items": {
@@ -656,27 +442,23 @@
           },
           "type": "array"
         },
-        "implementsCondition": {
-          "description": "Reference to a external (e.g. USDM) condition definition that this implements",
-          "type": "string"
+        "generatedBy": {
+          "description": "The generation activities that created or last changed this element. May be omitted when the instance has a single generation activity, which then covers every element.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
-        "label": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Human-readable label, shown in UIs",
-          "type": "string"
+        "implements": {
+          "description": "The external specification elements this element instantiates, such as an SDTMIG variable, a CDASHIG field, a COSMoS biomedical concept or dataset specialization, a CDISC Library CRF specialization, or a USDM element. Each reference names the declared standard or input it belongs to, which supplies its version. Distinct from coding (what the element means as a term in a code system), wasDerivedFrom (an element inside this DDS it was derived from), and standard (the standard a group or item as a whole follows).",
+          "items": {
+            "$ref": "#/$defs/ExternalReference"
+          },
+          "type": "array"
         },
-        "lastUpdated": {
-          "description": "When the resource was last updated",
-          "format": "date-time",
-          "type": "string"
-        },
+        "implementsCondition": false,
+        "label": false,
+        "lastUpdated": false,
         "mandatory": {
           "description": "Is this element required?",
           "type": "boolean"
@@ -689,21 +471,7 @@
           "$ref": "#/$defs/LogicalOperator",
           "description": "Logical operator for combining child conditions or range checks. Defaults to ALL if not specified."
         },
-        "owner": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            }
-          ],
-          "description": "Party responsible for this element",
-          "type": "string"
-        },
+        "owner": false,
         "purpose": {
           "anyOf": [
             {
@@ -723,17 +491,8 @@
           },
           "type": "array"
         },
-        "siteOrSponsorComments": {
-          "description": "Comment on the element, such as a rationale for its inclusion or exclusion",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "uuid": {
-          "description": "Universal unique identifier",
-          "type": "string"
-        },
+        "siteOrSponsorComments": false,
+        "uuid": false,
         "wasDerivedFrom": {
           "anyOf": [
             {
@@ -746,7 +505,7 @@
               "type": "string"
             }
           ],
-          "description": "Reference to another item that this item implements or extends, e.g. a template Item definition.",
+          "description": "Reference to another item that this item implements or extends, e.g. a template Item definition. A ValueList slice uses it to name the item whose value-level metadata it holds.",
           "type": "string"
         }
       },
@@ -770,7 +529,14 @@
         "hex",
         "base64",
         "hexBinary",
-        "durationDatetime"
+        "durationDatetime",
+        "partialDate",
+        "partialTime",
+        "partialDatetime",
+        "intervalDatetime",
+        "incompleteDatetime",
+        "incompleteDate",
+        "incompleteTime"
       ],
       "title": "DataType",
       "type": "string"
@@ -780,23 +546,23 @@
       "description": "The predefined CDISC model Class that applies to an ItemGroupDef.",
       "properties": {
         "name": {
-          "description": "Name of the General Observation Class following CDISC Controlled Terminology.",
-          "pattern": "^(EVENTS|FINDINGS|FINDINGS ABOUT|INTERVENTIONS|SPECIAL PURPOSE|TRIAL DESIGN|RELATIONSHIP|STUDY REFERENCE)$",
-          "type": "string"
+          "$ref": "#/$defs/SdtmDefClassNameEnum",
+          "description": "Name of the General Observation Class following CDISC Controlled Terminology."
         },
-        "subClasses": {
-          "description": "One or more SubClasses that further identify the specific SubClass within a Class.",
-          "items": {
-            "$ref": "#/$defs/SubClass"
-          },
-          "type": "array"
-        }
+        "subClasses": false
       },
-      "required": [
-        "name"
-      ],
       "title": "DefClass",
       "type": "object"
+    },
+    "DefineCodeListDataType": {
+      "description": "ODM data types permitted for CodeList in Define-XML v2.1.",
+      "enum": [
+        "text",
+        "integer",
+        "float"
+      ],
+      "title": "DefineCodeListDataType",
+      "type": "string"
     },
     "DefineDataType": {
       "description": "ODM data types permitted in Define-XML v2.1.",
@@ -812,6 +578,15 @@
       "title": "DefineDataType",
       "type": "string"
     },
+    "DefineMethodType": {
+      "description": "Method types permitted in Define-XML v2.1.",
+      "enum": [
+        "Computation",
+        "Imputation"
+      ],
+      "title": "DefineMethodType",
+      "type": "string"
+    },
     "DefineOriginType": {
       "description": "Origin types permitted in Define-XML v2.1.",
       "enum": [
@@ -824,29 +599,15 @@
       "title": "DefineOriginType",
       "type": "string"
     },
-    "DocumentReference": {
+    "Dictionary": {
       "additionalProperties": false,
-      "description": "A comprehensive reference element that points to an external document, combining elements from ODM and FHIR",
+      "description": "A dictionary that defines a set of codes and their meanings",
       "properties": {
         "OID": {
           "description": "Local identifier within this study/context. Use CDISC OID format for regulatory submissions, or simple strings for internal use.",
           "type": "string"
         },
-        "aliases": {
-          "description": "Alternative name or identifier",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/TranslatedText"
-              }
-            ],
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "aliases": false,
         "coding": {
           "description": "Semantic tags for this element",
           "items": {
@@ -870,7 +631,186 @@
           "description": "Machine-readable instructions to obtain the resource e.g. FHIR path, URL",
           "type": "string"
         },
-        "label": {
+        "label": false,
+        "name": {
+          "description": "Short name or identifier, used for field names",
+          "type": "string"
+        },
+        "publishedBy": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "Associates the Data Provider that reports/publishes the data.",
+          "type": "string"
+        },
+        "terms": {
+          "description": "Terms in this dictionary - leave this empty in most cases to keep the file small",
+          "items": {
+            "$ref": "#/$defs/Coding"
+          },
+          "type": "array"
+        },
+        "uuid": false,
+        "version": {
+          "description": "The version of the external resources",
+          "type": "string"
+        }
+      },
+      "required": [
+        "OID"
+      ],
+      "title": "Dictionary",
+      "type": "object"
+    },
+    "DocumentReference": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "NamedDestination"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "destination": {},
+              "firstPage": false,
+              "lastPage": false,
+              "pages": false
+            },
+            "required": [
+              "destination"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "PhysicalRef"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "destination": false
+            },
+            "required": []
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pages": {
+                "items": {},
+                "type": "array"
+              }
+            },
+            "required": [
+              "pages"
+            ]
+          },
+          "then": {
+            "properties": {
+              "firstPage": false,
+              "lastPage": false
+            },
+            "required": []
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "properties": {
+                  "firstPage": {}
+                },
+                "required": [
+                  "firstPage"
+                ]
+              },
+              {
+                "properties": {
+                  "lastPage": {}
+                },
+                "required": [
+                  "lastPage"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "pages": false
+            },
+            "required": []
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "firstPage": {}
+            },
+            "required": [
+              "firstPage"
+            ]
+          },
+          "then": {
+            "properties": {
+              "lastPage": {}
+            },
+            "required": [
+              "lastPage"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "lastPage": {}
+            },
+            "required": [
+              "lastPage"
+            ]
+          },
+          "then": {
+            "properties": {
+              "firstPage": {}
+            },
+            "required": [
+              "firstPage"
+            ]
+          }
+        }
+      ],
+      "description": "A comprehensive reference element that points to an external document, combining elements from ODM and FHIR",
+      "properties": {
+        "OID": {
+          "description": "Local identifier within this study/context. Use CDISC OID format for regulatory submissions, or simple strings for internal use.",
+          "type": "string"
+        },
+        "aliases": false,
+        "coding": {
+          "description": "Semantic tags for this element",
+          "items": {
+            "$ref": "#/$defs/Coding"
+          },
+          "type": "array"
+        },
+        "description": {
           "anyOf": [
             {
               "type": "string"
@@ -879,8 +819,25 @@
               "$ref": "#/$defs/TranslatedText"
             }
           ],
-          "description": "Human-readable label, shown in UIs",
+          "description": "Detailed description, shown in tooltips",
           "type": "string"
+        },
+        "destination": {
+          "description": "Destination of the document reference",
+          "type": "string"
+        },
+        "firstPage": {
+          "description": "Reference to the first page in a PDF document",
+          "type": "integer"
+        },
+        "href": {
+          "description": "Machine-readable instructions to obtain the resource e.g. FHIR path, URL",
+          "type": "string"
+        },
+        "label": false,
+        "lastPage": {
+          "description": "Reference to the last page in a PDF document",
+          "type": "integer"
         },
         "leafID": {
           "description": "Leaf identifier for document reference in Define-XML",
@@ -897,18 +854,16 @@
           },
           "type": "array"
         },
-        "relationship": {
-          "description": "Relationship to the referencing entity",
-          "type": "string"
-        },
+        "relationship": false,
         "title": {
           "description": "Document title",
           "type": "string"
         },
-        "uuid": {
-          "description": "Universal unique identifier",
-          "type": "string"
+        "type": {
+          "$ref": "#/$defs/TypeDocumentReference",
+          "description": "Type of the document reference"
         },
+        "uuid": false,
         "version": {
           "description": "The version of the external resources",
           "type": "string"
@@ -920,29 +875,118 @@
       "title": "DocumentReference",
       "type": "object"
     },
+    "ExternalCodeLib": {
+      "additionalProperties": false,
+      "description": "A reference to a routine in an external code library that implements a formal expression.",
+      "properties": {
+        "href": {
+          "description": "Machine-readable instructions to obtain the resource e.g. FHIR path, URL",
+          "type": "string"
+        },
+        "library": {
+          "description": "Name of the code library, e.g. sdtm.oak",
+          "type": "string"
+        },
+        "method": {
+          "description": "Routine within the library, e.g. derive_study_day",
+          "type": "string"
+        },
+        "ref": {
+          "description": "Reference into the library, such as a file path or anchor",
+          "type": "string"
+        },
+        "version": {
+          "description": "The version of the external resources",
+          "type": "string"
+        }
+      },
+      "required": [
+        "library"
+      ],
+      "title": "ExternalCodeLib",
+      "type": "object"
+    },
+    "ExternalReference": {
+      "additionalProperties": false,
+      "description": "A reference from a DDS element to the external specification element it implements. Exactly one of standard or input names the declared standard or input the referenced element belongs to, and that declaration supplies the version. URIs are CDISC Library API URIs until CDISC publishes persistent identifiers. USDM element ids are local to the USDM file, so they are written as fragments of the declared USDM input's href.",
+      "oneOf": [
+        {
+          "properties": {
+            "standard": {}
+          },
+          "required": [
+            "standard"
+          ]
+        },
+        {
+          "properties": {
+            "input": {}
+          },
+          "required": [
+            "input"
+          ]
+        }
+      ],
+      "properties": {
+        "input": {
+          "description": "The declared Input the referenced element belongs to.",
+          "type": "string"
+        },
+        "label": {
+          "description": "Human-readable label, for example SDTMIG 3.4 VS.VSORRES.",
+          "type": "string"
+        },
+        "relation": {
+          "$ref": "#/$defs/ReferenceRelation",
+          "description": "How this element relates to the referenced one. Defaults to implements."
+        },
+        "standard": {
+          "description": "The declared Standard the referenced element belongs to.",
+          "type": "string"
+        },
+        "uri": {
+          "description": "The external element's identifier.",
+          "format": "uri",
+          "type": "string"
+        },
+        "version": {
+          "description": "Optional. When given, it must equal the version of the declared standard or input.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri"
+      ],
+      "title": "ExternalReference",
+      "type": "object"
+    },
     "FormalExpression": {
       "additionalProperties": false,
       "description": "A computational element that defines the execution of a data derivation within a specific context",
+      "oneOf": [
+        {
+          "properties": {
+            "expression": {}
+          },
+          "required": [
+            "expression"
+          ]
+        },
+        {
+          "properties": {
+            "externalCodeLib": {}
+          },
+          "required": [
+            "externalCodeLib"
+          ]
+        }
+      ],
       "properties": {
         "OID": {
           "description": "Local identifier within this study/context. Use CDISC OID format for regulatory submissions, or simple strings for internal use.",
           "type": "string"
         },
-        "aliases": {
-          "description": "Alternative name or identifier",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/TranslatedText"
-              }
-            ],
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "aliases": false,
         "coding": {
           "description": "Semantic tags for this element",
           "items": {
@@ -951,7 +995,7 @@
           "type": "array"
         },
         "context": {
-          "description": "The specific context within the containing element to which this formal expression applies.",
+          "description": "The specific context within the containing element to which this formal expression applies. For an executable expression, name the language and its version, for example Python 3.12 or SAS 9.4, so that a run can be tied to the expression it executed.",
           "type": "string"
         },
         "description": {
@@ -967,54 +1011,25 @@
           "type": "string"
         },
         "expression": {
-          "description": "The actual text of the formal expression (renamed from 'code' for disambiguation).",
+          "description": "The actual text of the formal expression (renamed from 'code' for disambiguation). Exactly one of expression or externalCodeLib is present.",
           "type": "string"
         },
-        "externalCodeLibs": {
-          "description": "External code libraries referenced",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
+        "externalCodeLib": {
+          "description": "Reference to an implementation in an external code library, used instead of inline code. Exactly one of expression or externalCodeLib is present.",
+          "$ref": "#/$defs/ExternalCodeLib"
         },
-        "label": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Human-readable label, shown in UIs",
-          "type": "string"
-        },
+        "externalCodeLibs": false,
+        "label": false,
         "name": {
           "description": "Short name or identifier, used for field names",
           "type": "string"
         },
-        "parameters": {
-          "description": "Parameters used in the expression",
-          "items": {
-            "$ref": "#/$defs/Parameter"
-          },
-          "type": "array"
-        },
-        "returnType": {
-          "description": "Return type of the expression",
-          "type": "string"
-        },
-        "returnValue": {
-          "description": "Return value details",
-          "type": "string"
-        },
-        "uuid": {
-          "description": "Universal unique identifier",
-          "type": "string"
-        }
+        "parameters": false,
+        "returnType": false,
+        "returnValue": false,
+        "uuid": false
       },
       "required": [
-        "expression",
         "OID"
       ],
       "title": "FormalExpression",
@@ -1040,6 +1055,91 @@
       "title": "Formatted",
       "type": "object"
     },
+    "GenerationActivity": {
+      "additionalProperties": false,
+      "description": "An activity that created or changed this instance's content, such as a loader, a generator, a linker, or an AI-assisted edit: the tool that ran, the inputs it used, and who was responsible. Activities chain through informedBy, which records incremental loading. ODMFileMetadata originator, sourceSystem and sourceSystemVersion stay for ODM and Define-XML compatibility; generators fill them from the most recent activity.",
+      "properties": {
+        "OID": {
+          "description": "Identifier of the activity, for example GEN.CRF.1.",
+          "type": "string"
+        },
+        "aiAssistance": {
+          "description": "Generative AI agents that took part in the activity.",
+          "items": {
+            "$ref": "#/$defs/AIAssistance"
+          },
+          "type": "array"
+        },
+        "associatedWith": {
+          "description": "People or organizations responsible for the activity: a reference to a User or Organization, or the party's name.",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "endedAt": {
+          "description": "When the activity ended.",
+          "format": "date-time",
+          "type": "string"
+        },
+        "informedBy": {
+          "description": "Earlier activities this one builds on, which records a chain of incremental loads.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "startedAt": {
+          "description": "When the activity started.",
+          "format": "date-time",
+          "type": "string"
+        },
+        "targetProfile": {
+          "description": "The profile the activity was producing content for.",
+          "format": "uri",
+          "type": "string"
+        },
+        "tool": {
+          "description": "Name of the software that ran.",
+          "type": "string"
+        },
+        "toolRevision": {
+          "description": "Version control revision of the software, for unreleased builds.",
+          "type": "string"
+        },
+        "toolVersion": {
+          "description": "Release version of the software.",
+          "type": "string"
+        },
+        "used": {
+          "description": "The declared inputs the activity used.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "OID",
+        "tool",
+        "toolVersion",
+        "used"
+      ],
+      "title": "GenerationActivity",
+      "type": "object"
+    },
     "Governed": {
       "additionalProperties": false,
       "description": "A mixin that provides slots for audit trail and standards governance, including mandatory status, comments, and attribution",
@@ -1051,30 +1151,26 @@
           },
           "type": "array"
         },
-        "lastUpdated": {
-          "description": "When the resource was last updated",
-          "format": "date-time",
-          "type": "string"
+        "generatedBy": {
+          "description": "The generation activities that created or last changed this element. May be omitted when the instance has a single generation activity, which then covers every element.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
+        "implements": {
+          "description": "The external specification elements this element instantiates, such as an SDTMIG variable, a CDASHIG field, a COSMoS biomedical concept or dataset specialization, a CDISC Library CRF specialization, or a USDM element. Each reference names the declared standard or input it belongs to, which supplies its version. Distinct from coding (what the element means as a term in a code system), wasDerivedFrom (an element inside this DDS it was derived from), and standard (the standard a group or item as a whole follows).",
+          "items": {
+            "$ref": "#/$defs/ExternalReference"
+          },
+          "type": "array"
+        },
+        "lastUpdated": false,
         "mandatory": {
           "description": "Is this element required?",
           "type": "boolean"
         },
-        "owner": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            }
-          ],
-          "description": "Party responsible for this element",
-          "type": "string"
-        },
+        "owner": false,
         "purpose": {
           "anyOf": [
             {
@@ -1087,13 +1183,7 @@
           "description": "Purpose or rationale for this data element",
           "type": "string"
         },
-        "siteOrSponsorComments": {
-          "description": "Comment on the element, such as a rationale for its inclusion or exclusion",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "siteOrSponsorComments": false,
         "wasDerivedFrom": {
           "anyOf": [
             {
@@ -1106,7 +1196,7 @@
               "type": "string"
             }
           ],
-          "description": "Reference to another item that this item implements or extends, e.g. a template Item definition.",
+          "description": "Reference to another item that this item implements or extends, e.g. a template Item definition. A ValueList slice uses it to name the item whose value-level metadata it holds.",
           "type": "string"
         }
       },
@@ -1121,21 +1211,7 @@
           "description": "Local identifier within this study/context. Use CDISC OID format for regulatory submissions, or simple strings for internal use.",
           "type": "string"
         },
-        "aliases": {
-          "description": "Alternative name or identifier",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/TranslatedText"
-              }
-            ],
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "aliases": false,
         "coding": {
           "description": "Semantic tags for this element",
           "items": {
@@ -1162,23 +1238,22 @@
           "description": "Detailed description, shown in tooltips",
           "type": "string"
         },
-        "label": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Human-readable label, shown in UIs",
-          "type": "string"
+        "generatedBy": {
+          "description": "The generation activities that created or last changed this element. May be omitted when the instance has a single generation activity, which then covers every element.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
-        "lastUpdated": {
-          "description": "When the resource was last updated",
-          "format": "date-time",
-          "type": "string"
+        "implements": {
+          "description": "The external specification elements this element instantiates, such as an SDTMIG variable, a CDASHIG field, a COSMoS biomedical concept or dataset specialization, a CDISC Library CRF specialization, or a USDM element. Each reference names the declared standard or input it belongs to, which supplies its version. Distinct from coding (what the element means as a term in a code system), wasDerivedFrom (an element inside this DDS it was derived from), and standard (the standard a group or item as a whole follows).",
+          "items": {
+            "$ref": "#/$defs/ExternalReference"
+          },
+          "type": "array"
         },
+        "label": false,
+        "lastUpdated": false,
         "mandatory": {
           "description": "Is this element required?",
           "type": "boolean"
@@ -1187,21 +1262,7 @@
           "description": "Short name or identifier, used for field names",
           "type": "string"
         },
-        "owner": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            }
-          ],
-          "description": "Party responsible for this element",
-          "type": "string"
-        },
+        "owner": false,
         "purpose": {
           "anyOf": [
             {
@@ -1214,17 +1275,8 @@
           "description": "Purpose or rationale for this data element",
           "type": "string"
         },
-        "siteOrSponsorComments": {
-          "description": "Comment on the element, such as a rationale for its inclusion or exclusion",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "uuid": {
-          "description": "Universal unique identifier",
-          "type": "string"
-        },
+        "siteOrSponsorComments": false,
+        "uuid": false,
         "wasDerivedFrom": {
           "anyOf": [
             {
@@ -1237,7 +1289,7 @@
               "type": "string"
             }
           ],
-          "description": "Reference to another item that this item implements or extends, e.g. a template Item definition.",
+          "description": "Reference to another item that this item implements or extends, e.g. a template Item definition. A ValueList slice uses it to name the item whose value-level metadata it holds.",
           "type": "string"
         }
       },
@@ -1255,10 +1307,7 @@
           "description": "Local identifier within this study/context. Use CDISC OID format for regulatory submissions, or simple strings for internal use.",
           "type": "string"
         },
-        "uuid": {
-          "description": "Universal unique identifier",
-          "type": "string"
-        }
+        "uuid": false
       },
       "required": [
         "OID"
@@ -1274,21 +1323,7 @@
           "description": "Local identifier within this study/context. Use CDISC OID format for regulatory submissions, or simple strings for internal use.",
           "type": "string"
         },
-        "aliases": {
-          "description": "Alternative name or identifier",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/TranslatedText"
-              }
-            ],
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "aliases": false,
         "coding": {
           "description": "Semantic tags for this element",
           "items": {
@@ -1308,32 +1343,83 @@
           "description": "Detailed description, shown in tooltips",
           "type": "string"
         },
-        "label": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Human-readable label, shown in UIs",
-          "type": "string"
-        },
+        "label": false,
         "name": {
           "description": "Short name or identifier, used for field names",
           "type": "string"
         },
-        "uuid": {
-          "description": "Universal unique identifier",
-          "type": "string"
-        }
+        "uuid": false
       },
       "required": [
         "OID"
       ],
       "title": "IdentifiableElement",
       "type": "object"
+    },
+    "Input": {
+      "additionalProperties": false,
+      "description": "Something this instance was generated from, with its version: a USDM study design, a CDISC Library product, a COSMoS package, controlled terminology, sponsor metadata, another DDS instance. MetaDataVersion.standards says what the instance conforms to; inputs say what fed the generator. A CDISC Library product is usually both, so an input can name its standard.",
+      "properties": {
+        "OID": {
+          "description": "Identifier of the input, for example IN.USDM, IN.LIB.SDTMIG or IN.CT.SDTM.",
+          "type": "string"
+        },
+        "checksum": {
+          "description": "sha256: followed by the lowercase hex SHA-256 digest of a file input.",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "href": {
+          "description": "Where the input was obtained: a file URI, an API base URL, or a repository URL.",
+          "format": "uri",
+          "type": "string"
+        },
+        "name": {
+          "description": "Human-readable name of the input.",
+          "type": "string"
+        },
+        "retrieved": {
+          "description": "When the input was retrieved. Needed for API sources that change in place.",
+          "format": "date-time",
+          "type": "string"
+        },
+        "standard": {
+          "description": "The declared Standard this input supplies, for example IN.LIB.SDTMIG supplies STD.SDTMIG.",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/InputType",
+          "description": "The kind of input."
+        },
+        "version": {
+          "description": "The release, package date, or file version of the input.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "OID",
+        "name",
+        "type",
+        "version"
+      ],
+      "title": "Input",
+      "type": "object"
+    },
+    "InputType": {
+      "description": "The kinds of input a DDS instance can be generated from.",
+      "enum": [
+        "USDM",
+        "CDISC Library",
+        "COSMoS",
+        "Controlled Terminology",
+        "CRF Specialization",
+        "Sponsor Metadata",
+        "Data Transfer Agreement",
+        "DDS Instance",
+        "Other"
+      ],
+      "title": "InputType",
+      "type": "string"
     },
     "IsODMItem": {
       "additionalProperties": false,
@@ -1367,6 +1453,18 @@
           "description": "CRFCompletionInstructions reference: Instructions for the clinical site on how to enter collected information on the CRF",
           "type": "string"
         },
+        "definition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/TranslatedText"
+            }
+          ],
+          "description": "The definition of the field's content, such as the CDASHIG definition.",
+          "type": "string"
+        },
         "hasNoData": {
           "description": "True if this is a manifest and there is no data for this item",
           "type": "boolean"
@@ -1383,6 +1481,18 @@
           "description": "ImplementationNotes reference: Further information, such as rationale and implementation instructions, on how to implement the CRF data collection fields",
           "type": "string"
         },
+        "mappingInstructions": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/TranslatedText"
+            }
+          ],
+          "description": "Instructions for mapping the collected value to its target standard, such as the CDASHIG mapping instructions to SDTM.",
+          "type": "string"
+        },
         "preSpecifiedValue": {
           "anyOf": [
             {
@@ -1393,6 +1503,30 @@
             }
           ],
           "description": "Prefill value or a default value for a field that is automatically populated.",
+          "type": "string"
+        },
+        "prompt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/TranslatedText"
+            }
+          ],
+          "description": "A short label shown with the field on a form, for example \"Date\". ODM v2.0 Prompt; ODM v1.3.2 carries it as an Alias with context prompt.",
+          "type": "string"
+        },
+        "question": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/TranslatedText"
+            }
+          ],
+          "description": "The question put to the person completing the form, for example \"What was the date of the measurement?\"",
           "type": "string"
         },
         "role": {
@@ -1409,6 +1543,10 @@
         },
         "roleCodeList": {
           "description": "Reference to the CodeList that defines the roles for this item",
+          "type": "string"
+        },
+        "unitsItem": {
+          "description": "Reference to the item that holds this item's unit of measure (ODM v2.0 ItemRef/@UnitsItemOID).",
           "type": "string"
         }
       },
@@ -1482,48 +1620,65 @@
     },
     "Item": {
       "additionalProperties": false,
-      "description": "A data element that represents a specific piece of information within a defined context, with data type, constraints, and derivation methods",
-      "if": {
-        "properties": {
-          "dataType": {
-            "anyOf": [
-              {
-                "const": "text"
-              },
-              {
-                "const": "integer"
-              },
-              {
-                "const": "float"
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "dataType": {
+                "anyOf": [
+                  {
+                    "const": "text"
+                  },
+                  {
+                    "const": "integer"
+                  },
+                  {
+                    "const": "float"
+                  }
+                ]
               }
+            },
+            "required": [
+              "dataType"
+            ]
+          },
+          "then": {
+            "properties": {
+              "length": {}
+            },
+            "required": [
+              "length"
             ]
           }
         },
-        "required": [
-          "dataType"
-        ]
-      },
+        {
+          "if": {
+            "properties": {
+              "dataType": {
+                "const": "float"
+              }
+            },
+            "required": [
+              "dataType"
+            ]
+          },
+          "then": {
+            "properties": {
+              "significantDigits": {}
+            },
+            "required": [
+              "significantDigits"
+            ]
+          }
+        }
+      ],
+      "description": "A data element that represents a specific piece of information within a defined context, with data type, constraints, and derivation methods",
       "properties": {
         "OID": {
           "description": "Local identifier within this study/context. Use CDISC OID format for regulatory submissions, or simple strings for internal use.",
-          "pattern": "^IT\\..+",
           "type": "string"
         },
-        "aliases": {
-          "description": "Alternative name or identifier",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/TranslatedText"
-              }
-            ],
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "aliases": false,
         "applicableWhen": {
           "description": "References to different situations that define when this item applies.\nMultiple whereClauses are combined with OR logic: the item applies if ANY referenced WhereClause matches.\nWithin each WhereClause, conditions are combined with AND logic: all conditions must be true.\n\nExample: whereClause: [\"WC.SYSBP\", \"WC.DIABP\"] means the item applies when\n(all conditions in WC.SYSBP are true) OR (all conditions in WC.DIABP are true).\n",
           "items": {
@@ -1531,56 +1686,23 @@
           },
           "type": "array"
         },
-        "cdiscNotes": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "CDISCNotes reference: Explanatory text for the variable",
-          "type": "string"
-        },
+        "cdiscNotes": false,
         "codeList": {
           "description": "Reference to the CodeList that constrains the item values.",
           "type": "string"
         },
-        "coding": {
-          "description": "Semantic tags for this element",
-          "items": {
-            "$ref": "#/$defs/Coding"
-          },
-          "type": "array"
-        },
-        "collectionExceptionCondition": {
-          "description": "Condition that defines when collection may be exempted",
-          "type": "string"
-        },
+        "coding": false,
+        "collectionExceptionCondition": false,
         "comments": {
           "description": "Comment on the element, such as a rationale for its inclusion or exclusion",
           "items": {
             "type": "string"
           },
+          "maxItems": 1,
           "type": "array"
         },
-        "conceptProperty": {
-          "description": "Reference to a abstract concept property that this item is a specialization / instance of.",
-          "type": "string"
-        },
-        "crfCompletionInstructions": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "CRFCompletionInstructions reference: Instructions for the clinical site on how to enter collected information on the CRF",
-          "type": "string"
-        },
+        "conceptProperty": false,
+        "crfCompletionInstructions": false,
         "dataType": {
           "$ref": "#/$defs/DefineDataType",
           "description": "The data type of the item."
@@ -1588,6 +1710,18 @@
         "decimalDigits": {
           "description": "For decimal values, the number of digits after the decimal point",
           "type": "integer"
+        },
+        "definition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/TranslatedText"
+            }
+          ],
+          "description": "The definition of the field's content, such as the CDASHIG definition.",
+          "type": "string"
         },
         "description": {
           "anyOf": [
@@ -1605,39 +1739,31 @@
           "description": "A display format for the item",
           "type": "string"
         },
+        "generatedBy": {
+          "description": "The generation activities that created or last changed this element. May be omitted when the instance has a single generation activity, which then covers every element.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "hasNoData": {
           "description": "True if this is a manifest and there is no data for this item",
           "type": "boolean"
         },
-        "implementationNotes": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "ImplementationNotes reference: Further information, such as rationale and implementation instructions, on how to implement the CRF data collection fields",
-          "type": "string"
+        "implementationNotes": false,
+        "implements": {
+          "description": "The external specification elements this element instantiates, such as an SDTMIG variable, a CDASHIG field, a COSMoS biomedical concept or dataset specialization, a CDISC Library CRF specialization, or a USDM element. Each reference names the declared standard or input it belongs to, which supplies its version. Distinct from coding (what the element means as a term in a code system), wasDerivedFrom (an element inside this DDS it was derived from), and standard (the standard a group or item as a whole follows).",
+          "items": {
+            "$ref": "#/$defs/ExternalReference"
+          },
+          "type": "array"
         },
-        "label": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Human-readable label, shown in UIs",
-          "type": "string"
+        "isNonStandard": {
+          "description": "One or more members of this set are non-standard extensions",
+          "type": "boolean"
         },
-        "lastUpdated": {
-          "description": "When the resource was last updated",
-          "format": "date-time",
-          "type": "string"
-        },
+        "label": false,
+        "lastUpdated": false,
         "length": {
           "description": "The maximum length of the data item in characters.",
           "type": "integer"
@@ -1646,8 +1772,20 @@
           "description": "Is this element required?",
           "type": "boolean"
         },
+        "mappingInstructions": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/TranslatedText"
+            }
+          ],
+          "description": "Instructions for mapping the collected value to its target standard, such as the CDASHIG mapping instructions to SDTM.",
+          "type": "string"
+        },
         "method": {
-          "description": "Reference to the Method element that describes how to derive this item's value.",
+          "description": "Reference to the Method element that describes how to derive this item's value. Required for Derived origins and not allowed for Predecessor origins. A qualified OID (prefix:OID) refers to a method in a linked instance.",
           "type": "string"
         },
         "name": {
@@ -1661,22 +1799,9 @@
           },
           "type": "array"
         },
-        "owner": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            }
-          ],
-          "description": "Party responsible for this element",
-          "type": "string"
-        },
-        "preSpecifiedValue": {
+        "owner": false,
+        "preSpecifiedValue": false,
+        "prompt": {
           "anyOf": [
             {
               "type": "string"
@@ -1685,10 +1810,11 @@
               "$ref": "#/$defs/TranslatedText"
             }
           ],
-          "description": "Prefill value or a default value for a field that is automatically populated.",
+          "description": "A short label shown with the field on a form, for example \"Date\". ODM v2.0 Prompt; ODM v1.3.2 carries it as an Alias with context prompt.",
           "type": "string"
         },
-        "purpose": {
+        "purpose": false,
+        "question": {
           "anyOf": [
             {
               "type": "string"
@@ -1697,7 +1823,7 @@
               "$ref": "#/$defs/TranslatedText"
             }
           ],
-          "description": "Purpose or rationale for this data element",
+          "description": "The question put to the person completing the form, for example \"What was the date of the measurement?\"",
           "type": "string"
         },
         "rangeChecks": false,
@@ -1722,32 +1848,14 @@
           "description": "For numeric values, the number of significant digits",
           "type": "integer"
         },
-        "siteOrSponsorComments": {
-          "description": "Comment on the element, such as a rationale for its inclusion or exclusion",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "uuid": {
-          "description": "Universal unique identifier",
+        "siteOrSponsorComments": false,
+        "standard": false,
+        "unitsItem": {
+          "description": "Reference to the item that holds this item's unit of measure (ODM v2.0 ItemRef/@UnitsItemOID).",
           "type": "string"
         },
-        "wasDerivedFrom": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            }
-          ],
-          "description": "Reference to another item that this item implements or extends, e.g. a template Item definition.",
-          "type": "string"
-        }
+        "uuid": false,
+        "wasDerivedFrom": false
       },
       "required": [
         "dataType",
@@ -1755,85 +1863,132 @@
         "name",
         "mandatory"
       ],
-      "then": {
-        "properties": {
-          "length": {}
-        },
-        "required": [
-          "length"
-        ]
-      },
       "title": "Item",
       "type": "object"
     },
     "ItemGroup": {
       "additionalProperties": false,
-      "description": "A collection element that groups related items or subgroups within a specific context, used for tables, FHIR resource profiles, biomedical concept specializations, or form sections",
-      "if": {
-        "properties": {
-          "purpose": {
-            "const": "Tabulation"
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "ValueList"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "comments": false,
+              "description": {},
+              "domain": false,
+              "hasNoData": false,
+              "isNonStandard": false,
+              "isReferenceData": false,
+              "keySequence": false,
+              "name": {},
+              "observationClass": false,
+              "purpose": false,
+              "slices": false,
+              "standard": false,
+              "structure": false,
+              "wasDerivedFrom": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "wasDerivedFrom"
+            ]
           }
         },
-        "required": [
-          "purpose"
-        ]
-      },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "not": {
+                  "const": "ValueList"
+                }
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "description": {},
+              "keySequence": {
+                "items": {},
+                "type": "array"
+              },
+              "name": {},
+              "observationClass": {},
+              "purpose": {},
+              "structure": {},
+              "wasDerivedFrom": false
+            },
+            "required": [
+              "name",
+              "description",
+              "purpose",
+              "structure",
+              "keySequence",
+              "observationClass"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "not": {
+                  "const": "ValueList"
+                }
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "domain": {
+                "pattern": "^(SUPP[A-Z][A-Z0-9]|SQAP[A-Z][A-Z0-9]|AP[A-Z][A-Z0-9]|RELREC|RELSUB|[A-Z][A-Z0-9]{1,3})$"
+              },
+              "name": {
+                "pattern": "^(SUPP[A-Z][A-Z0-9]|SQAP[A-Z][A-Z0-9]|AP[A-Z][A-Z0-9]|RELREC|RELSUB|[A-Z][A-Z0-9]{1,3})$"
+              },
+              "purpose": {
+                "pattern": "^Tabulation$"
+              }
+            },
+            "required": [
+              "name",
+              "purpose",
+              "domain"
+            ]
+          }
+        }
+      ],
+      "description": "A collection element that groups related items or subgroups within a specific context, used for tables, FHIR resource profiles, biomedical concept specializations, or form sections",
       "properties": {
         "OID": {
           "description": "Local identifier within this study/context. Use CDISC OID format for regulatory submissions, or simple strings for internal use.",
-          "pattern": "^(IG|VL)\\..+",
           "type": "string"
         },
-        "aliases": {
-          "description": "Alternative name or identifier",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/TranslatedText"
-              }
-            ],
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "applicableWhen": {
-          "description": "References to different situations that define when this item applies.\nMultiple whereClauses are combined with OR logic: the item applies if ANY referenced WhereClause matches.\nWithin each WhereClause, conditions are combined with AND logic: all conditions must be true.\n\nExample: whereClause: [\"WC.SYSBP\", \"WC.DIABP\"] means the item applies when\n(all conditions in WC.SYSBP are true) OR (all conditions in WC.DIABP are true).\n",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "authenticator": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            }
-          ],
-          "description": "Who/what authenticated the resource",
-          "type": "string"
-        },
-        "coding": {
-          "description": "Semantic tags for this element",
-          "items": {
-            "$ref": "#/$defs/Coding"
-          },
-          "type": "array"
-        },
+        "aliases": false,
+        "applicableWhen": false,
+        "authenticator": false,
+        "coding": false,
         "comments": {
           "description": "Comment on the element, such as a rationale for its inclusion or exclusion",
           "items": {
             "type": "string"
           },
+          "maxItems": 1,
           "type": "array"
         },
         "description": {
@@ -1852,18 +2007,26 @@
           "description": "Domain abbreviation for the dataset.",
           "type": "string"
         },
+        "generatedBy": {
+          "description": "The generation activities that created or last changed this element. May be omitted when the instance has a single generation activity, which then covers every element.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "hasNoData": {
           "description": "Used to indicate that this ItemGroup has no data, e.g. for a manifest.",
           "type": "boolean"
         },
-        "href": {
-          "description": "Machine-readable instructions to obtain the resource e.g. FHIR path, URL",
-          "type": "string"
+        "href": false,
+        "implements": {
+          "description": "The external specification elements this element instantiates, such as an SDTMIG variable, a CDASHIG field, a COSMoS biomedical concept or dataset specialization, a CDISC Library CRF specialization, or a USDM element. Each reference names the declared standard or input it belongs to, which supplies its version. Distinct from coding (what the element means as a term in a code system), wasDerivedFrom (an element inside this DDS it was derived from), and standard (the standard a group or item as a whole follows).",
+          "items": {
+            "$ref": "#/$defs/ExternalReference"
+          },
+          "type": "array"
         },
-        "implementsConcept": {
-          "description": "Reference to a abstract concept topic that this item group is a specialization of",
-          "type": "string"
-        },
+        "implementsConcept": false,
         "isNonStandard": {
           "description": "One or more members of this set are non-standard extensions",
           "type": "boolean"
@@ -1884,60 +2047,22 @@
           "items": {
             "type": "string"
           },
+          "minItems": 1,
           "type": "array"
         },
-        "label": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Human-readable label, shown in UIs",
-          "type": "string"
-        },
-        "lastUpdated": {
-          "description": "When the resource was last updated",
-          "format": "date-time",
-          "type": "string"
-        },
-        "mandatory": {
-          "description": "Is this element required?",
-          "type": "boolean"
-        },
+        "label": false,
+        "lastUpdated": false,
+        "mandatory": false,
         "name": {
           "description": "Short name or identifier, used for field names",
-          "pattern": "^(SUPP[A-Z][A-Z0-9]|SQAP[A-Z][A-Z0-9]|AP[A-Z][A-Z0-9]|RELREC|RELSUB|[A-Z][A-Z0-9]{1,3}|VL_.+)$",
           "type": "string"
         },
         "observationClass": {
           "description": "Identifies the predefined CDISC model Class.",
           "$ref": "#/$defs/DefClass"
         },
-        "owner": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            }
-          ],
-          "description": "Party responsible for this element",
-          "type": "string"
-        },
-        "profile": {
-          "description": "Profiles this resource claims to conform to",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "owner": false,
+        "profile": false,
         "purpose": {
           "anyOf": [
             {
@@ -1947,24 +2072,15 @@
               "$ref": "#/$defs/TranslatedText"
             }
           ],
-          "const": "Tabulation",
           "description": "Purpose or rationale for this data element",
           "type": "string"
         },
-        "security": {
-          "description": "Security tags applied to this resource",
-          "items": {
-            "$ref": "#/$defs/Coding"
-          },
-          "type": "array"
+        "repeating": {
+          "$ref": "#/$defs/RepeatingType",
+          "description": "Whether, and how, the item group repeats within its parent (ODM ItemGroupDef/@Repeating). ODM v1.3.2 maps every value other than No to Yes."
         },
-        "siteOrSponsorComments": {
-          "description": "Comment on the element, such as a rationale for its inclusion or exclusion",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "security": false,
+        "siteOrSponsorComments": false,
         "slices": {
           "description": "Slices are specific subset ItemGroups that belong to, or are used by this ItemGroup",
           "items": {
@@ -1992,18 +2108,9 @@
           "$ref": "#/$defs/ItemGroupType",
           "description": "Type of item group"
         },
-        "uuid": {
-          "description": "Universal unique identifier",
-          "type": "string"
-        },
-        "validityPeriod": {
-          "description": "Time period during which the resouce is valid",
-          "type": "string"
-        },
-        "version": {
-          "description": "The version of the external resources",
-          "type": "string"
-        },
+        "uuid": false,
+        "validityPeriod": false,
+        "version": false,
         "wasDerivedFrom": {
           "anyOf": [
             {
@@ -2016,33 +2123,13 @@
               "type": "string"
             }
           ],
-          "description": "Reference to another item that this item implements or extends, e.g. a template Item definition.",
+          "description": "Reference to another item that this item implements or extends, e.g. a template Item definition. A ValueList slice uses it to name the item whose value-level metadata it holds.",
           "type": "string"
         }
       },
       "required": [
-        "OID",
-        "name"
+        "OID"
       ],
-      "then": {
-        "properties": {
-          "domain": {
-            "pattern": "^[A-Z][A-Z0-9]$"
-          },
-          "keySequence": {
-            "items": {},
-            "type": "array"
-          },
-          "observationClass": {},
-          "structure": {}
-        },
-        "required": [
-          "domain",
-          "observationClass",
-          "structure",
-          "keySequence"
-        ]
-      },
       "title": "ItemGroup",
       "type": "object"
     },
@@ -2055,7 +2142,8 @@
         "DatasetSpecialization",
         "ValueList",
         "Section",
-        "Form"
+        "Form",
+        "Concept"
       ],
       "title": "ItemGroupType",
       "type": "string"
@@ -2064,21 +2152,7 @@
       "additionalProperties": false,
       "description": "A mixin that provides slots for detailing meanings and multilingual descriptions",
       "properties": {
-        "aliases": {
-          "description": "Alternative name or identifier",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/TranslatedText"
-              }
-            ],
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "aliases": false,
         "coding": {
           "description": "Semantic tags for this element",
           "items": {
@@ -2098,18 +2172,7 @@
           "description": "Detailed description, shown in tooltips",
           "type": "string"
         },
-        "label": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Human-readable label, shown in UIs",
-          "type": "string"
-        },
+        "label": false,
         "name": {
           "description": "Short name or identifier, used for field names",
           "type": "string"
@@ -2118,97 +2181,53 @@
       "title": "Labelled",
       "type": "object"
     },
-    "LinkingPhraseEnum": {
-      "description": "An enumeration that defines variable relationship descriptive linking phrases from the COSMoS SDTM BC model",
-      "enum": [
-        "assesses seriousness of",
-        "assesses the severity of",
-        "associates the tumor identified in",
-        "decodes the value in",
-        "describes actions taken",
-        "describes relationship of",
-        "describes the outcome of",
-        "further describes the test in",
-        "further specifies the anatomical location in",
-        "groups tumor assessments used in overall response identified by",
-        "groups values in",
-        "groups, within an individual subject, values in",
-        "identifies a pattern of",
-        "identifies an observation described by",
-        "identifies overall response supported by tumor assessments identified by",
-        "identifies the image from the procedure in",
-        "identifies the tumor found by the test in",
-        "indicates occurrence of the value in",
-        "indicates pre-specification of the value in",
-        "indicates severity of",
-        "indicates the previous irradiation status of the tumor identified by",
-        "indicates the progression status of the previous irradiated tumor identified by",
-        "is a dictionary-derived term for the value in",
-        "is a dictionary-derived class code for the value in",
-        "is a dictionary-derived class name for the value in",
-        "is decoded by the value in",
-        "is original text for",
-        "is the administered amount of the treatment in",
-        "is the administration anatomical location for the treatment in",
-        "is the aspect of the event used to define the date in",
-        "is the clinical significance interpretation for",
-        "is the code for the value in",
-        "is the dictionary code for the test in",
-        "is the dictionary-derived term for the value in",
-        "is the dictionary-derived class code for the value in",
-        "is the dictionary-derived class name for the value in",
-        "is the duration for",
-        "is the end date for",
-        "is the epoch of the performance of the test in",
-        "is the frequency of administration of the amount in",
-        "is the identifier for the source data used in the performance of the test in",
-        "is the material type of the subject of the activity in",
-        "is the medical condition that is the reason for the treatment in",
-        "is the method for the test in",
-        "is the part of the body through which is administered the treatment in",
-        "is the physical form of the product in",
-        "is the result of the test in",
-        "is the role of the assessor who performed the test in",
-        "is the specimen tested in",
-        "is the start date for",
-        "is the subject position during performance of the test in",
-        "is the subject's fasting status during the performance of the test in",
-        "is the unit for the value in",
-        "is the unit for",
-        "specifies the anatomical location in",
-        "specifies the anatomical location of",
-        "specifies the anatomical location of the performance of the test in",
-        "specifies the anatomical location of the tumor identified by",
-        "specifies the severity of",
-        "values are grouped by",
-        "was the subject position during performance of the test in",
-        "identifies the reference used in the genomic test in",
-        "indicates heritability of the genetic variant in",
-        "is an identifier for a published reference for the genetic variant in",
-        "is an identifier for the copy, on one of two homologous chromosones, of the genetic variant in",
-        "is an identifier for the genetic sequence of the genetic entity represented by",
-        "is the chromosome that is the position of the result in",
-        "is the clinical trial or treatment setting for",
-        "is the date of occurrence",
-        "is the date of occurrence for",
-        "is the intended disease outcome for",
-        "is the method of secondary analysis of results in",
-        "is the numeric location, within a chromosone, genetic entity, or genetic sub-region, of the result in",
-        "is the symbol for the genomic entity that is the position of the result in",
-        "is the type of genomic entity that is the position of the result in",
-        "is the genetic sub-location of the result in",
-        "is the object of the observation in",
-        "is an identifier for the evaluator with the role in",
-        "is the severity of the toxicity in",
-        "is a grouping of values in",
-        "is the textual description of the intended dose regimen for",
-        "is the reason for stopping administration of",
-        "is the value of the property identified by",
-        "is the name of the reference terminology for",
-        "is the version of the reference terminology in"
+    "LinkedInstance": {
+      "additionalProperties": false,
+      "description": "An upstream DDS instance that this instance references, pinned by version and optionally by checksum. References into it are qualified OIDs: this declaration's OID, a colon, and the element's OID in the linked instance, for example crf:IT.CRF.SYSBP_VSORRES. Lineage is recorded on the downstream side, so an instance declares the instances it consumes and never those that consume it.",
+      "properties": {
+        "OID": {
+          "description": "The prefix used in qualified references into the linked instance, for example crf or sdtm. Must not contain a colon.",
+          "pattern": "^[^:]+$",
+          "type": "string"
+        },
+        "checksum": {
+          "description": "sha256: followed by the lowercase hex SHA-256 digest of the linked instance's canonical JSON (RFC 8785 JSON Canonicalization Scheme). When present it pins the exact content. The checksum is computed by whoever pins the instance and is never stored in the instance it describes.",
+          "pattern": "^sha256:[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "description": {
+          "description": "Human-readable note about the link.",
+          "type": "string"
+        },
+        "fileOID": {
+          "description": "The linked instance's fileOID.",
+          "type": "string"
+        },
+        "href": {
+          "description": "Where to resolve the linked instance: a path relative to this instance, a URL, or a registry URI.",
+          "type": "string"
+        },
+        "profile": {
+          "description": "The profiles the linked instance is expected to claim, which shows the link points at the expected kind of stage.",
+          "items": {
+            "format": "uri",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "version": {
+          "description": "The pinned version of the linked instance (its MetaDataVersion version).",
+          "type": "string"
+        }
+      },
+      "required": [
+        "OID",
+        "fileOID",
+        "version",
+        "href"
       ],
-      "title": "LinkingPhraseEnum",
-      "type": "string"
+      "title": "LinkedInstance",
+      "type": "object"
     },
     "LogicalOperator": {
       "description": "Logical operators for combining conditions in Boolean expressions. For complex expressions, use the EXPRESSION value.",
@@ -2224,39 +2243,33 @@
     "MetaDataVersion": {
       "additionalProperties": false,
       "description": "A container element that represents a given version of a specification, linking to a particular usage context such as a study, dataset, or data collection instrument.",
+      "if": {
+        "properties": {
+          "context": {
+            "const": "Submission"
+          }
+        },
+        "required": [
+          "context"
+        ]
+      },
       "properties": {
         "OID": {
           "description": "Local identifier within this study/context. Use CDISC OID format for regulatory submissions, or simple strings for internal use.",
           "type": "string"
         },
-        "aliases": {
-          "description": "Alternative name or identifier",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/TranslatedText"
-              }
-            ],
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "aliases": false,
         "analyses": false,
         "annotatedCRFs": {
           "description": "Reference to annotated case report forms",
-          "items": {
-            "$ref": "#/$defs/DocumentReference"
-          },
-          "type": "array"
+          "$ref": "#/$defs/DocumentReference"
         },
         "asOfDateTime": {
           "description": "Date and time when the data snapshot was taken",
           "format": "date-time",
           "type": "string"
         },
+        "authenticator": false,
         "codeLists": {
           "description": "Code lists defined in this version of the metadata.",
           "items": {
@@ -2264,34 +2277,17 @@
           },
           "type": "array"
         },
-        "coding": {
-          "description": "Semantic tags for this element",
-          "items": {
-            "$ref": "#/$defs/Coding"
-          },
-          "type": "array"
-        },
-        "codings": {
-          "description": "Codings defined in this version of the metadata",
-          "items": {
-            "$ref": "#/$defs/Coding"
-          },
-          "type": "array"
-        },
+        "coding": false,
+        "codings": false,
         "comments": {
           "description": "Comment on the element, such as a rationale for its inclusion or exclusion",
           "items": {
             "type": "string"
           },
+          "maxItems": 1,
           "type": "array"
         },
-        "concepts": {
-          "description": "Structured Concepts defined in this version of the metadata",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "concepts": false,
         "conditions": {
           "description": "Logical conditions that apply to this version of the metadata.",
           "items": {
@@ -2301,6 +2297,7 @@
         },
         "context": {
           "description": "Define-XML context (usually \"Other\" for Define-XML)",
+          "pattern": "^(Other|Submission)$",
           "type": "string"
         },
         "creationDateTime": {
@@ -2326,7 +2323,13 @@
           "description": "Detailed description, shown in tooltips",
           "type": "string"
         },
-        "dictionaries": false,
+        "dictionaries": {
+          "description": "Dictionaries defined in this version of the metadata",
+          "items": {
+            "$ref": "#/$defs/Dictionary"
+          },
+          "type": "array"
+        },
         "displays": false,
         "fileOID": {
           "description": "Unique identifier for the ODM file",
@@ -2334,7 +2337,42 @@
         },
         "fileType": {
           "description": "Type of ODM file (e.g., Snapshot, Transactional)",
+          "pattern": "^Snapshot$",
           "type": "string"
+        },
+        "generatedBy": {
+          "description": "The generation activities that created or last changed this element. May be omitted when the instance has a single generation activity, which then covers every element.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "generation": {
+          "description": "The activities that created or changed this instance's content, in order.",
+          "items": {
+            "$ref": "#/$defs/GenerationActivity"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "href": {
+          "description": "The canonical URI of this instance, or a location it can be resolved from.",
+          "type": "string"
+        },
+        "implements": {
+          "description": "The external specification elements this element instantiates, such as an SDTMIG variable, a CDASHIG field, a COSMoS biomedical concept or dataset specialization, a CDISC Library CRF specialization, or a USDM element. Each reference names the declared standard or input it belongs to, which supplies its version. Distinct from coding (what the element means as a term in a code system), wasDerivedFrom (an element inside this DDS it was derived from), and standard (the standard a group or item as a whole follows).",
+          "items": {
+            "$ref": "#/$defs/ExternalReference"
+          },
+          "type": "array"
+        },
+        "inputs": {
+          "description": "Everything this instance was generated from, with versions: USDM study designs, CDISC Library products, COSMoS packages, controlled terminology, sponsor metadata, other DDS instances.",
+          "items": {
+            "$ref": "#/$defs/Input"
+          },
+          "minItems": 1,
+          "type": "array"
         },
         "itemGroups": {
           "description": "Item groups, containing items, defined in this version of the metadata",
@@ -2349,29 +2387,19 @@
           "items": {
             "$ref": "#/$defs/Item"
           },
+          "minItems": 0,
           "type": "array"
         },
-        "label": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Human-readable label, shown in UIs",
-          "type": "string"
+        "label": false,
+        "lastUpdated": false,
+        "linkedInstances": {
+          "description": "The upstream DDS instances this instance references, each pinned by version and optionally by checksum. A reference into a linked instance is a qualified OID: the declaration's OID, a colon, and the element's OID in that instance.",
+          "items": {
+            "$ref": "#/$defs/LinkedInstance"
+          },
+          "type": "array"
         },
-        "lastUpdated": {
-          "description": "When the resource was last updated",
-          "format": "date-time",
-          "type": "string"
-        },
-        "mandatory": {
-          "description": "Is this element required?",
-          "type": "boolean"
-        },
+        "mandatory": false,
         "methods": {
           "description": "Methods defined in this version of the metadata.",
           "items": {
@@ -2385,58 +2413,32 @@
         },
         "odmVersion": {
           "description": "Version of the ODM standard used",
+          "pattern": "^1\\.3\\.2$",
           "type": "string"
         },
         "originator": {
           "description": "Organization or system that created the ODM file",
           "type": "string"
         },
-        "owner": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            }
-          ],
-          "description": "Party responsible for this element",
-          "type": "string"
+        "owner": false,
+        "profile": {
+          "description": "Conformance claims: the canonical URI, with its version segment, of each profile this instance claims to conform to, for example https://cdisc.org/dds/profiles/define-xml/sdtm/1.0. An instance that holds several lifecycle stages lists one claim per profile. Claims are checked, never trusted.",
+          "items": {
+            "pattern": "^https://cdisc\\.org/dds/profiles/define-xml/sdtm/\\d+\\.\\d+$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
         },
         "protocolName": {
           "description": "Protocol name for the study",
           "type": "string"
         },
-        "purpose": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Purpose or rationale for this data element",
-          "type": "string"
-        },
-        "relationships": {
-          "description": "Relationships between items, item groups, and other elements in this version of the metadata.",
-          "items": {
-            "$ref": "#/$defs/Relationship"
-          },
-          "type": "array"
-        },
+        "purpose": false,
+        "relationships": false,
         "resources": false,
-        "siteOrSponsorComments": {
-          "description": "Comment on the element, such as a rationale for its inclusion or exclusion",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "security": false,
+        "siteOrSponsorComments": false,
         "sourceSystem": {
           "description": "Source system that generated the data",
           "type": "string"
@@ -2457,6 +2459,7 @@
           "description": "Description of the study",
           "type": "string"
         },
+        "studyEvents": false,
         "studyName": {
           "description": "Name of the study",
           "type": "string"
@@ -2465,25 +2468,13 @@
           "description": "Unique identifier for the study",
           "type": "string"
         },
-        "uuid": {
-          "description": "Universal unique identifier",
+        "uuid": false,
+        "validityPeriod": false,
+        "version": {
+          "description": "The version of this instance, independent of the model and profile versions. Semantic versioning is recommended. Downstream instances pin it in LinkedInstance.version.",
           "type": "string"
         },
-        "wasDerivedFrom": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            }
-          ],
-          "description": "Reference to another item that this item implements or extends, e.g. a template Item definition.",
-          "type": "string"
-        },
+        "wasDerivedFrom": false,
         "whereClauses": {
           "description": "Data contexts that apply to this version of the metadata.",
           "items": {
@@ -2493,18 +2484,34 @@
         }
       },
       "required": [
+        "inputs",
+        "generation",
         "itemGroups",
-        "standards",
         "fileOID",
         "creationDateTime",
         "odmVersion",
         "fileType",
+        "context",
         "defineVersion",
         "studyOID",
         "studyName",
+        "studyDescription",
+        "protocolName",
+        "profile",
         "OID",
         "name"
       ],
+      "then": {
+        "properties": {
+          "standards": {
+            "items": {},
+            "type": "array"
+          }
+        },
+        "required": [
+          "standards"
+        ]
+      },
       "title": "MetaDataVersion",
       "type": "object"
     },
@@ -2516,21 +2523,7 @@
           "description": "Local identifier within this study/context. Use CDISC OID format for regulatory submissions, or simple strings for internal use.",
           "type": "string"
         },
-        "aliases": {
-          "description": "Alternative name or identifier",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/TranslatedText"
-              }
-            ],
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "aliases": false,
         "coding": {
           "description": "Semantic tags for this element",
           "items": {
@@ -2571,27 +2564,23 @@
           },
           "type": "array"
         },
-        "implementsConcept": {
-          "description": "Reference to a specific concept that this Method implements.",
-          "type": "string"
+        "generatedBy": {
+          "description": "The generation activities that created or last changed this element. May be omitted when the instance has a single generation activity, which then covers every element.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
-        "label": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Human-readable label, shown in UIs",
-          "type": "string"
+        "implements": {
+          "description": "The external specification elements this element instantiates, such as an SDTMIG variable, a CDASHIG field, a COSMoS biomedical concept or dataset specialization, a CDISC Library CRF specialization, or a USDM element. Each reference names the declared standard or input it belongs to, which supplies its version. Distinct from coding (what the element means as a term in a code system), wasDerivedFrom (an element inside this DDS it was derived from), and standard (the standard a group or item as a whole follows).",
+          "items": {
+            "$ref": "#/$defs/ExternalReference"
+          },
+          "type": "array"
         },
-        "lastUpdated": {
-          "description": "When the resource was last updated",
-          "format": "date-time",
-          "type": "string"
-        },
+        "implementsConcept": false,
+        "label": false,
+        "lastUpdated": false,
         "mandatory": {
           "description": "Is this element required?",
           "type": "boolean"
@@ -2600,21 +2589,7 @@
           "description": "Short name or identifier, used for field names",
           "type": "string"
         },
-        "owner": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            }
-          ],
-          "description": "Party responsible for this element",
-          "type": "string"
-        },
+        "owner": false,
         "purpose": {
           "anyOf": [
             {
@@ -2627,21 +2602,16 @@
           "description": "Purpose or rationale for this data element",
           "type": "string"
         },
-        "siteOrSponsorComments": {
-          "description": "Comment on the element, such as a rationale for its inclusion or exclusion",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
+        "signature": {
+          "description": "Parameters and return values of this method. The signature governs its expressions.",
+          "$ref": "#/$defs/MethodSignature"
         },
+        "siteOrSponsorComments": false,
         "type": {
-          "$ref": "#/$defs/MethodType",
+          "$ref": "#/$defs/DefineMethodType",
           "description": "The type of method e.g. Computation, Imputation, Transformation."
         },
-        "uuid": {
-          "description": "Universal unique identifier",
-          "type": "string"
-        },
+        "uuid": false,
         "wasDerivedFrom": {
           "anyOf": [
             {
@@ -2654,27 +2624,38 @@
               "type": "string"
             }
           ],
-          "description": "Reference to another item that this item implements or extends, e.g. a template Item definition.",
+          "description": "Reference to another item that this item implements or extends, e.g. a template Item definition. A ValueList slice uses it to name the item whose value-level metadata it holds.",
           "type": "string"
         }
       },
       "required": [
+        "type",
         "OID"
       ],
       "title": "Method",
       "type": "object"
     },
-    "MethodType": {
-      "description": "An enumeration that defines the types of computational methods available for data processing",
-      "enum": [
-        "Computation",
-        "Imputation",
-        "Transformation",
-        "Analysis",
-        "Display"
-      ],
-      "title": "MethodType",
-      "type": "string"
+    "MethodSignature": {
+      "additionalProperties": false,
+      "description": "The inputs and outputs of a Method: its named, typed and ordered parameters and return values.",
+      "properties": {
+        "parameters": {
+          "description": "Inputs of the method",
+          "items": {
+            "$ref": "#/$defs/Parameter"
+          },
+          "type": "array"
+        },
+        "returnValues": {
+          "description": "Outputs of the method",
+          "items": {
+            "$ref": "#/$defs/ReturnValue"
+          },
+          "type": "array"
+        }
+      },
+      "title": "MethodSignature",
+      "type": "object"
     },
     "NominalOccurrence": {
       "additionalProperties": false,
@@ -2684,21 +2665,7 @@
           "description": "Local identifier within this study/context. Use CDISC OID format for regulatory submissions, or simple strings for internal use.",
           "type": "string"
         },
-        "aliases": {
-          "description": "Alternative name or identifier",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/TranslatedText"
-              }
-            ],
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "aliases": false,
         "coding": {
           "description": "Semantic tags for this element",
           "items": {
@@ -2736,23 +2703,22 @@
           "description": "The ID of the event in a Schedule.",
           "type": "string"
         },
-        "label": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Human-readable label, shown in UIs",
-          "type": "string"
+        "generatedBy": {
+          "description": "The generation activities that created or last changed this element. May be omitted when the instance has a single generation activity, which then covers every element.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
-        "lastUpdated": {
-          "description": "When the resource was last updated",
-          "format": "date-time",
-          "type": "string"
+        "implements": {
+          "description": "The external specification elements this element instantiates, such as an SDTMIG variable, a CDASHIG field, a COSMoS biomedical concept or dataset specialization, a CDISC Library CRF specialization, or a USDM element. Each reference names the declared standard or input it belongs to, which supplies its version. Distinct from coding (what the element means as a term in a code system), wasDerivedFrom (an element inside this DDS it was derived from), and standard (the standard a group or item as a whole follows).",
+          "items": {
+            "$ref": "#/$defs/ExternalReference"
+          },
+          "type": "array"
         },
+        "label": false,
+        "lastUpdated": false,
         "mandatory": {
           "description": "Is this element required?",
           "type": "boolean"
@@ -2761,21 +2727,7 @@
           "description": "Short name or identifier, used for field names",
           "type": "string"
         },
-        "owner": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            }
-          ],
-          "description": "Party responsible for this element",
-          "type": "string"
-        },
+        "owner": false,
         "purpose": {
           "anyOf": [
             {
@@ -2788,21 +2740,12 @@
           "description": "Purpose or rationale for this data element",
           "type": "string"
         },
-        "siteOrSponsorComments": {
-          "description": "Comment on the element, such as a rationale for its inclusion or exclusion",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "siteOrSponsorComments": false,
         "timing": {
           "description": "A named event reference, that can nest further named timing references.",
           "type": "string"
         },
-        "uuid": {
-          "description": "Universal unique identifier",
-          "type": "string"
-        },
+        "uuid": false,
         "wasDerivedFrom": {
           "anyOf": [
             {
@@ -2815,7 +2758,7 @@
               "type": "string"
             }
           ],
-          "description": "Reference to another item that this item implements or extends, e.g. a template Item definition.",
+          "description": "Reference to another item that this item implements or extends, e.g. a template Item definition. A ValueList slice uses it to name the item whose value-level metadata it holds.",
           "type": "string"
         }
       },
@@ -2837,6 +2780,7 @@
         },
         "context": {
           "description": "Define-XML context (usually \"Other\" for Define-XML)",
+          "pattern": "^(Other|Submission)$",
           "type": "string"
         },
         "creationDateTime": {
@@ -2846,6 +2790,7 @@
         },
         "defineVersion": {
           "description": "Version of Define-XML specification used",
+          "pattern": "^2\\.1(\\.\\d+)?$",
           "type": "string"
         },
         "fileOID": {
@@ -2854,10 +2799,12 @@
         },
         "fileType": {
           "description": "Type of ODM file (e.g., Snapshot, Transactional)",
+          "pattern": "^Snapshot$",
           "type": "string"
         },
         "odmVersion": {
           "description": "Version of the ODM standard used",
+          "pattern": "^1\\.3\\.2$",
           "type": "string"
         },
         "originator": {
@@ -2877,7 +2824,9 @@
         "fileOID",
         "creationDateTime",
         "odmVersion",
-        "fileType"
+        "fileType",
+        "context",
+        "defineVersion"
       ],
       "title": "ODMFileMetadata",
       "type": "object"
@@ -2894,21 +2843,7 @@
           "description": "The address of the organization.",
           "type": "string"
         },
-        "aliases": {
-          "description": "Alternative name or identifier",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/TranslatedText"
-              }
-            ],
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "aliases": false,
         "coding": {
           "description": "Semantic tags for this element",
           "items": {
@@ -2928,18 +2863,7 @@
           "description": "Detailed description, shown in tooltips",
           "type": "string"
         },
-        "label": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Human-readable label, shown in UIs",
-          "type": "string"
-        },
+        "label": false,
         "location": {
           "description": "The physical location of the organization.",
           "type": "string"
@@ -2960,10 +2884,7 @@
           "$ref": "#/$defs/OrganizationType",
           "description": "The type of organization (e.g., site, sponsor, vendor)."
         },
-        "uuid": {
-          "description": "Universal unique identifier",
-          "type": "string"
-        }
+        "uuid": false
       },
       "required": [
         "OID"
@@ -2986,17 +2907,155 @@
     },
     "Origin": {
       "additionalProperties": false,
-      "description": "A provenance element that describes the source of data for an item",
-      "if": {
-        "properties": {
-          "type": {
-            "const": "Collected"
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "Predecessor"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "sourceItems": {
+                "items": {},
+                "type": "array"
+              }
+            },
+            "required": [
+              "sourceItems"
+            ]
           }
         },
-        "required": [
-          "type"
-        ]
-      },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "anyOf": [
+                  {
+                    "const": "Collected"
+                  },
+                  {
+                    "const": "Assigned"
+                  },
+                  {
+                    "const": "Derived"
+                  },
+                  {
+                    "const": "Protocol"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source": {}
+            },
+            "required": [
+              "source"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "Collected"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source": {
+                "anyOf": [
+                  {
+                    "const": "Subject"
+                  },
+                  {
+                    "const": "Investigator"
+                  },
+                  {
+                    "const": "Vendor"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "source"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "anyOf": [
+                  {
+                    "const": "Assigned"
+                  },
+                  {
+                    "const": "Derived"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source": {
+                "anyOf": [
+                  {
+                    "const": "Sponsor"
+                  },
+                  {
+                    "const": "Vendor"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "source"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "Protocol"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source": {
+                "const": "Sponsor"
+              }
+            },
+            "required": [
+              "source"
+            ]
+          }
+        }
+      ],
+      "description": "A provenance element that describes the source of data for an item. Lineage is recorded backward, on the consumer: an item names its source items, and a source never lists its consumers. The origin type fixes what lineage the item must state (see OriginType). A chain of source items is complete when every path back from an item ends at an item with no source items whose origin type is Collected, Assigned, Protocol, or Not Available.",
       "properties": {
         "documents": {
           "description": "Reference to a document that describes this origin in detail.",
@@ -3010,7 +3069,7 @@
           "description": "The source of the data, such as Investigator, Sponsor, Subject, or Vendor."
         },
         "sourceItems": {
-          "description": "Source items for this origin",
+          "description": "The items this item's value comes from, locally or in a linked instance. Derived origins name at least one, Predecessor origins exactly one, and Collected or Assigned origins may name the upstream item, such as the eCRF field an SDTM variable was collected through.",
           "items": {
             "$ref": "#/$defs/SourceItem"
           },
@@ -3024,14 +3083,6 @@
       "required": [
         "type"
       ],
-      "then": {
-        "properties": {
-          "source": {}
-        },
-        "required": [
-          "source"
-        ]
-      },
       "title": "Origin",
       "type": "object"
     },
@@ -3054,21 +3105,7 @@
           "description": "Local identifier within this study/context. Use CDISC OID format for regulatory submissions, or simple strings for internal use.",
           "type": "string"
         },
-        "aliases": {
-          "description": "Alternative name or identifier",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/TranslatedText"
-              }
-            ],
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "aliases": false,
         "applicableWhen": {
           "description": "References to different situations that define when this parameter is applicable or required in the containing expression. Multiple whereClauses are combined with OR logic: the parameter applies if ANY referenced WhereClause matches.\nWithin each WhereClause, conditions are combined with AND logic. Example: applicableWhen: [\"WC.ADULT\", \"WC.PEDIATRIC\"] means the parameter is needed when (all conditions in WC.ADULT are true) OR (all conditions in WC.PEDIATRIC are true).",
           "items": {
@@ -3090,13 +3127,7 @@
           },
           "type": "array"
         },
-        "conceptProperty": {
-          "description": "Reference to a specific concept property that this parameter represents or modifies.",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "conceptProperty": false,
         "conditions": {
           "description": "Validation conditions that constrain this parameter's value beyond controlled terminology. Multiple conditions are combined with AND logic: all must be satisfied. Use these for parameter validation rules, distinct from applicableWhen which determines if the parameter is needed at all.\nExample: A parameter AGE might have conditions ensuring it's >= 0 and <= 120. or conditions might make up part of a componsed expression.",
           "items": {
@@ -3125,7 +3156,7 @@
           "type": "string"
         },
         "items": {
-          "description": "A list of item dependencies for the parameter.",
+          "description": "The items the parameter reads, as local OIDs or qualified OIDs (prefix:OID) into a linked instance. For a Derived item, the items its method's parameters read must equal its source items.",
           "items": {
             "anyOf": [
               {
@@ -3139,30 +3170,21 @@
           },
           "type": "array"
         },
-        "label": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Human-readable label, shown in UIs",
-          "type": "string"
-        },
+        "label": false,
         "name": {
           "description": "Short name or identifier, used for field names",
           "type": "string"
+        },
+        "orderNumber": {
+          "description": "Position of the parameter in its method signature, starting at 1",
+          "minimum": 1,
+          "type": "integer"
         },
         "required": {
           "description": "Indicates whether this parameter must be provided when the containing expression is evaluated (technical constraint).",
           "type": "boolean"
         },
-        "uuid": {
-          "description": "Universal unique identifier",
-          "type": "string"
-        },
+        "uuid": false,
         "value": {
           "description": "A specific bound value for the parameter.",
           "type": "string"
@@ -3173,44 +3195,6 @@
       ],
       "title": "Parameter",
       "type": "object"
-    },
-    "PredicateTermEnum": {
-      "description": "An enumeration that defines short variable relationship linking phrases for programming purposes from the COSMoS SDTM BC model",
-      "enum": [
-        "ASSESSES",
-        "CLASSIFIES",
-        "DECODES",
-        "DESCRIBES",
-        "GROUPS",
-        "GROUPS_BY",
-        "IDENTIFIES",
-        "IDENTIFIES_OBSERVATION",
-        "IDENTIFIES_PRODUCT_IN",
-        "IDENTIFIES_TUMOR_IN",
-        "INDICATES",
-        "IS_ATTRIBUTE_FOR",
-        "IS_DECODED_BY",
-        "IS_DERIVED_FROM",
-        "IS_EPOCH_OF",
-        "IS_GROUPED_BY",
-        "IS_INDICATOR_FOR",
-        "IS_ORIGINAL_TEXT_FOR",
-        "IS_POSITION_FOR",
-        "IS_REASON_FOR",
-        "IS_RESULT_OF",
-        "IS_SPECIMEN_TESTED_IN",
-        "IS_SUBJECT_STATE_FOR",
-        "IS_TIMING_FOR",
-        "IS_UNIT_FOR",
-        "PERFORMED",
-        "PERFORMS",
-        "QUALIFIES",
-        "SPECIFIES",
-        "IS_VALUE_OF",
-        "IS_REFERENCE_TERMINOLOGY_FOR"
-      ],
-      "title": "PredicateTermEnum",
-      "type": "string"
     },
     "PublishingSet": {
       "description": "An enumeration that defines permissible values for publishing sets",
@@ -3270,243 +3254,26 @@
       "title": "RangeCheck",
       "type": "object"
     },
-    "ReifiedConcept": {
-      "additionalProperties": false,
-      "description": "A canonical information layer that makes abstract concepts explicit and referenceable, showing how different data implementations represent the same underlying meanings through a star schema structure with multiple properties",
-      "properties": {
-        "OID": {
-          "description": "Local identifier within this study/context. Use CDISC OID format for regulatory submissions, or simple strings for internal use.",
-          "type": "string"
-        },
-        "aliases": {
-          "description": "Alternative name or identifier",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/TranslatedText"
-              }
-            ],
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "coding": {
-          "description": "Semantic tags for this element",
-          "items": {
-            "$ref": "#/$defs/Coding"
-          },
-          "type": "array"
-        },
-        "comments": {
-          "description": "Comment on the element, such as a rationale for its inclusion or exclusion",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "description": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Detailed description, shown in tooltips",
-          "type": "string"
-        },
-        "href": {
-          "description": "Machine-readable instructions to obtain the resource e.g. FHIR path, URL",
-          "type": "string"
-        },
-        "label": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Human-readable label, shown in UIs",
-          "type": "string"
-        },
-        "lastUpdated": {
-          "description": "When the resource was last updated",
-          "format": "date-time",
-          "type": "string"
-        },
-        "mandatory": {
-          "description": "Is this element required?",
-          "type": "boolean"
-        },
-        "name": {
-          "description": "Short name or identifier, used for field names",
-          "type": "string"
-        },
-        "owner": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            }
-          ],
-          "description": "Party responsible for this element",
-          "type": "string"
-        },
-        "properties": {
-          "description": "Properties of the reified object, which can be other governed elements or simple values",
-          "items": {
-            "$ref": "#/$defs/ConceptProperty"
-          },
-          "type": "array"
-        },
-        "purpose": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Purpose or rationale for this data element",
-          "type": "string"
-        },
-        "siteOrSponsorComments": {
-          "description": "Comment on the element, such as a rationale for its inclusion or exclusion",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "uuid": {
-          "description": "Universal unique identifier",
-          "type": "string"
-        },
-        "version": {
-          "description": "The version of the external resources",
-          "type": "string"
-        },
-        "wasDerivedFrom": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            }
-          ],
-          "description": "Reference to another item that this item implements or extends, e.g. a template Item definition.",
-          "type": "string"
-        }
-      },
-      "required": [
-        "OID"
+    "ReferenceRelation": {
+      "description": "How a DDS element relates to the external specification element it references.",
+      "enum": [
+        "implements",
+        "specializes",
+        "adaptedFrom"
       ],
-      "title": "ReifiedConcept",
-      "type": "object"
+      "title": "ReferenceRelation",
+      "type": "string"
     },
-    "Relationship": {
-      "additionalProperties": false,
-      "description": "A semantic link that defines connections between elements such as Items or ItemGroups, capturing relationships like \"is the unit for\" or \"assesses seriousness of\"",
-      "properties": {
-        "OID": {
-          "description": "Local identifier within this study/context. Use CDISC OID format for regulatory submissions, or simple strings for internal use.",
-          "type": "string"
-        },
-        "aliases": {
-          "description": "Alternative name or identifier",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/TranslatedText"
-              }
-            ],
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "coding": {
-          "description": "Semantic tags for this element",
-          "items": {
-            "$ref": "#/$defs/Coding"
-          },
-          "type": "array"
-        },
-        "description": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Detailed description, shown in tooltips",
-          "type": "string"
-        },
-        "label": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Human-readable label, shown in UIs",
-          "type": "string"
-        },
-        "linkingPhrase": {
-          "$ref": "#/$defs/LinkingPhraseEnum",
-          "description": "Variable relationship descriptive linking phrase."
-        },
-        "name": {
-          "description": "Short name or identifier, used for field names",
-          "type": "string"
-        },
-        "object": {
-          "description": "The ending element of the relationship.",
-          "type": "string"
-        },
-        "predicateTerm": {
-          "$ref": "#/$defs/PredicateTermEnum",
-          "description": "Short variable relationship linking phrase for programming purposes."
-        },
-        "subject": {
-          "description": "The starting element of the relationship (e.g., an Item or ItemGroup).",
-          "type": "string"
-        },
-        "uuid": {
-          "description": "Universal unique identifier",
-          "type": "string"
-        }
-      },
-      "required": [
-        "subject",
-        "object",
-        "predicateTerm",
-        "linkingPhrase",
-        "OID"
+    "RepeatingType": {
+      "description": "Whether, and how, an item group repeats (ODM v2.0 ItemGroupDef/@Repeating).",
+      "enum": [
+        "No",
+        "Simple",
+        "Static",
+        "Dynamic"
       ],
-      "title": "Relationship",
-      "type": "object"
+      "title": "RepeatingType",
+      "type": "string"
     },
     "Resource": {
       "additionalProperties": false,
@@ -3516,21 +3283,7 @@
           "description": "Local identifier within this study/context. Use CDISC OID format for regulatory submissions, or simple strings for internal use.",
           "type": "string"
         },
-        "aliases": {
-          "description": "Alternative name or identifier",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/TranslatedText"
-              }
-            ],
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "aliases": false,
         "attribute": {
           "description": "Field provided by the Name attribute where the data or information can be obtained. Examples are \"valueQuantity.value\" or \"valueQuantity.unit\".",
           "type": "string"
@@ -3558,18 +3311,7 @@
           "description": "Machine-readable instructions to obtain the resource e.g. FHIR path, URL",
           "type": "string"
         },
-        "label": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Human-readable label, shown in UIs",
-          "type": "string"
-        },
+        "label": false,
         "name": {
           "description": "Short name or identifier, used for field names",
           "type": "string"
@@ -3585,10 +3327,7 @@
           },
           "type": "array"
         },
-        "uuid": {
-          "description": "Universal unique identifier",
-          "type": "string"
-        },
+        "uuid": false,
         "version": {
           "description": "The version of the external resources",
           "type": "string"
@@ -3608,21 +3347,7 @@
           "description": "Local identifier within this study/context. Use CDISC OID format for regulatory submissions, or simple strings for internal use.",
           "type": "string"
         },
-        "aliases": {
-          "description": "Alternative name or identifier",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/TranslatedText"
-              }
-            ],
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "aliases": false,
         "coding": {
           "description": "Semantic tags for this element",
           "items": {
@@ -3646,26 +3371,17 @@
           "description": "Detailed description, shown in tooltips",
           "type": "string"
         },
-        "label": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Human-readable label, shown in UIs",
-          "type": "string"
-        },
+        "label": false,
         "name": {
           "description": "Short name or identifier, used for field names",
           "type": "string"
         },
-        "uuid": {
-          "description": "Universal unique identifier",
-          "type": "string"
+        "orderNumber": {
+          "description": "Position of the return value in its method signature, starting at 1",
+          "minimum": 1,
+          "type": "integer"
         },
+        "uuid": false,
         "valueList": {
           "description": "A list of possible return values.",
           "items": {
@@ -3680,182 +3396,20 @@
       "title": "ReturnValue",
       "type": "object"
     },
-    "SdtmStandardName": {
-      "description": "Standards that may appear in an SDTM Define-XML.",
+    "SdtmDefClassNameEnum": {
+      "description": "Class names permitted in Define-XML v2.1.",
       "enum": [
-        "SDTMIG",
-        "SDTMIG-AP",
-        "SDTMIG-MD",
-        "CDISC/NCI"
+        "EVENTS",
+        "FINDINGS ABOUT",
+        "FINDINGS",
+        "INTERVENTIONS",
+        "RELATIONSHIP",
+        "SPECIAL PURPOSE",
+        "STUDY REFERENCE",
+        "TRIAL DESIGN"
       ],
-      "title": "SdtmStandardName",
+      "title": "SdtmDefClassNameEnum",
       "type": "string"
-    },
-    "SiteOrSponsorComment": {
-      "additionalProperties": false,
-      "description": "A feedback element that contains comments from a site or sponsor, distinct from the general Comment class",
-      "properties": {
-        "OID": {
-          "description": "Local identifier within this study/context. Use CDISC OID format for regulatory submissions, or simple strings for internal use.",
-          "type": "string"
-        },
-        "aliases": {
-          "description": "Alternative name or identifier",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/TranslatedText"
-              }
-            ],
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "coding": {
-          "description": "Semantic tags for this element",
-          "items": {
-            "$ref": "#/$defs/Coding"
-          },
-          "type": "array"
-        },
-        "comments": {
-          "description": "Comment on the element, such as a rationale for its inclusion or exclusion",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "description": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Detailed description, shown in tooltips",
-          "type": "string"
-        },
-        "label": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Human-readable label, shown in UIs",
-          "type": "string"
-        },
-        "lastUpdated": {
-          "description": "When the resource was last updated",
-          "format": "date-time",
-          "type": "string"
-        },
-        "mandatory": {
-          "description": "Is this element required?",
-          "type": "boolean"
-        },
-        "name": {
-          "description": "Short name or identifier, used for field names",
-          "type": "string"
-        },
-        "owner": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            }
-          ],
-          "description": "Party responsible for this element",
-          "type": "string"
-        },
-        "purpose": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Purpose or rationale for this data element",
-          "type": "string"
-        },
-        "siteOrSponsorComments": {
-          "description": "Comment on the element, such as a rationale for its inclusion or exclusion",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "source": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            }
-          ],
-          "description": "ID of the comment provider",
-          "type": "string"
-        },
-        "sourceType": {
-          "$ref": "#/$defs/OriginSource",
-          "description": "who made the comment, such as Investigator, Sponsor."
-        },
-        "text": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "The comment text.",
-          "type": "string"
-        },
-        "uuid": {
-          "description": "Universal unique identifier",
-          "type": "string"
-        },
-        "wasDerivedFrom": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            }
-          ],
-          "description": "Reference to another item that this item implements or extends, e.g. a template Item definition.",
-          "type": "string"
-        }
-      },
-      "required": [
-        "text",
-        "OID"
-      ],
-      "title": "SiteOrSponsorComment",
-      "type": "object"
     },
     "SoftHard": {
       "description": "An enumeration that indicates whether a validation check should be treated as an error or a warning",
@@ -3885,7 +3439,11 @@
           "type": "array"
         },
         "item": {
-          "description": "Reference to an item",
+          "description": "Reference to the source item. An unqualified OID is local. A qualified OID, prefix:OID, refers to an item in the linked instance declared in MetaDataVersion.linkedInstances with that prefix, for example crf:IT.CRF.SYSBP_VSORRES.",
+          "type": "string"
+        },
+        "parameter": {
+          "description": "Name of the parameter, in the signature of the owning item's method, that this source item feeds.",
           "type": "string"
         },
         "resource": {
@@ -3909,31 +3467,119 @@
     },
     "Standard": {
       "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "CT"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "name": {
+                "pattern": "^CDISC/NCI$"
+              },
+              "publishingSet": {},
+              "version": {
+                "pattern": "^20\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+              }
+            },
+            "required": [
+              "name",
+              "publishingSet",
+              "version"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "IG"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "name": {
+                "anyOf": [
+                  {
+                    "const": "SDTMIG"
+                  },
+                  {
+                    "const": "SDTMIG-AP"
+                  },
+                  {
+                    "const": "SDTMIG-MD"
+                  }
+                ]
+              },
+              "version": {
+                "pattern": "^\\d+\\.\\d+(\\.\\d+)?$"
+              }
+            },
+            "required": [
+              "name",
+              "version"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "CT"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "publishingSet": {
+                "anyOf": [
+                  {
+                    "const": "DEFINE-XML"
+                  },
+                  {
+                    "const": "SDTM"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "publishingSet"
+            ]
+          }
+        }
+      ],
       "description": "A collection element that groups related standards within a specific context, used for defining CDISC implementation guides and controlled terminologies",
       "properties": {
         "OID": {
           "description": "Local identifier within this study/context. Use CDISC OID format for regulatory submissions, or simple strings for internal use.",
           "type": "string"
         },
-        "aliases": {
-          "description": "Alternative name or identifier",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/TranslatedText"
-              }
-            ],
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "aliases": false,
         "coding": {
           "description": "Semantic tags for this element",
           "items": {
             "$ref": "#/$defs/Coding"
+          },
+          "type": "array"
+        },
+        "comments": {
+          "description": "Comment on the element, such as a rationale for its inclusion or exclusion",
+          "items": {
+            "type": "string"
           },
           "type": "array"
         },
@@ -3949,7 +3595,36 @@
           "description": "Detailed description, shown in tooltips",
           "type": "string"
         },
-        "label": {
+        "generatedBy": {
+          "description": "The generation activities that created or last changed this element. May be omitted when the instance has a single generation activity, which then covers every element.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "implements": {
+          "description": "The external specification elements this element instantiates, such as an SDTMIG variable, a CDASHIG field, a COSMoS biomedical concept or dataset specialization, a CDISC Library CRF specialization, or a USDM element. Each reference names the declared standard or input it belongs to, which supplies its version. Distinct from coding (what the element means as a term in a code system), wasDerivedFrom (an element inside this DDS it was derived from), and standard (the standard a group or item as a whole follows).",
+          "items": {
+            "$ref": "#/$defs/ExternalReference"
+          },
+          "type": "array"
+        },
+        "label": false,
+        "lastUpdated": false,
+        "mandatory": {
+          "description": "Is this element required?",
+          "type": "boolean"
+        },
+        "name": {
+          "$ref": "#/$defs/StandardName",
+          "description": "Name of a standard"
+        },
+        "owner": false,
+        "publishingSet": {
+          "$ref": "#/$defs/PublishingSet",
+          "description": "Publishing Set of a Controlled Terminology"
+        },
+        "purpose": {
           "anyOf": [
             {
               "type": "string"
@@ -3958,17 +3633,10 @@
               "$ref": "#/$defs/TranslatedText"
             }
           ],
-          "description": "Human-readable label, shown in UIs",
+          "description": "Purpose or rationale for this data element",
           "type": "string"
         },
-        "name": {
-          "$ref": "#/$defs/SdtmStandardName",
-          "description": "Name of a standard"
-        },
-        "publishingSet": {
-          "$ref": "#/$defs/PublishingSet",
-          "description": "Publishing Set of a Controlled Terminology"
-        },
+        "siteOrSponsorComments": false,
         "status": {
           "$ref": "#/$defs/StandardStatus",
           "description": "Status of an Implementation Guide or of a Controlled Terminology"
@@ -3977,20 +3645,52 @@
           "$ref": "#/$defs/StandardType",
           "description": "Type of a standard"
         },
-        "uuid": {
-          "description": "Universal unique identifier",
-          "type": "string"
-        },
+        "uuid": false,
         "version": {
           "description": "Version of an Implementation Guide or of a Controlled Terminology",
+          "type": "string"
+        },
+        "wasDerivedFrom": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "description": "Reference to another item that this item implements or extends, e.g. a template Item definition. A ValueList slice uses it to name the item whose value-level metadata it holds.",
           "type": "string"
         }
       },
       "required": [
+        "version",
         "OID"
       ],
       "title": "Standard",
       "type": "object"
+    },
+    "StandardName": {
+      "description": "An enumeration that defines permissible values for standard names",
+      "enum": [
+        "ADaMIG",
+        "BIMO",
+        "CDASH",
+        "CDASHIG",
+        "CDISC/NCI",
+        "SDTMIG",
+        "SDTMIG-AP",
+        "SDTMIG-MD",
+        "SENDIG",
+        "SENDIG-AR",
+        "SENDIG-DART",
+        "SENDIG-GENETOX"
+      ],
+      "title": "StandardName",
+      "type": "string"
     },
     "StandardStatus": {
       "description": "An enumeration that defines permissible values for standard status",
@@ -4032,35 +3732,12 @@
         }
       },
       "required": [
-        "studyOID"
+        "studyOID",
+        "studyName",
+        "studyDescription",
+        "protocolName"
       ],
       "title": "StudyMetadata",
-      "type": "object"
-    },
-    "SubClass": {
-      "additionalProperties": false,
-      "description": "A specific SubClass within a CDISC model Class.",
-      "properties": {
-        "name": {
-          "description": "Name of the SubClass following CDISC Controlled Terminology for SubClass.",
-          "type": "string"
-        },
-        "parentClass": {
-          "description": "Name of the parent Class or SubClass following CDISC Controlled Terminology.",
-          "type": "string"
-        },
-        "subClasses": {
-          "description": "Nested SubClass(es) for multi-level SubClass hierarchy.",
-          "items": {
-            "$ref": "#/$defs/SubClass"
-          },
-          "type": "array"
-        }
-      },
-      "required": [
-        "name"
-      ],
-      "title": "SubClass",
       "type": "object"
     },
     "Timing": {
@@ -4071,21 +3748,7 @@
           "description": "Local identifier within this study/context. Use CDISC OID format for regulatory submissions, or simple strings for internal use.",
           "type": "string"
         },
-        "aliases": {
-          "description": "Alternative name or identifier",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/TranslatedText"
-              }
-            ],
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "aliases": false,
         "coding": {
           "description": "Semantic tags for this element",
           "items": {
@@ -4117,18 +3780,7 @@
           "description": "Indicates whether the timing is nominal (event-based) or not.",
           "type": "boolean"
         },
-        "label": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Human-readable label, shown in UIs",
-          "type": "string"
-        },
+        "label": false,
         "name": {
           "description": "Short name or identifier, used for field names",
           "type": "string"
@@ -4149,10 +3801,7 @@
           "$ref": "#/$defs/TimingType",
           "description": "The type of timing: Fixed, Before (Relative), or After (Relative)."
         },
-        "uuid": {
-          "description": "Universal unique identifier",
-          "type": "string"
-        },
+        "uuid": false,
         "value": {
           "description": "The value of the timing, which can be a date/time, duration, or event reference.",
           "type": "string"
@@ -4220,6 +3869,15 @@
       "title": "Translation",
       "type": "object"
     },
+    "TypeDocumentReference": {
+      "description": "Types of document references permitted in Define-XML v2.1.",
+      "enum": [
+        "PhysicalRef",
+        "NamedDestination"
+      ],
+      "title": "TypeDocumentReference",
+      "type": "string"
+    },
     "User": {
       "additionalProperties": false,
       "description": "An entity that represents information about a specific user of a clinical data collection or data management system",
@@ -4228,21 +3886,7 @@
           "description": "Local identifier within this study/context. Use CDISC OID format for regulatory submissions, or simple strings for internal use.",
           "type": "string"
         },
-        "aliases": {
-          "description": "Alternative name or identifier",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/TranslatedText"
-              }
-            ],
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "aliases": false,
         "coding": {
           "description": "Semantic tags for this element",
           "items": {
@@ -4266,18 +3910,7 @@
           "description": "The full name of the user.",
           "type": "string"
         },
-        "label": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Human-readable label, shown in UIs",
-          "type": "string"
-        },
+        "label": false,
         "name": {
           "description": "Short name or identifier, used for field names",
           "type": "string"
@@ -4294,10 +3927,7 @@
           "$ref": "#/$defs/UserType",
           "description": "User's role in the study."
         },
-        "uuid": {
-          "description": "Universal unique identifier",
-          "type": "string"
-        }
+        "uuid": false
       },
       "required": [
         "OID"
@@ -4345,21 +3975,7 @@
           "description": "Local identifier within this study/context. Use CDISC OID format for regulatory submissions, or simple strings for internal use.",
           "type": "string"
         },
-        "aliases": {
-          "description": "Alternative name or identifier",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/TranslatedText"
-              }
-            ],
-            "type": "string"
-          },
-          "type": "array"
-        },
+        "aliases": false,
         "coding": {
           "description": "Semantic tags for this element",
           "items": {
@@ -4394,23 +4010,22 @@
           "description": "Detailed description, shown in tooltips",
           "type": "string"
         },
-        "label": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/TranslatedText"
-            }
-          ],
-          "description": "Human-readable label, shown in UIs",
-          "type": "string"
+        "generatedBy": {
+          "description": "The generation activities that created or last changed this element. May be omitted when the instance has a single generation activity, which then covers every element.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
-        "lastUpdated": {
-          "description": "When the resource was last updated",
-          "format": "date-time",
-          "type": "string"
+        "implements": {
+          "description": "The external specification elements this element instantiates, such as an SDTMIG variable, a CDASHIG field, a COSMoS biomedical concept or dataset specialization, a CDISC Library CRF specialization, or a USDM element. Each reference names the declared standard or input it belongs to, which supplies its version. Distinct from coding (what the element means as a term in a code system), wasDerivedFrom (an element inside this DDS it was derived from), and standard (the standard a group or item as a whole follows).",
+          "items": {
+            "$ref": "#/$defs/ExternalReference"
+          },
+          "type": "array"
         },
+        "label": false,
+        "lastUpdated": false,
         "mandatory": {
           "description": "Is this element required?",
           "type": "boolean"
@@ -4419,21 +4034,7 @@
           "description": "Short name or identifier, used for field names",
           "type": "string"
         },
-        "owner": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            },
-            {
-              "type": "string"
-            }
-          ],
-          "description": "Party responsible for this element",
-          "type": "string"
-        },
+        "owner": false,
         "purpose": {
           "anyOf": [
             {
@@ -4446,17 +4047,8 @@
           "description": "Purpose or rationale for this data element",
           "type": "string"
         },
-        "siteOrSponsorComments": {
-          "description": "Comment on the element, such as a rationale for its inclusion or exclusion",
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "uuid": {
-          "description": "Universal unique identifier",
-          "type": "string"
-        },
+        "siteOrSponsorComments": false,
+        "uuid": false,
         "wasDerivedFrom": {
           "anyOf": [
             {
@@ -4469,7 +4061,7 @@
               "type": "string"
             }
           ],
-          "description": "Reference to another item that this item implements or extends, e.g. a template Item definition.",
+          "description": "Reference to another item that this item implements or extends, e.g. a template Item definition. A ValueList slice uses it to name the item whose value-level metadata it holds.",
           "type": "string"
         }
       },
@@ -4485,14 +4077,24 @@
   "$schema": "https://json-schema.org/draft/2019-09/schema",
   "additionalProperties": false,
   "description": "A container element that represents a given version of a specification, linking to a particular usage context such as a study, dataset, or data collection instrument.",
-  "metamodel_version": "1.11.0",
+  "if": {
+    "properties": {
+      "context": {
+        "const": "Submission"
+      }
+    },
+    "required": [
+      "context"
+    ]
+  },
+  "metamodel_version": "1.12.0",
   "properties": {
     "OID": {
       "description": "Local identifier within this study/context. Use CDISC OID format for regulatory submissions, or simple strings for internal use.",
       "type": "string"
     },
     "aliases": {
-      "description": "Alternative name or identifier",
+      "description": "Alternative name or identifier. Use an Alias to give the context the name applies in, as ODM Alias does (for example context SDTM, name VS).",
       "items": {
         "anyOf": [
           {
@@ -4500,10 +4102,12 @@
           },
           {
             "$ref": "#/$defs/TranslatedText"
-          }
+          },
+          {}
         ],
         "type": "string"
       },
+      "maxItems": 0,
       "type": "array"
     },
     "analyses": {
@@ -4514,14 +4118,26 @@
     },
     "annotatedCRFs": {
       "description": "Reference to annotated case report forms",
-      "items": {
-        "$ref": "#/$defs/DocumentReference"
-      },
-      "type": "array"
+      "$ref": "#/$defs/DocumentReference"
     },
     "asOfDateTime": {
       "description": "Date and time when the data snapshot was taken",
       "format": "date-time",
+      "type": "string"
+    },
+    "authenticator": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "description": "Who/what authenticated the resource",
       "type": "string"
     },
     "codeLists": {
@@ -4536,6 +4152,7 @@
       "items": {
         "$ref": "#/$defs/Coding"
       },
+      "maxItems": 0,
       "type": "array"
     },
     "codings": {
@@ -4543,6 +4160,7 @@
       "items": {
         "$ref": "#/$defs/Coding"
       },
+      "maxItems": 0,
       "type": "array"
     },
     "comments": {
@@ -4550,13 +4168,13 @@
       "items": {
         "type": "string"
       },
+      "maxItems": 1,
       "type": "array"
     },
     "concepts": {
       "description": "Structured Concepts defined in this version of the metadata",
-      "items": {
-        "type": "string"
-      },
+      "items": {},
+      "maxItems": 0,
       "type": "array"
     },
     "conditions": {
@@ -4568,6 +4186,7 @@
     },
     "context": {
       "description": "Define-XML context (usually \"Other\" for Define-XML)",
+      "pattern": "^(Other|Submission)$",
       "type": "string"
     },
     "creationDateTime": {
@@ -4600,8 +4219,9 @@
     },
     "dictionaries": {
       "description": "Dictionaries defined in this version of the metadata",
-      "items": {},
-      "maxItems": 0,
+      "items": {
+        "$ref": "#/$defs/Dictionary"
+      },
       "type": "array"
     },
     "displays": {
@@ -4616,7 +4236,42 @@
     },
     "fileType": {
       "description": "Type of ODM file (e.g., Snapshot, Transactional)",
+      "pattern": "^Snapshot$",
       "type": "string"
+    },
+    "generatedBy": {
+      "description": "The generation activities that created or last changed this element. May be omitted when the instance has a single generation activity, which then covers every element.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "generation": {
+      "description": "The activities that created or changed this instance's content, in order.",
+      "items": {
+        "$ref": "#/$defs/GenerationActivity"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "href": {
+      "description": "The canonical URI of this instance, or a location it can be resolved from.",
+      "type": "string"
+    },
+    "implements": {
+      "description": "The external specification elements this element instantiates, such as an SDTMIG variable, a CDASHIG field, a COSMoS biomedical concept or dataset specialization, a CDISC Library CRF specialization, or a USDM element. Each reference names the declared standard or input it belongs to, which supplies its version. Distinct from coding (what the element means as a term in a code system), wasDerivedFrom (an element inside this DDS it was derived from), and standard (the standard a group or item as a whole follows).",
+      "items": {
+        "$ref": "#/$defs/ExternalReference"
+      },
+      "type": "array"
+    },
+    "inputs": {
+      "description": "Everything this instance was generated from, with versions: USDM study designs, CDISC Library products, COSMoS packages, controlled terminology, sponsor metadata, other DDS instances.",
+      "items": {
+        "$ref": "#/$defs/Input"
+      },
+      "minItems": 1,
+      "type": "array"
     },
     "itemGroups": {
       "description": "Item groups, containing items, defined in this version of the metadata",
@@ -4631,6 +4286,7 @@
       "items": {
         "$ref": "#/$defs/Item"
       },
+      "minItems": 0,
       "type": "array"
     },
     "label": {
@@ -4650,6 +4306,13 @@
       "format": "date-time",
       "type": "string"
     },
+    "linkedInstances": {
+      "description": "The upstream DDS instances this instance references, each pinned by version and optionally by checksum. A reference into a linked instance is a qualified OID: the declaration's OID, a colon, and the element's OID in that instance.",
+      "items": {
+        "$ref": "#/$defs/LinkedInstance"
+      },
+      "type": "array"
+    },
     "mandatory": {
       "description": "Is this element required?",
       "type": "boolean"
@@ -4667,6 +4330,7 @@
     },
     "odmVersion": {
       "description": "Version of the ODM standard used",
+      "pattern": "^1\\.3\\.2$",
       "type": "string"
     },
     "originator": {
@@ -4688,6 +4352,15 @@
       "description": "Party responsible for this element",
       "type": "string"
     },
+    "profile": {
+      "description": "Conformance claims: the canonical URI, with its version segment, of each profile this instance claims to conform to, for example https://cdisc.org/dds/profiles/define-xml/sdtm/1.0. An instance that holds several lifecycle stages lists one claim per profile. Claims are checked, never trusted.",
+      "items": {
+        "pattern": "^https://cdisc\\.org/dds/profiles/define-xml/sdtm/\\d+\\.\\d+$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
     "protocolName": {
       "description": "Protocol name for the study",
       "type": "string"
@@ -4706,9 +4379,8 @@
     },
     "relationships": {
       "description": "Relationships between items, item groups, and other elements in this version of the metadata.",
-      "items": {
-        "$ref": "#/$defs/Relationship"
-      },
+      "items": {},
+      "maxItems": 0,
       "type": "array"
     },
     "resources": {
@@ -4727,11 +4399,18 @@
       "maxItems": 0,
       "type": "array"
     },
+    "security": {
+      "description": "Security tags applied to this resource",
+      "items": {
+        "$ref": "#/$defs/Coding"
+      },
+      "maxItems": 0,
+      "type": "array"
+    },
     "siteOrSponsorComments": {
       "description": "Comment on the element, such as a rationale for its inclusion or exclusion",
-      "items": {
-        "type": "string"
-      },
+      "items": {},
+      "maxItems": 0,
       "type": "array"
     },
     "sourceSystem": {
@@ -4754,6 +4433,12 @@
       "description": "Description of the study",
       "type": "string"
     },
+    "studyEvents": {
+      "description": "Study events (visits) and the forms collected at each, as in ODM StudyEventDef.",
+      "items": {},
+      "maxItems": 0,
+      "type": "array"
+    },
     "studyName": {
       "description": "Name of the study",
       "type": "string"
@@ -4764,6 +4449,14 @@
     },
     "uuid": {
       "description": "Universal unique identifier",
+      "type": "string"
+    },
+    "validityPeriod": {
+      "description": "Time period during which the resouce is valid",
+      "type": "string"
+    },
+    "version": {
+      "description": "The version of this instance, independent of the model and profile versions. Semantic versioning is recommended. Downstream instances pin it in LinkedInstance.version.",
       "type": "string"
     },
     "wasDerivedFrom": {
@@ -4778,7 +4471,7 @@
           "type": "string"
         }
       ],
-      "description": "Reference to another item that this item implements or extends, e.g. a template Item definition.",
+      "description": "Reference to another item that this item implements or extends, e.g. a template Item definition. A ValueList slice uses it to name the item whose value-level metadata it holds.",
       "type": "string"
     },
     "whereClauses": {
@@ -4790,18 +4483,34 @@
     }
   },
   "required": [
+    "inputs",
+    "generation",
     "itemGroups",
-    "standards",
     "fileOID",
     "creationDateTime",
     "odmVersion",
     "fileType",
+    "context",
     "defineVersion",
     "studyOID",
     "studyName",
+    "studyDescription",
+    "protocolName",
+    "profile",
     "OID",
     "name"
   ],
+  "then": {
+    "properties": {
+      "standards": {
+        "items": {},
+        "type": "array"
+      }
+    },
+    "required": [
+      "standards"
+    ]
+  },
   "title": "dds-profile-define-xml-sdtm-snapshot",
   "type": "object",
   "version": "1.0.0"

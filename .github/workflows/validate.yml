@@ -33,3 +33,25 @@ jobs:
 
       - name: Run tests
         run: make test
+
+      - name: Run the traceability validator on the examples
+        run: make validate-instances
+
+  traceability:
+    name: Traceability demonstrator
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate, trace and check the demonstrator
+        run: make traceability

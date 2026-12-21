@@ -1,0 +1,30 @@
+{
+  "OID": "MDV.T",
+  "name": "T",
+  "fileOID": "ODM.T",
+  "version": "1.0.0",
+  "itemGroups": [
+    {
+      "OID": "IG.T",
+      "name": "T",
+      "type": "Dataset",
+      "items": [
+        {
+          "OID": "IT.T.C",
+          "name": "C",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Other",
+              "documents": [
+                {
+                  "leafID": "LF.SAP"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

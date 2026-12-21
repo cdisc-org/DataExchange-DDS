@@ -1,0 +1,102 @@
+{
+  "OID": "MDV.T",
+  "name": "T",
+  "fileOID": "ODM.T",
+  "version": "1.0.0",
+  "itemGroups": [
+    {
+      "OID": "IG.T",
+      "name": "T",
+      "type": "Dataset",
+      "items": [
+        {
+          "OID": "IT.T.A",
+          "name": "A",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Derived",
+              "source": "Sponsor",
+              "sourceItems": [
+                {
+                  "item": "IT.T.B"
+                }
+              ]
+            }
+          ],
+          "method": "MT.A"
+        },
+        {
+          "OID": "IT.T.B",
+          "name": "B",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Derived",
+              "source": "Sponsor",
+              "sourceItems": [
+                {
+                  "item": "IT.T.A"
+                }
+              ]
+            }
+          ],
+          "method": "MT.B"
+        },
+        {
+          "OID": "IT.T.C",
+          "name": "C",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Predecessor",
+              "sourceItems": [
+                {
+                  "item": "IT.T.A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "OID": "MT.A",
+      "name": "MT.A",
+      "type": "Computation",
+      "description": "computes it",
+      "signature": {
+        "OID": "MT.A.SIG",
+        "parameters": [
+          {
+            "OID": "MT.A.P1",
+            "name": "P1",
+            "items": [
+              "IT.T.B"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "OID": "MT.B",
+      "name": "MT.B",
+      "type": "Computation",
+      "description": "computes it",
+      "signature": {
+        "OID": "MT.B.SIG",
+        "parameters": [
+          {
+            "OID": "MT.B.P1",
+            "name": "P1",
+            "items": [
+              "IT.T.A"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

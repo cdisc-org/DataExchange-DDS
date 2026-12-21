@@ -47,7 +47,7 @@ import yaml
 from linkml_runtime import SchemaView
 
 TOOL_NAME = "dds-profile-snapshot"
-TOOL_VERSION = "0.2.0"
+TOOL_VERSION = "0.2.1"
 
 EXTENSION_ANNOTATION = "dds.profile.extension"
 REQUIRED_PROFILE_ANNOTATIONS = (
@@ -777,6 +777,36 @@ def emit_json_schema(snapshot_path: str, out_path: str, root: str,
                         sub["required"].remove(slot_name)
                         rule_prohibited += 1
 
+    # A rule whose postconditions are only an any_of of slot conditions (for
+    # example "question or prompt is required") comes out of the generator as
+    # an empty subschema, so the constraint is lost. Render it as an anyOf of
+    # required lists. Only rules without preconditions are rendered; any
+    # other shape is reported rather than silently dropped.
+    any_of_rules = 0
+    for cname, cdef in schema.get("$defs", {}).items():
+        if cname not in sv.all_classes() or "properties" not in cdef:
+            continue
+        for anc in sv.class_ancestors(cname):
+            for rule in getattr(sv.get_class(anc), "rules", None) or []:
+                post = getattr(rule, "postconditions", None)
+                alternatives = getattr(post, "any_of", None) if post else None
+                if not alternatives or getattr(post, "slot_conditions", None):
+                    continue
+                if getattr(rule, "preconditions", None):
+                    if report:
+                        report.warn(f"{cname}: rule '{rule.description}' has preconditions "
+                                    "and an any_of postcondition; not rendered in JSON Schema")
+                    continue
+                branches = []
+                for alt in alternatives:
+                    names = [n for n, c in dict(getattr(alt, "slot_conditions", None) or {}).items()
+                             if getattr(c, "required", False)]
+                    if names:
+                        branches.append({"required": names})
+                if branches:
+                    cdef.setdefault("allOf", []).append({"anyOf": branches})
+                    any_of_rules += 1
+
     nulls = 0
     def _strip(node):
         nonlocal nulls
@@ -809,7 +839,8 @@ def emit_json_schema(snapshot_path: str, out_path: str, root: str,
         report.note(f"json schema written: {out_path} "
                     f"(closed={closed}, {prohibited} prohibited properties "
                     f"enforced, {rule_prohibited} rule-scoped prohibitions "
-                    f"enforced, {nulls} null alternatives removed)")
+                    f"enforced, {any_of_rules} any_of rules rendered, "
+                    f"{nulls} null alternatives removed)")
 
 
 # --------------------------------------------------------------------------

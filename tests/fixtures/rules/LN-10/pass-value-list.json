@@ -1,0 +1,126 @@
+{
+  "OID": "MDV.T",
+  "name": "T",
+  "fileOID": "ODM.T",
+  "version": "1.0.0",
+  "itemGroups": [
+    {
+      "OID": "IG.T",
+      "name": "T",
+      "type": "Dataset",
+      "items": [
+        {
+          "OID": "IT.T.A",
+          "name": "VSORRES",
+          "dataType": "text"
+        },
+        {
+          "OID": "IT.T.TESTCD",
+          "name": "VSTESTCD",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Collected",
+              "source": "Investigator"
+            }
+          ]
+        }
+      ],
+      "slices": [
+        {
+          "OID": "VL.T.A",
+          "type": "ValueList",
+          "wasDerivedFrom": "IT.T.A",
+          "items": [
+            {
+              "OID": "IT.T.A.X1",
+              "name": "VSORRES",
+              "dataType": "text",
+              "origin": [
+                {
+                  "type": "Collected",
+                  "source": "Investigator",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.X1"
+                    }
+                  ]
+                }
+              ],
+              "applicableWhen": [
+                "WC.X1"
+              ]
+            },
+            {
+              "OID": "IT.T.A.X2",
+              "name": "VSORRES",
+              "dataType": "text",
+              "origin": [
+                {
+                  "type": "Collected",
+                  "source": "Investigator",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.X2"
+                    }
+                  ]
+                }
+              ],
+              "applicableWhen": [
+                "WC.X2"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "linkedInstances": [
+    {
+      "OID": "crf",
+      "fileOID": "ODM.CRFU",
+      "version": "1.0.0",
+      "href": "support-crf.json"
+    }
+  ],
+  "whereClauses": [
+    {
+      "OID": "WC.X1",
+      "conditions": [
+        "COND.X1"
+      ]
+    },
+    {
+      "OID": "WC.X2",
+      "conditions": [
+        "COND.X2"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "OID": "COND.X1",
+      "rangeChecks": [
+        {
+          "comparator": "EQ",
+          "checkValues": [
+            "X1"
+          ],
+          "item": "IT.T.TESTCD"
+        }
+      ]
+    },
+    {
+      "OID": "COND.X2",
+      "rangeChecks": [
+        {
+          "comparator": "EQ",
+          "checkValues": [
+            "X2"
+          ],
+          "item": "IT.T.TESTCD"
+        }
+      ]
+    }
+  ]
+}

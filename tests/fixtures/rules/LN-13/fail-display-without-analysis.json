@@ -1,0 +1,43 @@
+{
+  "OID": "MDV.T",
+  "name": "T",
+  "fileOID": "ODM.T",
+  "version": "1.0.0",
+  "itemGroups": [
+    {
+      "OID": "IG.ADSL",
+      "name": "ADSL",
+      "type": "Dataset",
+      "items": [
+        {
+          "OID": "IT.ADSL.AGE",
+          "name": "AGE",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Collected",
+              "source": "Investigator"
+            }
+          ]
+        },
+        {
+          "OID": "IT.ADSL.TRT01P",
+          "name": "TRT01P",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Collected",
+              "source": "Investigator"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "displays": [
+    {
+      "OID": "DS.T14",
+      "name": "Table 14.1"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "OID": "MDV.T",
+  "name": "T",
+  "fileOID": "ODM.T",
+  "version": "1.0.0",
+  "itemGroups": [
+    {
+      "OID": "IG.VS",
+      "name": "VS",
+      "type": "Dataset",
+      "items": [
+        {
+          "OID": "IT.VS.VSTESTCD",
+          "name": "VSTESTCD",
+          "dataType": "text"
+        },
+        {
+          "OID": "IT.VS.VSORRES",
+          "name": "VSORRES",
+          "dataType": "text"
+        }
+      ],
+      "domain": "VS",
+      "slices": [
+        {
+          "OID": "VL.VS.VSORRES",
+          "type": "ValueList",
+          "wasDerivedFrom": "IT.VS.VSORRES",
+          "items": [
+            {
+              "OID": "IT.VS.VSORRES.SYSBP",
+              "name": "VSORRES",
+              "dataType": "text",
+              "origin": [
+                {
+                  "type": "Collected",
+                  "source": "Investigator"
+                }
+              ],
+              "applicableWhen": [
+                "WC.VS.SYSBP"
+              ]
+            }
+          ]
+        },
+        {
+          "OID": "VL.VS.VSTESTCD",
+          "type": "ValueList",
+          "wasDerivedFrom": "IT.VS.VSTESTCD",
+          "items": [
+            {
+              "OID": "IT.VS.VSTESTCD.SYSBP",
+              "name": "VSTESTCD",
+              "dataType": "text",
+              "origin": [
+                {
+                  "type": "Assigned",
+                  "source": "Sponsor",
+                  "sourceItems": [
+                    {
+                      "item": "crf:IT.CRF.SYSBP_VSORRES"
+                    }
+                  ]
+                }
+              ],
+              "applicableWhen": [
+                "WC.VS.SYSBP"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "linkedInstances": [
+    {
+      "OID": "crf",
+      "fileOID": "ODM.CRFVS",
+      "version": "1.0.0",
+      "href": "support-crf.json"
+    }
+  ],
+  "whereClauses": [
+    {
+      "OID": "WC.VS.SYSBP",
+      "conditions": [
+        "COND.VS.SYSBP"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "OID": "COND.VS.SYSBP",
+      "rangeChecks": [
+        {
+          "comparator": "EQ",
+          "checkValues": [
+            "SYSBP"
+          ],
+          "item": "IT.VS.VSTESTCD"
+        }
+      ]
+    }
+  ]
+}

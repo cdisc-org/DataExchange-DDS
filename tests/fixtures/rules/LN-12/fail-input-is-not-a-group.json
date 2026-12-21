@@ -1,0 +1,75 @@
+{
+  "OID": "MDV.T",
+  "name": "T",
+  "fileOID": "ODM.T",
+  "version": "1.0.0",
+  "itemGroups": [
+    {
+      "OID": "IG.ADSL",
+      "name": "ADSL",
+      "type": "Dataset",
+      "items": [
+        {
+          "OID": "IT.ADSL.AGE",
+          "name": "AGE",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Collected",
+              "source": "Investigator"
+            }
+          ]
+        },
+        {
+          "OID": "IT.ADSL.TRT01P",
+          "name": "TRT01P",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Collected",
+              "source": "Investigator"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "OID": "IG.ADAE",
+      "name": "ADAE",
+      "type": "Dataset",
+      "items": [
+        {
+          "OID": "IT.ADAE.AETERM",
+          "name": "AETERM",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Collected",
+              "source": "Investigator"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "analyses": [
+    {
+      "OID": "AN.AGE",
+      "name": "AN.AGE",
+      "type": "Computation",
+      "description": "computes it",
+      "signature": {
+        "OID": "AN.AGE.SIG",
+        "parameters": [
+          {
+            "OID": "AN.AGE.P1",
+            "name": "P1"
+          }
+        ]
+      },
+      "inputData": [
+        "IT.ADSL.AGE"
+      ]
+    }
+  ]
+}

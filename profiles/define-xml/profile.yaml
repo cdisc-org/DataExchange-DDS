@@ -65,6 +65,24 @@ classes:
         maximum_cardinality: 0
       displays:
         maximum_cardinality: 0
+      studyEvents:                    # CRF content; Define-XML has no StudyEventDef
+        maximum_cardinality: 0
+      profile:                        # from IsProfile: root conformance claim (traceability P1)
+        required: true
+        minimum_cardinality: 1
+        pattern: "^https://cdisc\\.org/dds/profiles/define-xml(/(sdtm|adam))?/\\d+\\.\\d+$"
+      security:                       # from IsProfile
+        maximum_cardinality: 0
+      authenticator:                  # from IsProfile
+        maximum_cardinality: 0
+      validityPeriod:                 # from IsProfile
+        maximum_cardinality: 0
+      inputs:                         # metadata provenance (traceability P1)
+        required: true
+        minimum_cardinality: 1
+      generation:                     # metadata provenance (traceability P1)
+        required: true
+        minimum_cardinality: 1
 
     rules:
       - description: >-

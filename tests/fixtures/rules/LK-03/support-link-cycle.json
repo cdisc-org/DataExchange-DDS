@@ -1,0 +1,37 @@
+{
+  "OID": "MDV.LOOPB",
+  "name": "LOOPB",
+  "fileOID": "ODM.LOOPB",
+  "version": "1.0.0",
+  "itemGroups": [
+    {
+      "OID": "IG.B",
+      "name": "B",
+      "type": "Dataset",
+      "items": [
+        {
+          "OID": "IT.B.X",
+          "name": "X",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Collected",
+              "source": "Investigator"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "profile": [
+    "https://cdisc.org/dds/profiles/crf/1.0"
+  ],
+  "linkedInstances": [
+    {
+      "OID": "a",
+      "fileOID": "ODM.LOOPA",
+      "version": "1.0.0",
+      "href": "fail-link-cycle.json"
+    }
+  ]
+}

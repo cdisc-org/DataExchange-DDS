@@ -1,0 +1,37 @@
+{
+  "OID": "MDV.CRFU",
+  "name": "CRFU",
+  "fileOID": "ODM.CRFU",
+  "version": "1.0.0",
+  "itemGroups": [
+    {
+      "OID": "IG.FORM.U",
+      "name": "U",
+      "type": "Form",
+      "items": [
+        {
+          "OID": "IT.CRF.X1",
+          "name": "X1",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Collected",
+              "source": "Investigator"
+            }
+          ]
+        },
+        {
+          "OID": "IT.CRF.X2",
+          "name": "X2",
+          "dataType": "text",
+          "origin": [
+            {
+              "type": "Collected",
+              "source": "Investigator"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

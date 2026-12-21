@@ -7,5 +7,6 @@ v1.0 specification in [#41](https://github.com/cdisc-org/DataExchange-DDS/issues
 | File | Content | Status |
 | --- | --- | --- |
 | [`profiling.md`](profiling.md) | DDS Profiling Specification: how profiles are written, layered and resolved | Draft |
+| [`traceability.md`](traceability.md) | DDS Traceability Specification: linked instances, data lineage, metadata provenance, the validator rules and trace | Draft |
 
 Text here is normative. How-to material belongs in the [User Guide](../user-guide/).
