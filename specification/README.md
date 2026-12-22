@@ -6,6 +6,7 @@ v1.0 specification in [#41](https://github.com/cdisc-org/DataExchange-DDS/issues
 
 | File | Content | Status |
 | --- | --- | --- |
+| [`model.md`](model.md) | DDS Model Specification: the classes, slots and enumerations of the base model | First draft, for review |
 | [`profiling.md`](profiling.md) | DDS Profiling Specification: how profiles are written, layered and resolved | Draft |
 | [`traceability.md`](traceability.md) | DDS Traceability Specification: linked instances, data lineage, metadata provenance, the validator rules and trace | Draft |
 
